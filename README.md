@@ -1,4 +1,4 @@
-1# asitpofborscht <img src="sitp/src/assets/borscht.webp" width="32">
+# asitpofborscht <img src="sitp/src/assets/borscht.webp" width="32">
 
 This repository hosts the https://sitp.ai textbook under [./sitp](./sitp) where you will train [`nanogpt`](https://github.com/karpathy/nanogpt)
 *using* the `borscht` teaching deep learning framework and then *implement* the framework itself.
@@ -11,40 +11,31 @@ source below.
 ## Deep Neural Networks
 Deep neural networks you train throughout the SITP textbook, which are located in [`./models`](./models):
 
-**Part I (1969-2001). From Language Compilers to Neural Language Models**<br>
-In whickkh we learn the elements of differentiable programming: specifying a parameterized architecture, scoring such paramaters with a measure, and optimizing the score.
+**Part I Age of Pre-history (1969-2001). From Software 1.0 Interlingua to Software 2.0 Embeddings**<br>
+In which we learn the elements of differentiable neural-based programming of specifying a parameterized architecture, scoring such parameters with a measure, and optimizing the score all in the context of language modeling.
 - Model 1: Bigram [(Markov 1913)](), [(Shannon 1948)]()
-- Model 2: Discriminative Perceptron [(Rosenblatt 1957)]()
-- Model 3: Probabilistic Perceptron [(Rosenblatt 1957)]()
+- Model 2: Discriminative Perceptron [(Rosenblatt 1957)](), [(Rumelhart et al., 1986)]()
+- Model 3: Probabilistic Perceptron [(Rosenblatt 1957)](), [(Rumelhart et al., 1986)]()
 - Model 4: Multilayer Peceptron [(Bengio et al., 2003)](), [(Mikolov et al., 2013)]()
 
-**Part II (2012-2019). From Static to Dynamic Embeddings**<br>
-In which we rediscover the various inductive biases explored during the age of research for ourselves.
-We implement the same character-level networks from `karpathy/makemore`, presented in the [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) course.
+**Part II Age of Research (2012-2019). From Static to Dynamic Embeddings**<br>
+In which we rediscover the various inductive biases explored during the resurgence of neural networks following [(Krizhevsky et al., 2012)()](), and internalizing the Bitter Lesson [(Sutton 2019)](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
+by seeing how truly *simple* the equations for model architectures of recurrence, convolution, and attention are.
+<!-- We implement the same character-level networks from `karpathy/makemore`, presented in the [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) course. -->
 - Model 5: Hello Recurrence (RNN)  [(Mikolov et al., 2010)]()
 - Model 6: Hello Long Short-Term Memory (LSTM) [(Graves et al., 2014)]()
 - Model 7: Hello Gated Recurrence (GRU) [(Cho 2014)]()
-- Model 8: Hello Encoder-Decoder [(Sutskever et al., 2014)]()
-- Model 9: Hello Attention (ANN) [(Graves et al, 2013)]() [(Bahdanau et al., 2015)]()
-- Model 10: Hello Convolution (CNN) [(van den Oord et al., 2016)]()
-- Model 11: Attention is All You Need [(Vaswani et al., 2017)]()
-- Model 12: Hello Decoder Only Transformers (GPT-1) [Liu et al., 2018]() [(Radford et al., 2018)]()
+- Model 8: Hello Convolution (CNN) [(van den Oord et al., 2016)]()
+- Model 9: Hello Attention (ANN) [(Graves et al, 2013)](), [(Bahdanau et al., 2015)](), [(Vaswani et al., 2017)]()
 
-**Part III (2019-2025). From Language Models to Large Language Models**<br>
-In which we rediscover the post-training during the age of scale. We implement `karpathy/mingpt` and `karpathy/nanogpt`, and `karpathy/nanochat`
-- Law: Hello Scaling Laws [(Kaplan et al., 2020)](https://arxiv.org/pdf/2001.08361)
+**Part III Age of Scale (2019-2025). From Language Models to Large Language Models**<br>
+In which we rediscover the post-training during the age of scale following [(Hesness et al., 2017)]() and [(Kaplan et al., 2020)](https://arxiv.org/pdf/2001.08361). We implement `karpathy/mingpt` and `karpathy/nanogpt`, and `karpathy/nanochat`
+- Model 10: Hello Child (GPT-1 117M) [Liu et al., 2018]() [(Radford et al., 2018)]()
 - Model 13: Hello High School Student (GPT-2 1.5B [(Radford et al., 2019)](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)) via Llama-1/2 [(Touvron et al., 2023)](https://arxiv.org/pdf/2302.13971), [(Touvron et al., 2023)](https://arxiv.org/pdf/2307.09288) 
 - Model 14: Hello College Student (GPT-3 175B [(Brown et al., 2020)](https://arxiv.org/pdf/2005.14165)) via Llama-3 [(AI@Meta 2024)](https://arxiv.org/pdf/2407.21783)
 - Model 15: Hello PhD Student (GPT-4 ~1.8T [(OpenAI 2023)](https://arxiv.org/pdf/2303.08774)) via Whale v3/v4 [(DeepSeek-AI 2025)](https://arxiv.org/pdf/2412.19437), [(DeepSeek-AI 2026)](https://arxiv.org/pdf/2606.19348)
 - Model 16: Hello Reasoner (o1/o3 [(OpenAI 2024)](https://arxiv.org/pdf/2412.16720)) via Whale r1 [(DeepSeek-AI 2025)](https://arxiv.org/pdf/2501.12948) and Kimi k1.5 [(Kimi Team 2025)](https://arxiv.org/pdf/2501.12599)
 - Model 17: Hello Expert (GPT-5 ~6-8T?)
-
-<!-- - Model 11: Reinforcement Learning with Human Feedback [(Christiano et al., 2017)]()
-- Model 12: Reinforcement Learning with Veriable Rewards (nanoreasoner) -->
-
-
-<!-- After Model 12, you might be interested in the first research blog series
-From SITP to SOTA [FS2S Part 1 (ARCH/OPT): From modded-nanogpt to dsv3 and k3](). -->
 
 ![](./sitp/src/assets/gpu_banner.webp)
 ## Deep Learning Framework
