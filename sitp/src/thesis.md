@@ -51,6 +51,8 @@ While I found two excellent resources on building your own torch-like autograd b
 I personally would have enjoyed a more unified resource that took me from math, to deep learning, to deep learning systems in a *single unbroken sequence of thought*,
 and perhaps others would feel similarly. That is the genesis story for this book, whose central research question is the following: **What does the SICP for deep learning look like**?
 
+<div class="defnote defnote-embed"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I mean, it&#39;s fun, just not necessary. <br><br>your book looks cool.</p>&mdash; Sasha Rush (@srush_nlp) <a href="https://x.com/srush_nlp/status/2115908992191099050?ref_src=twsrc%5Etfw">October 29, 2026</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
+
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet" data-conversation="none" data-width="300"><p lang="en" dir="ltr">We really could use a SICP for DL. We have the Little Lisper for DL (<a href="https://t.co/su31hFJeUe">https://t.co/su31hFJeUe</a>) but that&#39;s a different type of book entirely.</p>&mdash; Shriram Krishnamurthi (primary: Bluesky) (@ShriramKMurthi) <a href="https://x.com/ShriramKMurthi/status/2051049923617968353?ref_src=twsrc%5Etfw">May 3, 2026</a></blockquote></div>
 
 Pur shortly, <span class="smallcaps">SITP</span>, is a function that maps learners from the product type of
