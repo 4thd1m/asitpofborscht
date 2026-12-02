@@ -2767,3 +2767,72 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
     transform: none;
   }
 }
+
+
+
+/* Prose set over a figure, on a panel of the page's own background:
+
+       <div class="text-over">
+       <img ...>
+       <div class="text-over-body">
+
+       The paragraph.
+
+       </div>
+       </div>
+
+   The figure and the panel share one grid cell, the panel centered on the
+   figure and inset from its sides so the drawing shows round it. The panel is
+   --bg let slightly through and blurred, so the figure reads as being behind
+   the text without the lines under it fighting the words.
+
+   On a phone the paragraph runs taller than the figure, and centering it
+   would bury the drawing. There the figure stands at its own height and the
+   panel only rides up over its lower part. */
+.text-over {
+  display: grid;
+  margin-block: 1.5em;
+}
+
+.text-over > * {
+  grid-area: 1 / 1;
+}
+
+.content .text-over > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.text-over-body {
+  align-self: center;
+  justify-self: center;
+  width: 84%;
+  padding: 1em 1.3em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 24px -6px rgb(0 0 0 / 0.35);
+}
+
+.text-over-body > :first-child {
+  margin-top: 0;
+}
+
+.text-over-body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .text-over {
+    display: block;
+  }
+
+  .text-over-body {
+    position: relative;
+    width: auto;
+    margin: -35% 1em 0;
+    padding: 0.8em 1em;
+  }
+}
