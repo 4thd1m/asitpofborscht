@@ -1989,3 +1989,179 @@ document.addEventListener("DOMContentLoaded", function () {
     })
     .catch(function (e) { console.warn("quiz KaTeX failed to load", e); });
 });
+
+// Holofoil plates (`.holo`, styled in custom.css) on the title page and the
+// part openers, after poke-holo
+// (https://poke-holo.simey.me). The pointer sets targets for seven values —
+// tilt, glare position and opacity, foil offset — and a spring per value, ported
+// from Svelte's `spring` store with poke-holo's constants, eases each one
+// toward its target and writes it to a CSS var. Leaving the card sends the
+// springs home loosely, so it wobbles back flat. Two seconds after load the card
+// swirls once on its own (the site's "showcase"); a tap replays that on touch,
+// where moving a finger over the card scrolls the page instead. Readers who ask
+// for reduced motion skip the swirl; custom.css also drops their tilt.
+document.addEventListener("DOMContentLoaded", function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var INTERACT = { stiffness: 0.066, damping: 0.25 };
+  var SNAP = { stiffness: 0.01, damping: 0.06 };
+  var SHOWCASE = { stiffness: 0.02, damping: 0.5 };
+  var REST = { rx: 0, ry: 0, gx: 50, gy: 50, go: 0, bx: 50, by: 50 };
+
+  var clamp = function (v, lo, hi) { return Math.min(Math.max(v, lo), hi); };
+  var adjust = function (v, fromLo, fromHi, toLo, toHi) {
+    return toLo + (toHi - toLo) * (v - fromLo) / (fromHi - fromLo);
+  };
+
+  document.querySelectorAll(".holo").forEach(function (holo) {
+    var card = holo.querySelector(".holo-card");
+    if (!card) return;
+
+    var cur = Object.assign({}, REST), last = Object.assign({}, REST);
+    var target = Object.assign({}, REST);
+    var opts = INTERACT;
+    var invMass = 1, invMassRecovery = 1;
+    var raf = null, lastTime = 0;
+    var endTimer = null, showcaseTimer = null, showcaseRaf = null;
+
+    function render() {
+      var dx = cur.gx - 50, dy = cur.gy - 50;
+      var s = holo.style;
+      s.setProperty("--rotate-x", cur.rx + "deg");
+      s.setProperty("--rotate-y", cur.ry + "deg");
+      s.setProperty("--pointer-x", cur.gx + "%");
+      s.setProperty("--pointer-y", cur.gy + "%");
+      s.setProperty("--pointer-from-center", clamp(Math.sqrt(dx * dx + dy * dy) / 50, 0, 1));
+      s.setProperty("--card-opacity", cur.go);
+      s.setProperty("--background-x", cur.bx + "%");
+      s.setProperty("--background-y", cur.by + "%");
+    }
+
+    // One step of Svelte's spring per value; dt is in 60 fps frames.
+    function tick(now) {
+      var dt = Math.min((now - lastTime) * 60 / 1000, 4) || 1;
+      lastTime = now;
+      invMass = Math.min(invMass + invMassRecovery, 1);
+      var settled = true;
+      for (var k in cur) {
+        var delta = target[k] - cur[k];
+        var velocity = (cur[k] - last[k]) / dt;
+        var accel = (opts.stiffness * delta - opts.damping * velocity) * invMass;
+        var d = (velocity + accel) * dt;
+        last[k] = cur[k];
+        if (Math.abs(d) < 0.01 && Math.abs(delta) < 0.01) {
+          cur[k] = target[k];
+          last[k] = target[k];
+        } else {
+          cur[k] += d;
+          settled = false;
+        }
+      }
+      render();
+      raf = settled ? null : requestAnimationFrame(tick);
+    }
+
+    // `soft` (seconds) starts the spring massless and lets it gain mass over
+    // that time, so a release eases off rather than snapping.
+    function set(next, springOpts, soft) {
+      Object.assign(target, next);
+      opts = springOpts;
+      if (soft) {
+        invMass = 0;
+        invMassRecovery = 1 / (soft * 60);
+      }
+      if (raf === null) {
+        lastTime = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    }
+
+    function jump(next) {
+      if (raf !== null) cancelAnimationFrame(raf);
+      raf = null;
+      Object.assign(cur, next);
+      Object.assign(last, next);
+      Object.assign(target, next);
+      render();
+    }
+
+    function release(delay) {
+      clearTimeout(endTimer);
+      endTimer = setTimeout(function () {
+        holo.classList.remove("interacting");
+        set(REST, SNAP, 1);
+      }, delay);
+    }
+
+    function endShowcase() {
+      clearTimeout(showcaseTimer);
+      if (showcaseRaf !== null) cancelAnimationFrame(showcaseRaf);
+      showcaseRaf = null;
+    }
+
+    // Walk the pointer targets once around a circle for four seconds.
+    function showcase() {
+      endShowcase();
+      clearTimeout(endTimer);
+      holo.classList.add("interacting");
+      var start = performance.now();
+      showcaseRaf = requestAnimationFrame(function step(now) {
+        var t = now - start;
+        if (t > 4000) {
+          showcaseRaf = null;
+          release(0);
+          return;
+        }
+        var r = t * 0.0025;
+        set({
+          rx: Math.sin(r) * 25, ry: Math.cos(r) * 25,
+          gx: 55 + Math.sin(r) * 55, gy: 55 + Math.cos(r) * 55, go: 0.8,
+          bx: 20 + Math.sin(r) * 20, by: 20 + Math.cos(r) * 20,
+        }, SHOWCASE);
+        showcaseRaf = requestAnimationFrame(step);
+      });
+    }
+
+    // Listen on the untilted wrapper so the hit area doesn't move with the card.
+    holo.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      endShowcase();
+      clearTimeout(endTimer);
+      holo.classList.add("interacting");
+      var rect = holo.getBoundingClientRect();
+      var px = clamp(100 * (e.clientX - rect.left) / rect.width, 0, 100);
+      var py = clamp(100 * (e.clientY - rect.top) / rect.height, 0, 100);
+      set({
+        rx: -(px - 50) / 3.5, ry: (py - 50) / 3.5,
+        gx: px, gy: py, go: 1,
+        bx: adjust(px, 0, 100, 37, 63), by: adjust(py, 0, 100, 33, 67),
+      }, INTERACT);
+    });
+
+    holo.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "touch") return;
+      release(500);
+    });
+
+    holo.addEventListener("pointerup", function (e) {
+      if (e.pointerType === "touch" && !reduceMotion) showcase();
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      endShowcase();
+      clearTimeout(endTimer);
+      holo.classList.remove("interacting");
+      jump(REST);
+    });
+
+    // Perspective twice the card's width, as poke-holo has for its cards.
+    new ResizeObserver(function () {
+      holo.style.setProperty("--holo-perspective", 2 * holo.offsetWidth + "px");
+    }).observe(holo);
+
+    // Only swirl a card the reader can see (not when landing on a deep anchor).
+    if (!reduceMotion) showcaseTimer = setTimeout(function () {
+      var r = holo.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) showcase();
+    }, 2000);
+  });
+});

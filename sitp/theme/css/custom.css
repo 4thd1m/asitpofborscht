@@ -1897,6 +1897,12 @@ html.ayu img.cpugpu {
   content: url("../../assets/cpugpu_dark.svg");
 }
 
+html.coal img.sm90,
+html.navy img.sm90,
+html.ayu img.sm90 {
+  content: url("../../assets/sm90_dark.svg");
+}
+
 html.coal img.ffn_circuit,
 html.navy img.ffn_circuit,
 html.ayu img.ffn_circuit {
@@ -2583,4 +2589,181 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
 
 @keyframes retype-blink {
   50% { opacity: 0; }
+}
+
+
+/* Holofoil plates (the title page and part openers), after Simon Goellner's poke-holo
+   (https://poke-holo.simey.me, github.com/simeydotme/pokemon-cards-css), whose
+   "rare holo" layers these are. custom.js springs the pointer into the vars
+   below: --rotate-x/y tilt the card, --pointer-x/y aim the glare, and
+   --background-x/y slide the foil, which only shows while --card-opacity is up.
+   Every layer sits in the same grid cell over the <img>, and .holo-card is its
+   own stacking context, so the blend modes mix with the picture, not the page. */
+.holo {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --pointer-from-center: 0;
+  --card-opacity: 0;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --background-x: 50%;
+  --background-y: 50%;
+
+  /* A length, not a %, so corners stay round on wide plates too. */
+  --holo-radius: 16px;
+  --holo-glow: hsl(175, 100%, 90%);
+  --holo-violet: #c929f1;
+  --holo-blue: #0dbde9;
+  --holo-green: #21e985;
+  --holo-yellow: #eedf10;
+  --holo-red: #f80e35;
+
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 1em 1.5em;
+  /* poke-holo's 600px is twice its ~300px card. custom.js keeps that ratio
+     for whatever width this card renders at, so big plates don't fish-eye. */
+  perspective: var(--holo-perspective, 1000px);
+}
+
+/* A plate's caption hugs it, as under the chapter banners. */
+.holo:has(+ p > small:only-child) {
+  margin-bottom: 0.75em;
+}
+
+.holo + p:has(> small:only-child) {
+  margin-top: 0;
+}
+
+.holo-card {
+  display: grid;
+  border-radius: var(--holo-radius);
+  isolation: isolate;
+  transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y));
+  will-change: transform;
+  box-shadow:
+    0 0 3px -1px transparent,
+    0 0 2px 1px transparent,
+    0 0 12px 2px transparent,
+    0 10px 20px -5px black,
+    0 2px 15px -5px black,
+    0 0 50px -20px transparent;
+  transition: box-shadow 0.4s ease;
+}
+
+.holo.interacting .holo-card {
+  box-shadow:
+    0 0 3px -1px white,
+    0 0 2px 1px var(--holo-glow),
+    0 0 12px 2px var(--holo-glow),
+    0 10px 20px -5px black,
+    0 2px 15px -5px black,
+    0 0 50px -20px var(--holo-glow);
+}
+
+.holo-card > * {
+  grid-area: 1 / 1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.content .holo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Rainbow bands raked across scanlines, slid against the pointer so the
+   colours run the opposite way to the tilt. */
+.holo-shine {
+  display: grid;
+  background-image:
+    repeating-linear-gradient(110deg,
+      var(--holo-violet), var(--holo-blue), var(--holo-green), var(--holo-yellow), var(--holo-red),
+      var(--holo-violet), var(--holo-blue), var(--holo-green), var(--holo-yellow), var(--holo-red),
+      var(--holo-violet), var(--holo-blue), var(--holo-green), var(--holo-yellow), var(--holo-red)),
+    repeating-linear-gradient(90deg, black 0 2px, #666 2px 4px);
+  background-position:
+    calc(((50% - var(--background-x)) * 2.6) + 50%) calc(((50% - var(--background-y)) * 3.5) + 50%),
+    center;
+  background-size: 400% 400%, cover;
+  background-blend-mode: overlay;
+  filter: brightness(1.1) contrast(1.1) saturate(1.2);
+  mix-blend-mode: color-dodge;
+  opacity: var(--card-opacity);
+}
+
+.holo-shine::before,
+.holo-shine::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+/* Vertical light bars, two sets drifting at different rates for parallax. */
+.holo-shine::before {
+  --bars: 3%;
+  --bar: hsl(0, 0%, 70%);
+  background-image:
+    repeating-linear-gradient(90deg,
+      black calc(var(--bars) * 2), var(--bar) calc(var(--bars) * 3),
+      black calc(var(--bars) * 3.5), var(--bar) calc(var(--bars) * 4),
+      black calc(var(--bars) * 5), black calc(var(--bars) * 14)),
+    repeating-linear-gradient(90deg,
+      black calc(var(--bars) * 2), var(--bar) calc(var(--bars) * 3),
+      black calc(var(--bars) * 3.5), var(--bar) calc(var(--bars) * 4),
+      black calc(var(--bars) * 5), black calc(var(--bars) * 10));
+  background-position:
+    calc((((50% - var(--background-x)) * 1.65) + 50%) + (var(--background-y) * 0.5)) var(--background-x),
+    calc((((50% - var(--background-x)) * -0.9) + 50%) - (var(--background-y) * 0.75)) var(--background-y);
+  background-size: 200% 200%, 200% 200%;
+  background-blend-mode: screen;
+  filter: brightness(1.15) contrast(1.1);
+  mix-blend-mode: hard-light;
+}
+
+/* A hotspot under the pointer that brightens the foil there and dims it
+   toward the far corner. */
+.holo-shine::after {
+  background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
+    hsla(0, 0%, 90%, 0.8) 0%, hsla(0, 0%, 78%, 0.1) 25%, black 90%);
+  mix-blend-mode: luminosity;
+  filter: brightness(0.6) contrast(4);
+}
+
+.holo-glare {
+  display: grid;
+  background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
+    hsla(0, 0%, 100%, 0.8) 10%, hsla(0, 0%, 100%, 0.65) 20%, hsla(0, 0%, 0%, 0.5) 90%);
+  filter: brightness(0.8) contrast(1.5);
+  mix-blend-mode: overlay;
+  opacity: calc(var(--card-opacity) * 0.8);
+}
+
+.holo-glare::after {
+  content: "";
+  grid-area: 1 / 1;
+  background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
+    hsl(180, 100%, 95%) 5%, hsla(0, 0%, 39%, 0.25) 55%, hsla(0, 0%, 0%, 0.36) 110%);
+  mix-blend-mode: overlay;
+  filter: brightness(0.6) contrast(3);
+}
+
+@media screen and (max-width: 900px) {
+  .holo-shine {
+    background-image:
+      repeating-linear-gradient(110deg,
+        var(--holo-violet), var(--holo-blue), var(--holo-green), var(--holo-yellow), var(--holo-red),
+        var(--holo-violet), var(--holo-blue), var(--holo-green), var(--holo-yellow), var(--holo-red),
+        var(--holo-violet), var(--holo-blue), var(--holo-green), var(--holo-yellow), var(--holo-red)),
+      repeating-linear-gradient(90deg, black 0 1px, #666 1px 2px);
+  }
+}
+
+/* The foil and glare still follow the pointer; only the tilt goes. */
+@media (prefers-reduced-motion: reduce) {
+  .holo-card {
+    transform: none;
+  }
 }
