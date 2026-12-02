@@ -14,14 +14,15 @@
 
 This book is aspirationally titled [*The Structure and Interpretation of Tensor Programs*](./front.md), (<span class="smallcaps">SITP</span>)
 as it's goal is to serve a similar role for software 2.0 as
-[*The Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html)
+[The Structure and Interpretation of Computer Programs](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html)
 (<span class="smallcaps">SICP</span>) did for software 1.0.
 Written by Harold Abelson and Gerald Sussman with Julie Sussman, <span class="smallcaps">SICP</span> took learners on a whimsical whirlwind tour throughout the essence of computation
 starting with the elements of programs with functional programming, higher order functions, data abstraction, streams,
 and ending with programming their own programming languages with virtual interpreters and compilers to register machines.
-Although perhaps somewhat more inconspicuous, there also exists [*The Structure and Interpretation of Classical Mechanics*](https://groups.csail.mit.edu/mac/users/gjs/6946/sicm-html/book.html) <span class="smallcaps">(SICM)</span> (Sussman and Wisdom 2001) and [*Functional Differential Geometry*](https://library.oapen.org/handle/20.500.12657/26057) <span class="smallcaps">(FDG)</span> (Sussman and Wisdom 2013) which cover classical and quantum mechanics of physics respectively.
-We imagine that the next text would perhaps cover not thermodynamics, but rather deep learning.
-We thus present [*The Structure and Interpretation of Tensor Programs*](./front.md) (<span class="smallcaps">SITP</span>).
+Although perhaps somewhat more inconspicuous, there also exists [The Structure and Interpretation of Classical Mechanics](https://groups.csail.mit.edu/mac/users/gjs/6946/sicm-html/book.html) <span class="smallcaps">(SICM)</span> (Sussman and Wisdom 2001) and [Functional Differential Geometry](https://library.oapen.org/handle/20.500.12657/26057) <span class="smallcaps">(FDG)</span> (Sussman and Wisdom 2013) which cover classical and quantum mechanics of physics respectively.
+We imagine that the next text would perhaps cover not statistical mechanics, but rather statistical machine learning,
+building off the already introduced Tensor in <span class="smallcaps">FDM</span>.
+We thus present [The Structure and Interpretation of Tensor Programs](./front.md) (<span class="smallcaps">SITP</span>).
 
 </div>
 
@@ -33,21 +34,25 @@ After graduating college in 2022, I followed my curiosity for diving deeper into
 runtimes.<span class="sidenote-number"></span><span class="sidenote">*"There is only one project, architecture, operating system and languages, compiler, it's only one project. It's all together." -- Boris Babayan*</span>.
 Particularly, I hacked on languages with [domain specific cloud compilers](https://www.infoq.com/presentations/deploy-pipelines-coinbase/)
 and runtimes with [cloud provisioners, and cloud garbage collectors](https://www.infoq.com/presentations/coinbase-terraform-earth/).
-At the end of 2022 though, when <span class="smallcaps">ChatGPT</span> was released by OpenAI my mind was blown twice more.
-As someone programming for some time, I could not believe this at all.
+At the end of 2022 though, when <span class="smallcaps">ChatGPT</span> was released by OpenAI my mind was blown and sniped twice more.
+As someone programming since high school, I couldn't believe it at all.
 After two more years of hacking on cloud languages and runtimes, I started my transition from
 domain specific cloud compilers from <span class="smallcaps">GPS</span> to <span class="smallcaps">TERRAFORM</span> to domain specific tensor compilers from <span class="smallcaps">TORCH</span> to <span class="smallcaps">TRITON</span>.<span class="sidenote-number"></span><span class="sidenote">*It turns out there is effectively zero overlap except that they are both compilers in that they take some source program and produce some target program.*</span>
 
 The transition started with a tweet showcasing the beginnings of a tensor library evaluating the forward pass of a feed forward network
 from Andrej Karpathy's [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) course.
 While it was illuminating to start implementing each individual torch call that the nets from `makemore` were making,
-my knowledge felt quite fragmented as I personally forgot lots of foundation from college<span class="sidenote-number"></span><span class="sidenote">*Only remembering [Professor. West](https://www.math.uwaterloo.ca/%7Ejjwest/OfficeHours.htm)'s [juggling](https://www.youtube.com/watch?v=sy4g2W6NU1M), and [Professor. Wolczuk](https://wolczuk.com/)'s [Ukrainian floor dancing](https://www.youtube.com/results?search_query=dan+wolczuk+dancing)*</span>,
+my knowledge and foundation was quite fragmented as I personally never took any statistical machine learning course from college<span class="sidenote-number"></span><span class="sidenote">*Only remembering my amazing lecturer's in algebra and analysis [Professor. West](https://www.math.uwaterloo.ca/%7Ejjwest/OfficeHours.htm)'s [juggling](https://www.youtube.com/watch?v=sy4g2W6NU1M), and [Professor. Wolczuk](https://wolczuk.com/)'s [Ukrainian floor dancing](https://www.youtube.com/results?search_query=dan+wolczuk+dancing)*</span>,
 and I wasn't sure how to bridge myself to industrial deep learning systems like `tinygrad`<span class="sidenote-number"></span><span class="sidenote">*Here's a PR I was able to land in tinygrad [making logsumexp numerically stable](https://github.com/tinygrad/tinygrad/pull/6921). It felt like I was contributing to <span class="smallcaps">LLVM</span> without having taken a course on compiler construction to learn the basics of parsing, optimization, and lowering.*</span>, `torch`, `jax`, `vllm`, and `sglang`.
 
 Shortly after, I decided to take the plunge and started drinking from the firehose of deep learning canon:
-Hastie et al., Murphy, Goodfellow et al., you name it.
+(Hastie et al.,), (Goodfellow et al.), you name it.
 The one thought I could not get out of my head was *where is the <span class="smallcaps">SICP</span> for software 2.0*?
-While I found two excellent resources on building your own torch-like autograd by Tianqi Chen's 10-414 Carnegie Mellon and Alexander Rush's CS5781 at Cornell,
+Given how the Bitter Lesson and Scaling Laws created evolutionary to turn our deep learning frameworks
+into full-fledged systems with fusion compilers and inference engines all powered by tensor cores,
+where is the book that can lead me through various layers of software 2.0 abstraction the same way SICP led us all through software 1.0's substitution model, environment model, evaluator model, dand translator + register model of compute?
+
+While I found two excellent resources on building your own torch-like autograd by Tianqi Chen's 10-414 Carnegie Mellon and Alexander Rush's CS5781 at Cornell,ddd
 I personally would have enjoyed a more unified resource that took me from math, to deep learning, to deep learning systems in a *single unbroken sequence of thought*,
 and perhaps others would feel similarly. That is the genesis story for this book, whose central research question is the following: **What does the SICP for deep learning look like**?
 
@@ -56,13 +61,13 @@ and perhaps others would feel similarly. That is the genesis story for this book
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet" data-conversation="none" data-width="300"><p lang="en" dir="ltr">We really could use a SICP for DL. We have the Little Lisper for DL (<a href="https://t.co/su31hFJeUe">https://t.co/su31hFJeUe</a>) but that&#39;s a different type of book entirely.</p>&mdash; Shriram Krishnamurthi (primary: Bluesky) (@ShriramKMurthi) <a href="https://x.com/ShriramKMurthi/status/2051049923617968353?ref_src=twsrc%5Etfw">May 3, 2026</a></blockquote></div>
 
 Pur shortly, <span class="smallcaps">SITP</span>, is a function that maps learners from the product type of
-an introductory computer science book such as [<span class="smallcaps">DCIC</span> (Fisler et al. 2025)](https://dcic-world.org/) and an introductory systems programming book such as [<span class="smallcaps">TRPL</span> (Klabnik et al. 2026)](https://doc.rust-lang.org/book/) with experimental modifications [(Crichton et al. 2023)](https://rust-book.cs.brown.edu/experiment-intro.html)
-to a frontier model report such as the frontier technical report of [The Llama 3 Herd of Models (Meta 2024)](https://arxiv.org/abs/2407.21783) and frontier systems book such as Hugging Face's [Ultra Scale Book (Tazi et al. 2025)](https://huggingface.co/spaces/nanotron/ultrascale-playbook).
+an introductory computer science book such as [<span class="smallcaps">DCIC</span> (Fisler et al. 2025)](https://dcic-world.org/) and an introductory systems programming book like [<span class="smallcaps">TRPL</span> (Klabnik et al. 2015), (Crichton et al. 2022)](https://doc.rust-lang.org/book/)
+to a frontier model report of [The Llama 3 Herd of Models (Meta 2024)](https://arxiv.org/abs/2407.21783) and frontier systems book like Hugging Face's [Ultra Scale Book (Tazi et al. 2025)](https://huggingface.co/spaces/nanotron/ultrascale-playbook).
 
 $$
 \begin{aligned}
 \text{SITP}&: \href{https://dcic-world.org/}{\text{DCIC}} \times \href{https://rust-book.cs.brown.edu/}{\text{TRPL}} \to \href{https://arxiv.org/pdf/2407.21783}{\text{LLAMA3}} \times \href{https://huggingface.co/spaces/nanotron/ultrascale-playbook}{\text{USPB}} \\
-\text{SITP} &:= \href{https://htdp.org/}{\text{HTDP}}(\href{https://www.stat.uchicago.edu/~lekheng/courses/309/books/Trefethen-Bau.pdf}{\text{NLA}}, \href{https://www.math.kent.edu/~reichel/courses/optimization/Numerical_Optimization.pdf}{\text{NO}}, \href{https://web.stanford.edu/~jurafsky/slp3/}{\text{SLP}}, \href{https://www.bishopbook.com/}{\text{DL}}, \href{http://incompleteideas.net/book/the-book-2nd.html}{\text{RL}}, \href{https://epubs.siam.org/doi/book/10.1137/1.9781611972078}{\text{TAODCP}}, \href{https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1}{\text{PMPP}})
+\text{SITP} &:= \href{https://htdp.org/}{\text{HTDP}}(\href{https://web.stanford.edu/~jurafsky/slp3/}{\text{SLP}}, \href{https://www.bishopbook.com/}{\text{DL}}, \href{http://incompleteideas.net/book/the-book-2nd.html}{\text{RL}}, \href{https://epubs.siam.org/doi/book/10.1137/1.9781611972078}{\text{TAODCP}}, \href{https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1}{\text{PMPP}}, \href{https://www.stat.uchicago.edu/~lekheng/courses/309/books/Trefethen-Bau.pdf}{\text{NLA}}, \href{https://www.math.kent.edu/~reichel/courses/optimization/Numerical_Optimization.pdf}{\text{NO}})
 \end{aligned}
 $$
 
@@ -70,9 +75,14 @@ where the function $\text{HTDP}(\cdot)$ is the systematic and principled design 
 In the same way that we use non-intersective adjectives in the distinctions of fake gun vs gun, non-tight language model vs language model, there is also the teaching professor vs professor<span class="sidenote-number"></span><span class="sidenote">*"I think of the position as having “twice” the teaching and “half” the research as an assistant professor (of course individual approaches can and do differ!)." -- [@JoePolitz, September 5, 2024](https://x.com/JoePolitz/status/1831797256871375332)*</span>.
 That is, <span class="smallcaps">SITP</span> applies the form of <span class="smallcaps">HTDP</span> developed by such teaching professors to the substance of deep learning. What then, is such a form?
 
-The [How to Design Programs](https://htdp.org/) <span class="smallcaps">HTDP</span> text  <span class="sidenote-number"></span><span class="sidenote">*This was the actual text used at my alma matter. Thank you to [Professor Ragde](https://cs.uwaterloo.ca/~plragde/flaneries/) for bringing it over, and to [Professor Vasiga](https://cs.uwaterloo.ca/~tmjvasig/) for bringing it to life.*</span> was also seminal in that it was the first computer science text to treat curriculum design *as* scientific research and an engineering problem [(Felleisen et al. 2004)](https://cs.brown.edu/people/sk/Publications/Papers/Published/fffk-htdp-vs-sicp-journal/), building *off* the shoulders of the giant that <span class="smallcaps">SICP</span> (Abelson and Sussman 1996) is.
+Although there are specific tactics and design choices which I'll outline below, in short it's people who **care** that others **learn**. In short, empathy.<span class="sidenote-number"></span><span class="sidenote">*They also tend to enjoy programming with Lisp, Scheme, and Racket. Mileage may vary.*</span>
+This is no different from the __mechanical empathy__ performance engineers have for every cycle and nanosecond of their kernels take. Nor is it different from the __taste__ artificial intelligence researcher have for every label and dataset in the corpus that is fed to their neural nets.
 
->  First, the book discusses explicitly how programs should be constructed. Second, to tame the complexity of programming, it defines a series of teaching languages based on Scheme that represent five distinct knowledge levels through which students pass during their first course. The levels correspond to the complexity of data definitions that the program design guidelines use. Third, the book uses exercises to reinforce the explicit guidelines on program design; few, if any, exercises are designed for the sake of domain knowledge. Finally, the book uses more accessible forms of domain knowledge than <span class="smallcaps">SICP</span>. Because of this shift in emphasis, we gave our book the title How to Design Programs (<span class="smallcaps">HTDP</span>).
+
+
+<!-- The [How to Design Programs](https://htdp.org/) <span class="smallcaps">HTDP</span> text  <span class="sidenote-number"></span><span class="sidenote">*This was the actual text used at my alma matter. Thank you to [Professor Ragde](https://cs.uwaterloo.ca/~plragde/flaneries/) for bringing it over, and to [Professor Vasiga](https://cs.uwaterloo.ca/~tmjvasig/) for bringing it to life.*</span> was also seminal in that it was the first computer science text to treat curriculum design *as* scientific research and an engineering problem [(Felleisen et al. 2004)](https://cs.brown.edu/people/sk/Publications/Papers/Published/fffk-htdp-vs-sicp-journal/), building *off* the shoulders of the giant that <span class="smallcaps">SICP</span> (Abelson and Sussman 1996) is.
+
+>  First, the book discusses explicitly how programs should be constructed. Second, to tame the complexity of programming, it defines a series of teaching languages based on Scheme that represent five distinct knowledge levels through which students pass during their first course. The levels correspond to the complexity of data definitions that the program design guidelines use. Third, the book uses exercises to reinforce the explicit guidelines on program design; few, if any, exercises are designed for the sake of domain knowledge. Finally, the book uses more accessible forms of domain knowledge than <span class="smallcaps">SICP</span>. Because of this shift in emphasis, we gave our book the title How to Design Programs (<span class="smallcaps">HTDP</span>). -->
 
 <!-- *the concreteness fading [(Fyfe et al. 2014)](https://eric.ed.gov/?id=EJ1036777) of declarative concepts in mathematics [(Hestenes et al. 1992)](https://gwern.net/doc/science/physics/1992-hestenes.pdf)* by presenting  notions just in time by defining them by their context, and iteratively refining (progressive disclosure) such concepts from the informal to formal ending in HtDP-style Intermezzos<span class="sidenote-number"></span><span class="sidenote">*Which present the formal syntax and semantics of a language.*</span>.
 
@@ -213,7 +223,8 @@ August 2026<br>
 
 ## Acknowledgements
 
-Cloud-V a community platform, an initiative of 10xEngineers for providing access to RVV1.0 compliant RISC-V development boards
+Cloud-V a community platform, an initiative of 10xEngineers for providing access to RVV1.0 compliant RISC-V development boards.
+Lambda Labs for providing compute credits and access to NVIDIA GPUs.
 
 
 

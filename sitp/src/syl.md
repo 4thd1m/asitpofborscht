@@ -1,4 +1,4 @@
-![](./assets/tsfm4.webp)
+<!-- ![](./assets/tsfm4.webp) -->
 
 # Singularity Systems Syllabus
 
