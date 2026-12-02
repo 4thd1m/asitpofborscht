@@ -52,7 +52,7 @@ Given how the Bitter Lesson and Scaling Laws created evolutionary to turn our de
 into full-fledged systems with fusion compilers and inference engines all powered by tensor cores,
 where is the book that can lead me through various layers of software 2.0 abstraction the same way SICP led us all through software 1.0's substitution model, environment model, evaluator model, dand translator + register model of compute?
 
-While I found two excellent resources on building your own torch-like autograd by Tianqi Chen's 10-414 Carnegie Mellon and Alexander Rush's CS5781 at Cornell,ddd
+While I found two excellent resources on building your own torch-like autograd by Tianqi Chen's 10-414 Carnegie Mellon and Alexander Rush's CS5781 at Cornell,
 I personally would have enjoyed a more unified resource that took me from math, to deep learning, to deep learning systems in a *single unbroken sequence of thought*,
 and perhaps others would feel similarly. That is the genesis story for this book, whose central research question is the following: **What does the SICP for deep learning look like**?
 

@@ -1,4 +1,10 @@
-![](./assets/flammarion.webp)
+<div class="holo">
+<div class="holo-card">
+<img src="./assets/flammarion.webp" alt="" width="504" height="485">
+<div class="holo-shine"></div>
+<div class="holo-glare"></div>
+</div>
+</div>
 
 <!-- <small>*Ἀγεωμέτρητος μηδεὶς εἰσίτω.*</small><br>
 <small>*οὐκ ἔστιν βασιλικὴ ἀτραπὸς εἰς τὴν γεωμετρίαν.*</small><br> -->
