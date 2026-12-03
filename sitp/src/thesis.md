@@ -54,7 +54,7 @@ where is the book that can lead me through various layers of software 2.0 abstra
 
 While I found two excellent resources on building your own torch-like autograd by Tianqi Chen's 10-414 Carnegie Mellon and Alexander Rush's CS5781 at Cornell,
 I personally would have enjoyed a more unified resource that took me from math, to deep learning, to deep learning systems in a *single unbroken sequence of thought*,
-and perhaps others would feel similarly. That is the genesis story for this book, whose central research question is the following: **What does the SICP for deep learning look like**?
+and perhaps others would feel similarly. That is the genesis story for this book, whose north star (or stated more audaciously, central research question) is the following: **What does the SICP for deep learning look like**?
 
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I mean, it&#39;s fun, just not necessary. <br><br>your book looks cool.</p>&mdash; Sasha Rush (@srush_nlp) <a href="https://x.com/srush_nlp/status/2115908992191099050?ref_src=twsrc%5Etfw">October 29, 2026</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
 

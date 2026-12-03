@@ -17,7 +17,7 @@
 <!-- <small>*`with``[`🐍 Python`](https://www.python.org/)`,`[`🦀 Rust`](https://rust-lang.org/)`, and`[`🦀🚀 CUDA Rust`](https://nvlabs.github.io/cuda-oxide/)`programming languages!`*</small><br/> -->
 
 
-*A new breadth of mathematical computer science for the world of artificial intelligence*<br/>
+*A new breadth of mathematical computer science for the singularity of artificial intelligence*<br/>
 *Made with 🖤🪻 by [Jeffrey Zhang](https://x.com/4thd1m), [University of Waterloo (BMath)](https://academic-calendar-archive.uwaterloo.ca/undergraduate-studies/2022-2023/group/u-Waterloo-Faculty-of-Mathematics.html)*
 <br/>
 *Made possible by [Lambda Labs Research Grant](https://lambda.ai/research)*<br/>
