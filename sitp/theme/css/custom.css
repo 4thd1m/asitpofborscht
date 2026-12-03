@@ -2732,11 +2732,14 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   filter: brightness(0.6) contrast(4);
 }
 
+/* poke-holo's glare runs out to black, shading everything away from the
+   pointer; against these already-dark engravings that read as the card going
+   dim. Here it fades to transparent instead, so the far side stays as printed
+   and only the pointer's side lights up. */
 .holo-glare {
   display: grid;
   background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
-    hsla(0, 0%, 100%, 0.8) 10%, hsla(0, 0%, 100%, 0.65) 20%, hsla(0, 0%, 0%, 0.5) 90%);
-  filter: brightness(0.8) contrast(1.5);
+    hsla(0, 0%, 100%, 0.7) 10%, hsla(0, 0%, 100%, 0.45) 25%, hsla(0, 0%, 100%, 0) 75%);
   mix-blend-mode: overlay;
   opacity: calc(var(--card-opacity) * 0.8);
 }
@@ -2745,7 +2748,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   content: "";
   grid-area: 1 / 1;
   background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
-    hsl(180, 100%, 95%) 5%, hsla(0, 0%, 39%, 0.25) 55%, hsla(0, 0%, 0%, 0.36) 110%);
+    hsl(180, 100%, 95%) 5%, hsla(180, 100%, 95%, 0) 45%);
   mix-blend-mode: overlay;
   filter: brightness(0.6) contrast(3);
 }
