@@ -6,6 +6,59 @@ import borscht
 from ..tensor_managed import Tensor1
 from . import functional as F
 
+# """
+#     takes the previous block_size tokens, encodes them with a lookup table,
+#     concatenates the vectors and predicts the next token with an MLP.
+
+#     Reference:
+#     Bengio et al. 2003 https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf
+#     """
+
+# - nn.Embedding
+# - nn.Sequential
+#     - nn.Linear
+#     - nn.Tanh
+#     - nn.Linear
+
+# F.cross_entropy
+
+# .backward()
+
+# 1. Create (Define)
+# 2. Read   (Print)
+# 3. Update (Forward)
+
+"""
+>>> import borscht
+>>> import borscht.nn as nn
+>>> import borscht.nn.functional as F
+>>> class MLP(nn.Module):
+...     def __init__(self, config):
+...         super().__init__()
+...         self.block_size = config.block_size
+...         self.vocab_size = config.vocab_size
+...         self.wte = nn.Embedding(config.vocab_size + 1, config.n_embd)  # +1 for <BLANK>
+...         self.mlp = nn.Sequential(
+...             nn.Linear(self.block_size * config.n_embd, config.n_embd2),
+...             nn.Tanh(),
+...             nn.Linear(config.n_embd2, self.vocab_size),
+...         )
+...
+...     def forward(self, idx, targets=None):
+...         embs = []
+...         for k in range(self.block_size):
+...             embs.append(self.wte(idx))
+...             idx = borscht.roll(idx, 1, 1)
+...             idx[:, 0] = self.vocab_size  # special <BLANK> token
+...         logits = self.mlp(borscht.cat(embs, -1))
+...         loss = None
+...         if targets is not None:
+...             loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1), ignore_index=-1)
+...         return logits, loss
+>>> class Config: block_size, vocab_size, n_embd, n_embd2 = 3, 27, 8, 16
+>>> model = MLP(Config())
+>>> [p.shape for p in model.parameters()]   # fill in once Embedding/Sequential exist
+"""
 
 class Module:
     """The base class of every layer: a callable bag of parameters.

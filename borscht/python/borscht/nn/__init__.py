@@ -39,7 +39,8 @@
 #     Chapter 3.3 Learning Dynamic Representations with Attention
 
 # However, the one recommend pre-requiste for reading Part 2 of borscht's literary source is
-# familiarity with the art of programming continuous mathematics — that is, probability theory, linear algebra, and vector calculus.
+# familiarity with the elements of continuous mathematics — that is, probability theory, linear algebra, and vector calculus.
+#              and the art of differentiable programming (specifying an architecture with linear algebra, scoring it’s parameters with a probabilistic measure, and optimizing such measure with calculus)
 # If you want to revisit your foundation in the mathematics for machine learning, see
 #   Chapter 1. Self-Supervised Sequence Learning with Single-Layer Networks
 #     Chapter 1.1 From Certain to Uncertain Knowledge
