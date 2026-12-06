@@ -18,7 +18,7 @@ as it's goal is to serve a similar role for software 2.0 as
 (<span class="smallcaps">SICP</span>) did for software 1.0.
 Written by Harold Abelson and Gerald Sussman with Julie Sussman, <span class="smallcaps">SICP</span> took learners on a whimsical whirlwind tour throughout the essence of computation
 starting with the elements of programs with functional programming, higher order functions, data abstraction, streams,
-and ending with programming their own programming languages with virtual interpreters and compilers to register machines.
+and ending with programming their own programming languages with virtual interpreters and register machine-based compiler.
 Although perhaps somewhat more inconspicuous, there also exists [The Structure and Interpretation of Classical Mechanics](https://groups.csail.mit.edu/mac/users/gjs/6946/sicm-html/book.html) <span class="smallcaps">(SICM)</span> (Sussman and Wisdom 2001) and [Functional Differential Geometry](https://library.oapen.org/handle/20.500.12657/26057) <span class="smallcaps">(FDG)</span> (Sussman and Wisdom 2013) which cover classical and quantum mechanics of physics respectively.
 We imagine that the next text would perhaps cover not statistical mechanics, but rather statistical machine learning,
 building off the already introduced Tensor in <span class="smallcaps">FDM</span>.
@@ -32,10 +32,10 @@ My alma matter was amongst those which took the <span class="smallcaps">SICP</sp
 for someone coming into first year college have taken some elementary computer science courses from high school, it blew my mind (Lambda Calculus!).
 After graduating college in 2022, I followed my curiosity for diving deeper into the souls of our machine by going on to developing industrial languages and
 runtimes.<span class="sidenote-number"></span><span class="sidenote">*"There is only one project, architecture, operating system and languages, compiler, it's only one project. It's all together." -- Boris Babayan*</span>.
-Particularly, I hacked on languages with [domain specific cloud compilers](https://www.infoq.com/presentations/deploy-pipelines-coinbase/)
-and runtimes with [cloud provisioners, and cloud garbage collectors](https://www.infoq.com/presentations/coinbase-terraform-earth/).
+Particularly, I hacked on languages and runtimes with [domain specific cloud compilers](https://www.infoq.com/presentations/deploy-pipelines-coinbase/) and [cloud provisioners with decomissioners](https://www.infoq.com/presentations/coinbase-terraform-earth/) respectively.
 At the end of 2022 though, when <span class="smallcaps">ChatGPT</span> was released by OpenAI my mind was blown and sniped twice more.
-As someone programming since high school, I couldn't believe it at all.
+As someone programming since high school, I couldn't believe it at all!
+The machines started speaking back to us in *our* own natural language!?
 After two more years of hacking on cloud languages and runtimes, I started my transition from
 domain specific cloud compilers from <span class="smallcaps">GPS</span> to <span class="smallcaps">TERRAFORM</span> to domain specific tensor compilers from <span class="smallcaps">TORCH</span> to <span class="smallcaps">TRITON</span>.<span class="sidenote-number"></span><span class="sidenote">*It turns out there is effectively zero overlap except that they are both compilers in that they take some source program and produce some target program.*</span>
 
