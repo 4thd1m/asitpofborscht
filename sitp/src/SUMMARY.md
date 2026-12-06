@@ -2,7 +2,6 @@
 [Dedication](./dedi.md)
 [Playground](./play.md)
 [Course Thesis](./thesis.md)
-[Syllabus](./syl.md)
 [I. Elements of Networks](./1.md)
 [II. Neural Networks](./2.md)
 [III. Scaling Networks]()
