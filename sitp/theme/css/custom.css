@@ -1782,6 +1782,18 @@ html.coal img.hipowl {
   content: url("../../assets/hipowl_dark.webp");
 }
 
+html.navy img.die,
+html.ayu img.die,
+html.coal img.die {
+  content: url("../../assets/die_dark.webp");
+}
+
+html.navy img.die_matrix_nabla,
+html.ayu img.die_matrix_nabla,
+html.coal img.die_matrix_nabla {
+  content: url("../../assets/die_matrix_nabla_dark.webp");
+}
+
 /* Theme-dependent probability-space diagram, mirroring the owl swap above. */
 html.coal img.probspace,
 html.navy img.probspace,

@@ -63,8 +63,8 @@ and I wasn't sure how to bridge myself to industrial deep learning systems like 
 
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I mean, it&#39;s fun, just not necessary. <br><br>your book looks cool.</p>&mdash; Sasha Rush (@srush_nlp) <a href="https://x.com/srush_nlp/status/2115908992191099050?ref_src=twsrc%5Etfw">October 29, 2026</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
 
-Shortly after, I decided to take the plunge and started drinking from the firehose of deep learning canon:
-(Hastie et al.,), (Goodfellow et al.), you name it.
+Shortly after, I decided to take the plunge and started drinking from the firehose of deep learning canon
+such as (Duda et al., 1973), (Wasserman 2004), (Mackay 2003), (Hastie et al. 2001) , (Goodfellow et al. 2015), and (Bishop and Bishop 2023).
 The one thought I could not get out of my head was *where is the <span class="smallcaps">SICP</span> for software 2.0*?
 Given how the Bitter Lesson and Scaling Laws created evolutionary to turn our deep learning frameworks
 into full-fledged systems with fusion compilers and inference engines all powered by tensor cores,
@@ -73,6 +73,8 @@ where is the book that can lead me through various layers of software 2.0 abstra
 While I found two excellent resources on building your own torch-like autograd by Tianqi Chen's 10-414 Carnegie Mellon and Alexander Rush's CS5781 at Cornell,
 I personally would have enjoyed a more unified resource that took me from math, to deep learning, to deep learning systems in a *single unbroken sequence of thought*,
 and perhaps others would feel similarly. That is the genesis story for this book, whose north star (or stated more audaciously, central research question) is the following: **What does the SICP for deep learning look like**?
+In other words, what is one possible pedagogical basis for the convex hull of artificial intelligence?
+
 
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet" data-conversation="none" data-width="300"><p lang="en" dir="ltr">We really could use a SICP for DL. We have the Little Lisper for DL (<a href="https://t.co/su31hFJeUe">https://t.co/su31hFJeUe</a>) but that&#39;s a different type of book entirely.</p>&mdash; Shriram Krishnamurthi (primary: Bluesky) (@ShriramKMurthi) <a href="https://x.com/ShriramKMurthi/status/2051049923617968353?ref_src=twsrc%5Etfw">May 3, 2026</a></blockquote></div>
 

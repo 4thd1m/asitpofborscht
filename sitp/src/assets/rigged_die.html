@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histogram of a Rigged Die</title>
+<!-- Frequentist estimate of a rigged die's distribution, embedded in ch. 1.2 via
+     iframe next to p_X(x) := lim count(x)/n. The die is loaded toward six
+     (p = 1/2 for six, 1/10 for each other face). Each 10 s loop rolls it
+     n = 1 -> 10,000 times on a log-time sweep: a conveyor of the latest rolls
+     runs along the top while the bars count(x)/n start out wild and settle.
+     Every loop uses a fresh seed, so the early noise differs while the limit
+     does not. Click the figure (or the button, or press space) to pause.
+     Append #final to the src for a still of the last frame. -->
+<style>
+  /* Same New Computer Modern faces as the book body (theme/fonts/fonts.css); src/fonts/ ships them. */
+  @font-face { font-family: "New Computer Modern"; font-style: normal; font-weight: 400; src: url("../fonts/NewCM10-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "New Computer Modern"; font-style: italic; font-weight: 400; src: url("../fonts/NewCM10-Italic.woff2") format("woff2"); }
+  /* One palette per mdbook theme: text and axes take the theme's own --fg (mdbook
+     front-end/css/variables.css), bars the Okabe-Ito blue that --okabe-blue in
+     theme/css/custom.css uses for light vs. dark themes. */
+  :root, :root[data-theme="light"] { --fg: #111; --axis: #222; --grid: rgba(0,0,0,.08); --est: #0072b2; }
+  :root[data-theme="rust"] { --fg: #262625; --axis: #262625; --grid: rgba(0,0,0,.09); --est: #0072b2; }
+  :root[data-theme="coal"] { --fg: #98a3ad; --axis: #98a3ad; --grid: rgba(255,255,255,.08); --est: #56b4e9; }
+  :root[data-theme="navy"] { --fg: #bcbdd0; --axis: #bcbdd0; --grid: rgba(255,255,255,.09); --est: #56b4e9; }
+  :root[data-theme="ayu"]  { --fg: #c5c5c5; --axis: #c5c5c5; --grid: rgba(255,255,255,.09); --est: #56b4e9; }
+  /* mdbook sets `color-scheme: dark` on the page for coal/navy/ayu. When an
+     iframe's color-scheme differs from its embedder's, the browser paints an
+     opaque canvas (white) behind it no matter how transparent its background
+     is, so the frame has to declare the same scheme as the theme it follows. */
+  :root, :root[data-theme="light"], :root[data-theme="rust"] { color-scheme: light; }
+  :root[data-theme="coal"], :root[data-theme="navy"], :root[data-theme="ayu"] { color-scheme: dark; }
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  body, svg text { color: var(--fg); font-family: "New Computer Modern", "CMU Serif", "Latin Modern Roman", "Times New Roman", serif; }
+  svg { display: block; width: 100%; height: auto; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  svg:focus { outline: none; }
+  .static svg { cursor: default; }
+  .tick { font-size: 17px; fill: var(--fg); }
+  .title { font-size: 18px; fill: var(--fg); }
+  .readout { font-size: 22px; fill: var(--fg); font-variant-numeric: tabular-nums; }
+  .val { font-size: 15px; fill: var(--est); text-anchor: middle; font-variant-numeric: tabular-nums; }
+  .axis { stroke: var(--axis); stroke-width: 1; fill: none; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .bar { fill: var(--est); fill-opacity: .85; }
+  .it { font-style: italic; }
+  /* Dice are <use>s of one symbol per face, drawn in currentColor. */
+  .die { color: var(--axis); }
+  .die.hot { color: var(--est); }
+  #btn rect { fill: transparent; stroke: var(--axis); stroke-width: 1.2; opacity: .55; }
+  #btn path { fill: var(--axis); }
+  #btn:hover rect, svg:focus-visible #btn rect { opacity: 1; stroke: var(--est); }
+  #btn:hover path, svg:focus-visible #btn path { fill: var(--est); }
+  .static #btn { display: none; }
+</style>
+</head>
+<body>
+<svg id="fig" viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg" role="img" tabindex="0"
+     aria-label="Histogram of count(x)/n for a die loaded toward six, converging to its true probabilities as the number of rolls n grows to 10,000. Press space to pause."></svg>
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("fig");
+  const el = (tag, attrs = {}, parent = svg) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e);
+    return e;
+  };
+
+  // ---------- theme: follow the book's mdbook theme, else the OS ----------
+  // Read the parent's theme class when same-origin; otherwise use the theme the
+  // book posts in (theme/js/custom.js); standalone, follow the OS (dark -> ayu,
+  // the book's preferred_dark_theme).
+  const THEMES = ["light", "rust", "coal", "navy", "ayu"];
+  let posted = null;
+  const applyTheme = () => {
+    let theme = null;
+    try {
+      if (parent !== window) theme = THEMES.find(t => parent.document.documentElement.classList.contains(t)) ?? null;
+    } catch (e) {}
+    theme ??= posted ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "ayu" : "light");
+    document.documentElement.dataset.theme = theme;
+  };
+  addEventListener("message", e => {
+    if (e.source === parent && e.data?.type === "sitp-theme" && THEMES.includes(e.data.theme)) {
+      posted = e.data.theme;
+      applyTheme();
+    }
+  });
+  applyTheme();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+  try {
+    new MutationObserver(applyTheme).observe(parent.document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  } catch (e) {}
+
+  // ---------- the rigged die ----------
+  const P = [0.1, 0.1, 0.1, 0.1, 0.1, 0.5]; // p_X(x) for faces 1..6
+  const N = 10000;                          // rolls per loop
+  const CDF = P.map((_, i) => P.slice(0, i + 1).reduce((a, b) => a + b, 0));
+  const mulberry32 = a => () => {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  // rolls[k] is the face of roll k+1; counts[6n + x] is count(x) after n rolls.
+  const rolls = new Uint8Array(N);
+  const counts = new Uint32Array(6 * (N + 1));
+  const reroll = seed => {
+    const rand = mulberry32(seed);
+    for (let k = 0; k < N; k++) {
+      const u = rand();
+      let x = 0;
+      while (x < 5 && u >= CDF[x]) x++;
+      rolls[k] = x;
+      for (let j = 0; j < 6; j++) counts[6 * (k + 1) + j] = counts[6 * k + j] + (j === x);
+    }
+  };
+
+  // ---------- dice: one <symbol> per face ----------
+  const defs = el("defs");
+  const PIPS = [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]],
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
+    [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]];
+  PIPS.forEach((pips, f) => {
+    const s = el("symbol", { id: `f${f}`, viewBox: "-50 -50 100 100" }, defs);
+    el("rect", { x: -46, y: -46, width: 92, height: 92, rx: 17, fill: "none", stroke: "currentColor", "stroke-width": 4.5 }, s);
+    for (const [a, b] of pips) el("circle", { cx: a * 26, cy: b * 26, r: 8.5, fill: "currentColor" }, s);
+  });
+  const die = (x, y, s, f, parent = svg) =>
+    el("use", { class: "die", href: `#f${f}`, x: x - s / 2, y: y - s / 2, width: s, height: s }, parent);
+
+  // ---------- layout ----------
+  const X0 = 78, X1 = 582, Y0 = 72, Y1 = 330; // plot box
+  const sy = v => Y1 - v * (Y1 - Y0);
+  const slot = (X1 - X0) / 6, BW = slot * 0.62;
+  const cx = i => X0 + slot * (i + 0.5);
+
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+    if (v) el("line", { class: "grid", x1: X0, x2: X1, y1: sy(v), y2: sy(v) });
+    el("line", { class: "axis", x1: X0 - 6, x2: X0, y1: sy(v), y2: sy(v) });
+    el("text", { class: "tick", x: X0 - 11, y: sy(v) + 6, "text-anchor": "end" }).textContent = v === 0 ? "0" : v === 1 ? "1" : String(v).replace(/^0/, "");
+  }
+  el("path", { class: "axis", d: `M${X0},${Y0 - 8}V${Y1}H${X1}` });
+  el("text", { class: "title", transform: `translate(24 ${(Y0 + Y1) / 2}) rotate(-90)`, "text-anchor": "middle" }).innerHTML =
+    `count(<tspan class="it">x</tspan>) / <tspan class="it">n</tspan>`;
+
+  const faces = P.map((_, i) => die(cx(i), Y1 + 30, 30, i));
+  const bars = P.map((_, i) => el("rect", { class: "bar", x: cx(i) - BW / 2, width: BW, y: Y1, height: 0 }));
+  const vals = P.map((_, i) => el("text", { class: "val", x: cx(i) }));
+
+  // Stream of rolls: a conveyor along the top, newest entering at the right.
+  const SY = 30, SS = 24, PITCH = 29, SR = 410, SL = X0 - 8; // y, die size, spacing, right/left edges
+  const K = Math.ceil((SR - SL) / PITCH) + 1;
+  el("rect", { x: SL, y: SY - SS, width: SR - SL + SS, height: 2 * SS }, el("clipPath", { id: "sclip" }, defs));
+  const stream = el("g", { "clip-path": "url(#sclip)" });
+  const slots = Array.from({ length: K }, () => el("use", { class: "die", width: SS, height: SS, y: SY - SS / 2 }, stream));
+
+  const readout = el("text", { class: "readout", x: 538, y: SY + 8, "text-anchor": "end" });
+
+  // pause / play button
+  const btn = el("g", { id: "btn", transform: `translate(${X1 - 13} ${SY})` });
+  el("rect", { x: -13, y: -13, width: 26, height: 26, rx: 5 }, btn);
+  const icon = el("path", {}, btn);
+  const PAUSE = "M-5,-6h3.5v12h-3.5zM1.5,-6h3.5v12h-3.5z", PLAY = "M-4,-7L7,0L-4,7z";
+
+  // ---------- animation ----------
+  // n sweeps 1 -> N on a log scale, so the noisy first handful of rolls gets as
+  // much screen time as the last few thousand. Hold on the converged histogram,
+  // fade, repeat with a new seed. CYCLE is shared by every animated figure in
+  // the book (10 s), and the phase comes from the wall clock, so they all move
+  // in step until the reader pauses this one.
+  const LEAD = 400, SWEEP = 6600, HOLD = 2300, FADE = 700;
+  const CYCLE = LEAD + SWEEP + HOLD + FADE;
+  const clamp = t => Math.max(0, Math.min(1, t));
+  const frame = t => {
+    const s = clamp((t - LEAD) / SWEEP);
+    const nf = 10 ** (s * Math.log10(N));
+    const n = Math.min(N, Math.max(1, Math.floor(nf)));
+    const frac = n < N ? nf - n : 0; // how far the conveyor has slid since roll n landed
+    const op = String(1 - clamp((t - CYCLE + FADE) / FADE));
+    for (let i = 0; i < 6; i++) {
+      const f = counts[6 * n + i] / n;
+      bars[i].setAttribute("y", sy(f));
+      bars[i].setAttribute("height", Y1 - sy(f));
+      vals[i].setAttribute("y", sy(f) - 7);
+      vals[i].textContent = f.toFixed(n < 100 ? 2 : 3).replace(/^0/, "");
+      bars[i].style.opacity = vals[i].style.opacity = op;
+      faces[i].classList.toggle("hot", n < 60 && i === rolls[n - 1]);
+    }
+    slots.forEach((u, j) => { // j = 0 is roll n, the newest
+      const k = n - 1 - j;
+      if (k < 0) { u.style.display = "none"; return; }
+      const x = SR - (j + frac) * PITCH;
+      u.style.display = "";
+      u.setAttribute("href", `#f${rolls[k]}`);
+      u.setAttribute("x", x - SS / 2);
+      u.classList.toggle("hot", j === 0);
+      u.style.opacity = String(clamp((x - SL) / (SR - SL)) ** 0.8 * (1 - clamp((t - CYCLE + FADE) / FADE)));
+    });
+    readout.innerHTML = `<tspan class="it">n</tspan> = ${n.toLocaleString("en-US")}`;
+    readout.style.opacity = op;
+  };
+
+  if (location.hash === "#final" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.body.classList.add("static");
+    reroll(2026);
+    frame(CYCLE - FADE);
+  } else {
+    // The local clock is the wall clock minus time spent paused.
+    let offset = 0, pausedAt = null, raf = null, visible = false, seed = null;
+    const clock = () => (pausedAt ?? Date.now()) - offset;
+    const render = () => {
+      const now = clock(), c = Math.floor(now / CYCLE);
+      if (c !== seed) { seed = c; reroll(c >>> 0); }
+      frame(now - c * CYCLE);
+    };
+    const step = () => { render(); raf = requestAnimationFrame(step); };
+    const run = () => {
+      cancelAnimationFrame(raf);
+      raf = visible && pausedAt === null ? requestAnimationFrame(step) : null;
+      icon.setAttribute("d", pausedAt === null ? PAUSE : PLAY);
+    };
+    const toggle = () => {
+      if (pausedAt === null) pausedAt = Date.now();
+      else { offset += Date.now() - pausedAt; pausedAt = null; }
+      run();
+    };
+    svg.addEventListener("click", toggle);
+    svg.addEventListener("keydown", e => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+    });
+    render();
+    new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      run();
+    }, { threshold: 0.3 }).observe(svg);
+  }
+})();
+</script>
+</body>
+</html>

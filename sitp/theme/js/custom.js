@@ -2115,3 +2115,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 2000);
   });
 });
+
+// Theme hand-off to embedded figures (src/assets/*.html in an <iframe>). They
+// read the parent's theme class directly when same-origin, but that read throws
+// where the iframe is treated as cross-origin (file:// builds, some hosts), so
+// the current mdbook theme is also posted to them: on load, on every switch.
+(function () {
+  var THEMES = ["light", "rust", "coal", "navy", "ayu"];
+  var html = document.documentElement;
+  function current() {
+    for (var i = 0; i < THEMES.length; i++) if (html.classList.contains(THEMES[i])) return THEMES[i];
+    return "light";
+  }
+  function post(frame) {
+    try { frame.contentWindow.postMessage({ type: "sitp-theme", theme: current() }, "*"); } catch (e) {}
+  }
+  function frames() { return document.querySelectorAll('iframe[src*="assets/"]'); }
+  function broadcast() { frames().forEach(post); }
+  frames().forEach(function (f) { f.addEventListener("load", function () { post(f); }); });
+  new MutationObserver(broadcast).observe(html, { attributes: true, attributeFilter: ["class"] });
+  broadcast();
+})();
