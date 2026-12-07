@@ -5,6 +5,22 @@
 
 ## The Structure and Interpretation of The AI Curriculum
 
+<div class="epigraph">
+
+In the days when Sussman was a novice Minsky once came to him as he sat hacking at the PDP-6.<br><br>
+"What are you doing?", asked Minsky.<br>
+"I am training a randomly wired neural net to play Tic-Tac-Toe."<br>
+"Why is the net wired randomly?", asked Minsky.<br>
+"I do not want it to have any preconceptions of how to play"<br>
+Minsky shut his eyes,<br>
+"Why do you close your eyes?", Sussman asked his teacher.<br>
+"So that the room will be empty."<br>
+At that momment, Sussman was enlightened<br>
+
+<span class="epigraph-source">*Sussman attains enlightenment*</span>
+
+</div>
+
 <!-- todo
 - curriculum. nanochat. muon optimizer. muon kernels.
 - progressive closure, knuth's deliberate lying. -->
