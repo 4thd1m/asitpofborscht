@@ -253,7 +253,7 @@ p.em-only {
    nothing left to line up with — and the `1 / -2` and `-2 / -1` placements above
    keep working unchanged against a two-track grid. Same breakpoint the sidenotes
    collapse at. */
-@media (max-width: 1000px) {
+@media (max-width: 740px) {
   .video-row {
     width: 100%;
     left: auto;
@@ -406,7 +406,7 @@ blockquote .cppnote {
   left: calc(-1 * var(--defnote-offset) - 20px);
 }
 
-/* `.cppnote-item` is the mobile echo: under 1000px there is no gutter, and
+/* `.cppnote-item` is the mobile echo: under 740px there is no gutter, and
    custom.js rebuilds these notes as list items at the foot of the chapter. The
    marker cannot ride along in the copied innerHTML the way a lecture's inline
    icon does, so the list item is given a class of its own and hangs the same
@@ -442,7 +442,7 @@ blockquote .cppnote {
    renders narrower than the 35% column. `!important` beats the inline styles
    the widget writes onto its own element. custom.js re-sweeps the stack once
    the iframe swaps in (see the ResizeObserver in the restack block); the card
-   goes away with the rest of the gutter under 1000px, which is why the same
+   goes away with the rest of the gutter under 740px, which is why the same
    quote also stands as an ordinary numbered sidenote in the prose. */
 .defnote-embed {
   opacity: 1;
@@ -909,7 +909,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
 
 /* Below the Tufte margin breakpoint the left gutter disappears: drop prompts
    inline above their box instead of letting them hang off-page. */
-@media (max-width: 1000px) {
+@media (max-width: 740px) {
   .nb-prompt {
     position: static;
     display: block;
@@ -919,10 +919,13 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   }
 }
 
-/* Tablet widths (an iPad, a narrow laptop window): too wide to drop the
-   margins, too narrow for two 37% gutters round the 750px measure. That takes
-   750 × 1.74 = 1305px of column plus 40px of page and content padding, and a
-   centered column short of it lets the sidenotes run off the right edge.
+/* Tablet widths (an iPad either way up, a narrow laptop window): too wide to
+   drop the margins, too narrow for two 37% gutters round the 750px measure.
+   The floor is 740px so the narrowest portrait iPad (the mini, 744px) keeps its
+   margins, at a measure of about 450px; only phones lose them. Two full
+   gutters take 750 × 1.74 = 1305px of column plus 40px of page and content
+   padding, and a centered column short of it lets the sidenotes run off the
+   right edge.
 
    So the gutters stop being mirror images. The sidenotes keep their full 37%:
    they are prose and need the width. The left gutter only has to hold
@@ -945,7 +948,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
    sidenote in the prose (see `.defnote-embed`). A blockquote's notes lose the
    20px push their desktop rule gives them, which here would run them off the
    left edge. */
-@media (1000px < width < 1345px) {
+@media (740px < width < 1345px) {
   :root {
     --defnote-offset: 20%;
   }
@@ -968,7 +971,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 740px) {
   .sidenote,
   .defnote,
   .lecnote,
@@ -1332,7 +1335,7 @@ p:has(+ ul) {
 /* Below the sidenote breakpoint there is no margin to sit in — stack instead.
    Declared here rather than in the breakpoint block above so it wins on order
    against the `.dual-margin` rule. */
-@media (max-width: 1000px) {
+@media (max-width: 740px) {
   .dual-margin {
     grid-template-columns: 1fr;
   }
@@ -1360,7 +1363,7 @@ p:has(+ ul) {
 }
 
 /* Stacked, there is no gutter to overhang into. */
-@media (max-width: 1000px) {
+@media (max-width: 740px) {
   .dual:not(.dual-margin) > *:not(pre, .nb-cell) + :is(pre, .nb-cell):last-child {
     margin-right: 0 !important;
   }
@@ -1378,7 +1381,7 @@ p:has(+ ul) {
    custom.js's job (the sidenote sweep after the snackbar block).
    Only bare <pre>s: a notebook pair hangs In[] prompts off its left side,
    which would run off the page, and is wrapped in a `.full-bleed` already. */
-@media (width > 1000px) {
+@media (width > 740px) {
   .dual:not(.dual-margin, .xref-body *, .full-bleed *):has(> pre:first-child + pre:last-child) {
     margin-left: calc(-1 * var(--defnote-offset));
     margin-right: calc(-1 * var(--margin-note-offset));
@@ -1398,7 +1401,7 @@ p:has(+ ul) {
    this split, since an image in a fifth of the measure would be a thumbnail.
    `:has()` cannot nest, so the math and the code are asked for in two separate
    `:has`. A plot row is left to the rules below, and a doc preview stacks. */
-@media (width > 1000px) {
+@media (width > 740px) {
   .dual:not(.dual-margin, .xref-body *):has(> :nth-last-child(2) > .katex-display):has(> :is(pre, .nb-cell):last-child):not(:has(.nb-out-img)) {
     grid-template-columns: minmax(calc((100% - 1.5rem) / 5), max-content) minmax(40%, 1fr);
   }
@@ -1424,7 +1427,7 @@ p:has(+ ul) {
    scrolling sideways in the narrow column. Nothing keeps the stack clear of a
    sidenote hung from just above the row. Stacked, the outputs stay under their
    code. */
-@media (width > 1000px) {
+@media (width > 740px) {
   .dual:not(.dual-margin):has(> *:not(pre, .nb-cell) + .nb-cell:last-child .nb-out-img) {
     position: relative;
     grid-template-columns: 1fr 4fr;
@@ -1756,7 +1759,7 @@ main :is(h1, h2, h3, h4, h5, h6) :is(.sidenote, .sidenote-number) {
   display: block;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 740px) {
   .epigraph {
     width: auto;
     margin-left: 2rem;
@@ -2201,7 +2204,7 @@ html.ayu  :is(.definition,.theorem,.lemma,.example)[data-title]::before {
 .box-notes .sidenote {
   float: none;
   clear: none;
-  display: block; /* also overrides the <=1000px `display:none` for margin notes */
+  display: block; /* also overrides the <=740px `display:none` for margin notes */
   position: relative; /* containing block for the absolutely-placed number */
   width: auto;
   margin: 0 0 0.35em 0;

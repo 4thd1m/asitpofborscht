@@ -1505,7 +1505,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function update() {
     const existing = content.querySelector(".mobile-sidenotes");
-    if (window.innerWidth <= 1000) {
+    if (window.innerWidth <= 740) {
       if (!existing) content.appendChild(buildSection());
     } else {
       if (existing) existing.remove();
