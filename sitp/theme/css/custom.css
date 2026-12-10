@@ -1791,6 +1791,18 @@ html.coal img.die {
   content: url("../../assets/die_dark.webp");
 }
 
+html.navy img.perp_ant,
+html.ayu img.perp_ant,
+html.coal img.perp_ant {
+  content: url("../../assets/perp_ant_dark.webp");
+}
+
+html.navy img.perp_oai,
+html.ayu img.perp_oai,
+html.coal img.perp_oai {
+  content: url("../../assets/perp_oai_dark.webp");
+}
+
 html.navy img.die_matrix_nabla,
 html.ayu img.die_matrix_nabla,
 html.coal img.die_matrix_nabla {
