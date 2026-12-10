@@ -2855,22 +2855,21 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   }
 }
 
-/* A chapter summary's key points, listed beside the mascot inside a `> [!NOTE]`.
+/* A chapter summary's key points, listed beside the mascot.
    Flex rather than the mascot's usual `float: left` because a float only
    shortens the lines beside it: once the list runs past the image's height its
    items wrap back underneath the mascot. As a flex item the list keeps its own
    column for its full height.
 
-       > [!NOTE]
-       > <div class="summary-points">
-       > <img class="die" src="./assets/die.webp" alt="">
-       > <div>
-       >
-       > - **point one**
-       > - **point two**
-       >
-       > </div>
-       > </div>
+       <div class="summary-points">
+       <img class="die" src="./assets/die.webp" alt="">
+       <div>
+
+       - **point one**
+       - **point two**
+
+       </div>
+       </div>
 */
 .summary-points {
   display: flex;
