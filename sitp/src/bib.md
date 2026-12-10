@@ -6,6 +6,8 @@ Al-Faisal, Faisal, and Ty Ghaswala. 2026. “MATH 235: Linear Algebra 2 for Hono
 
 Axler, Sheldon. 2026. Linear Algebra Done Right. <https://linear.axler.net/LADR4e.pdf>.
 
+Bishop, Christopher M., and Hugh Bishop. 2024. *Deep Learning: Foundations and Concepts*. Springer. <https://www.bishopbook.com/>.
+
 Bryant, Randal E., and David R. O’Hallaron. 2015. Computer Systems. Addison-Wesley.
 
 Chan, Stanley H. 2021. *Introduction to Probability for Data Science*. Michigan Publishing. <https://probability4datascience.com/>.
@@ -16,11 +18,13 @@ Felleisen, Matthias, Robert Bruce Findler, Matthew Flatt, and Shriram Krishnamur
 
 Fisler, Kathi, Shriram Krishnamurthi, Benjamin S. Lerner, and Joe Gibbs Politz. 2025. *A Data-Centric Introduction to Computing*. <https://dcic-world.org/>.
 
-Fog, Agner. n.d. “Software Optimization Resources. C++ and Assembly. Windows, Linux, BSD, Mac OS X.” Agner.Org. Accessed November 10, 2026. <https://agner.org/optimize/>
+Fog, Agner. n.d. “Software Optimization Resources. C++ and Assembly. Windows, Linux, BSD, Mac OS X.” Agner.Org. <https://agner.org/optimize/>
 
 Forrest, Barbara, and Brian Forrest. 2020. “Math 147 Honours Calculus 1 Advanced Course Notes.” Course notes, University of Waterloo. <https://www.math.uwaterloo.ca/~beforres/M147/CourseNotes/Forrest_M147CN_F20.pdf>.
 
-Geijn, Robert van de, Margaret Myers, and Devangi Parikh. n.d. “Programming for High Performance.” Utexas.Edu. Accessed November 10, 2026. <https://www.cs.utexas.edu/~flame/laff/pfhp/>.
+Geijn, Robert van de, Margaret Myers, and Devangi Parikh. n.d. “Programming for High Performance.” Utexas.Edu. <https://www.cs.utexas.edu/~flame/laff/pfhp/>.
+
+Goodfellow, Ian, Yoshua Bengio, and Aaron Courville. 2016. *Deep Learning*. MIT Press. <https://www.deeplearningbook.org/>
 
 Gregg, Brendan. 2020. Systems Performance: Enterprise and the Cloud. Addison-Wesley. <https://www.brendangregg.com/systems-performance-2nd-edition-book.html>.
 
@@ -30,11 +34,13 @@ Hwu, Wen-mei, David B. Kirk, and Izzat El Hajj. 2027. Programming Massively Para
 
 Jurafsky, Daniel, and James H. Martin. 2026. *Speech and Language Processing*. 3rd ed. draft. <https://web.stanford.edu/~jurafsky/slp3/>.
 
+Murphy, Kevin P. 2022. *Probabilistic Machine Learning: An Introduction*. MIT Press. <https://probml.github.io/pml-book/book1.html>.
+
 New, Stephen. 2022. MATH 145 Algebra. Course notes, University of Waterloo <https://www.math.uwaterloo.ca/~snew/PMATH333/math145notes.pdf>.
 
-Newstead, Clive. 2026. *An Infinite Descent into Pure Mathematics*. Last modified June 25, 2026. <https://infinitedescent.org/>.
+Newstead, Clive. 2026. *An Infinite Descent into Pure Mathematics*. <https://infinitedescent.org/>.
 
-Slotin, Sergey. n.d. “Algorithms for Modern Hardware - Algorithmica.” En.Algorithmica.Org. Accessed November 10, 2026. <https://en.algorithmica.org/hpc/>.
+Slotin, Sergey. n.d. “Algorithms for Modern Hardware - Algorithmica.” En.Algorithmica.Org. <https://en.algorithmica.org/hpc/>.
 
 Stepanov, Alexander A, and Daniel E Rose. 2014. From Mathematics to Generic Programming. Addison-Wesley Professional. <https://www.fm2gp.com/>.
 
