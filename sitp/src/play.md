@@ -1,11 +1,14 @@
 # Playground
 
-<!-- - XOR
-- MNIST
-- MLP
-- CNN
-- RNN
-- LSTM
-- GPT2
-- whisper
-- nanogpt -->
+- xor
+- ffn
+- rnn
+- lstm
+- cnn
+- nanogpt
+- nanochat
+- nanoreason
+- llama
+- whale
+- nemo
+- marin

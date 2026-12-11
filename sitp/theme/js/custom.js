@@ -268,6 +268,9 @@ document.addEventListener("DOMContentLoaded", function () {
 // sweep for the same reason a .lecnote does — and gains the same pairing for
 // free: one written right after a term's defnote ties with it on `top` and the
 // stable sort drops it directly under that label.
+//
+// A formula hung out into this gutter beside its code is in the way too: notes
+// step down past it (see `blocks` below).
 document.addEventListener("DOMContentLoaded", function () {
   const defnotes = Array.prototype.slice.call(
     document.querySelectorAll(".defnote, .lecnote, .cppnote")
@@ -297,11 +300,31 @@ document.addEventListener("DOMContentLoaded", function () {
       return a.top - b.top;
     });
 
+    // Formulas that start out in this gutter (a math | code `.dual`, see
+    // custom.css) are fixed obstacles: a note that would land on one drops
+    // below it instead. Only cells that actually overhang the text column
+    // count, so a stacked or in-measure formula is ignored.
+    const main = document.querySelector(".content main");
+    const columnLeft = main ? main.getBoundingClientRect().left : 0;
+    const blocks = Array.prototype.slice
+      .call(document.querySelectorAll(".dual > :has(> .katex-display)"))
+      .map(function (el) {
+        return el.getBoundingClientRect();
+      })
+      .filter(function (r) {
+        return r.height > 0 && r.left < columnLeft - 1;
+      });
+
     // Greedy sweep: each note starts at its natural top unless that would
     // overlap the note above, in which case it drops to that note's bottom.
     let prevBottom = -Infinity;
     items.forEach(function (item) {
-      const placedTop = Math.max(item.top, prevBottom + GAP);
+      let placedTop = Math.max(item.top, prevBottom + GAP);
+      blocks.forEach(function (b) {
+        if (placedTop < b.bottom + GAP && placedTop + item.height + GAP > b.top) {
+          placedTop = b.bottom + GAP;
+        }
+      });
       const delta = placedTop - item.top;
       if (delta > 0.5) {
         item.note.style.marginTop =

@@ -93,9 +93,36 @@ where the function $\text{HTDP}(\cdot)$ is the systematic and principled design 
 In the same way that we use non-intersective adjectives in the distinctions of fake gun vs gun, non-tight language model vs language model, there is also the teaching professor vs professor<span class="sidenote-number"></span><span class="sidenote">*"I think of the position as having “twice” the teaching and “half” the research as an assistant professor (of course individual approaches can and do differ!)." -- [@JoePolitz, September 5, 2024](https://x.com/JoePolitz/status/1831797256871375332)*</span>.
 That is, <span class="smallcaps">SITP</span> applies the form of <span class="smallcaps">HTDP</span> developed by such teaching professors to the substance of deep learning. What then, is such a form?
 
+<div class="dual">
+
+```python
+class MLP(nn.Module):
+  def __init__(self):
+    self.e = nn.Embedding()
+    self.foo = nn.Sequential(
+      nn.Linear()
+      nn.Tanh()
+      nn.Linear()
+    )
+
+model = MLP()
+model.backward()
+```
+
+```python
+class Transformer(nn.Module):
+  def __init__(self):
+
+model = Transformer()
+model.backward()
+```
+
+</div>
+
 Although there are specific tactics and design choices which I'll outline below, in short it's people who **care** that others **learn**. In short, empathy.<span class="sidenote-number"></span><span class="sidenote">*They also tend to enjoy programming with Lisp, Scheme, and Racket. Mileage may vary.*</span>
 This is no different from the __mechanical empathy__ performance engineers have for every cycle and nanosecond of their kernels take. Nor is it different from the __taste__ artificial intelligence researcher have for every label and dataset in the corpus that is fed to their neural nets.
 
+CS109 -> CS 229 -> CS224N -> CS234 -> CS336 -> CS312
 
 
 <!-- The [How to Design Programs](https://htdp.org/) <span class="smallcaps">HTDP</span> text  <span class="sidenote-number"></span><span class="sidenote">*This was the actual text used at my alma matter. Thank you to [Professor Ragde](https://cs.uwaterloo.ca/~plragde/flaneries/) for bringing it over, and to [Professor Vasiga](https://cs.uwaterloo.ca/~tmjvasig/) for bringing it to life.*</span> was also seminal in that it was the first computer science text to treat curriculum design *as* scientific research and an engineering problem [(Felleisen et al. 2004)](https://cs.brown.edu/people/sk/Publications/Papers/Published/fffk-htdp-vs-sicp-journal/), building *off* the shoulders of the giant that <span class="smallcaps">SICP</span> (Abelson and Sussman 1996) is.
