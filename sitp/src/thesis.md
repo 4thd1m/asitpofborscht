@@ -122,7 +122,7 @@ model.backward()
 Although there are specific tactics and design choices which I'll outline below, in short it's people who **care** that others **learn**. In short, empathy.<span class="sidenote-number"></span><span class="sidenote">*They also tend to enjoy programming with Lisp, Scheme, and Racket. Mileage may vary.*</span>
 This is no different from the __mechanical empathy__ performance engineers have for every cycle and nanosecond of their kernels take. Nor is it different from the __taste__ artificial intelligence researcher have for every label and dataset in the corpus that is fed to their neural nets.
 
-CS109 -> CS 229 -> CS224N -> CS234 -> CS336 -> CS312
+CS109 -> CS229 -> CS224N -> CS234 -> CS336 -> CS312 -> CS329Z
 
 
 <!-- The [How to Design Programs](https://htdp.org/) <span class="smallcaps">HTDP</span> text  <span class="sidenote-number"></span><span class="sidenote">*This was the actual text used at my alma matter. Thank you to [Professor Ragde](https://cs.uwaterloo.ca/~plragde/flaneries/) for bringing it over, and to [Professor Vasiga](https://cs.uwaterloo.ca/~tmjvasig/) for bringing it to life.*</span> was also seminal in that it was the first computer science text to treat curriculum design *as* scientific research and an engineering problem [(Felleisen et al. 2004)](https://cs.brown.edu/people/sk/Publications/Papers/Published/fffk-htdp-vs-sicp-journal/), building *off* the shoulders of the giant that <span class="smallcaps">SICP</span> (Abelson and Sussman 1996) is.

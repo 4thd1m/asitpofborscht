@@ -2159,3 +2159,42 @@ document.addEventListener("DOMContentLoaded", function () {
   new MutationObserver(broadcast).observe(html, { attributes: true, attributeFilter: ["class"] });
   broadcast();
 })();
+
+// Playground cards (src/play.md): a card marked `data-soon` has no demo yet, so
+// a click nudges it instead of navigating to a missing page.
+document.addEventListener("click", function (e) {
+  var card = e.target.closest && e.target.closest(".play-card[data-soon]");
+  if (!card) return;
+  e.preventDefault();
+  card.classList.remove("is-nudged");
+  void card.offsetWidth; // restart the animation on repeat clicks
+  card.classList.add("is-nudged");
+  clearTimeout(card._playTimer);
+  card._playTimer = setTimeout(function () { card.classList.remove("is-nudged"); }, 1600);
+});
+
+// Playground REPL (src/play.md): a `data-soon` REPL has no runtime yet, so Run
+// (or Ctrl/Cmd+Enter in the editor) only reports that. Tab inserts 4 spaces.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".repl").forEach(function (repl) {
+    var code = repl.querySelector(".repl-code");
+    var out = repl.querySelector(".repl-out");
+    function run() {
+      if (!repl.hasAttribute("data-soon")) return;
+      out.innerHTML = '<span class="repl-muted">&gt;&gt;&gt; running…</span>\n' +
+        '<span class="repl-err">RuntimeError: the in-browser runtime (WebGPU / WASM) is not available yet.</span>';
+    }
+    repl.querySelector(".repl-run").addEventListener("click", run);
+    code.addEventListener("keydown", function (e) {
+      // Keep mdBook's arrow-key chapter navigation and search hotkeys out.
+      e.stopPropagation();
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        run();
+      } else if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        code.setRangeText("    ", code.selectionStart, code.selectionEnd, "end");
+      }
+    });
+  });
+});

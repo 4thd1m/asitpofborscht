@@ -2950,3 +2950,229 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
 .summary-points ul {
   margin: 0;
 }
+
+/* --------------------------------------------------------------------------
+   Playground cards (src/play.md). Each card is an <a> to its demo; the accent
+   is per section — blue for train+infer, orange for infer-only — and is kept
+   in its own --play-accent rather than reusing --okabe-*, which the color-key
+   toggle remaps to `inherit` (invalid inside color-mix / borders).
+   `.is-nudged` is set by custom.js on a click to a `data-soon` card.
+   -------------------------------------------------------------------------- */
+:root {
+  --play-blue: #0072b2;
+  --play-orange: #b87f00;
+}
+html.coal, html.navy, html.ayu {
+  --play-blue: #56b4e9;
+  --play-orange: #e69f00;
+}
+.play-train { --play-accent: var(--play-blue); }
+.play-infer { --play-accent: var(--play-orange); }
+
+.play-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 1em 0 2.2em;
+}
+
+main a.play-card,
+main a.play-card:hover {
+  text-decoration: none;
+  color: var(--fg);
+}
+.play-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  padding: 14px 16px 12px;
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  border-top: 3px solid var(--play-accent);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--play-accent) 7%, transparent), transparent 55%),
+    var(--bg);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.play-card:hover,
+.play-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--play-accent) 55%, transparent);
+  border-top-color: var(--play-accent);
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--play-accent) 60%, transparent);
+  outline: none;
+}
+
+.play-idx {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: "New Computer Modern Mono", monospace;
+  font-size: 0.72em;
+  opacity: 0.45;
+}
+
+.play-glyph {
+  width: 64px;
+  height: 40px;
+  margin-bottom: 0.2em;
+  fill: none;
+  stroke: var(--play-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+.play-glyph .play-fill { fill: color-mix(in srgb, var(--play-accent) 22%, transparent); }
+.play-glyph .play-faint { opacity: 0.4; }
+.play-card:hover .play-glyph { transform: scale(1.06); transform-origin: left center; }
+
+.play-name {
+  font-family: "New Computer Modern Mono", monospace;
+  font-size: 1.15em;
+  font-weight: bold;
+  letter-spacing: 0.01em;
+}
+.play-desc {
+  font-size: 0.88em;
+  line-height: 1.4;
+  opacity: 0.8;
+  flex-grow: 1;
+}
+
+.play-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.4em;
+  padding-top: 0.45em;
+  border-top: 1px dashed color-mix(in srgb, var(--fg) 15%, transparent);
+  font-family: "New Computer Modern Sans", sans-serif;
+  font-size: 0.75em;
+}
+.play-tag {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+.play-go { color: var(--play-accent); }
+.play-go::after {
+  content: " \2192";
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+.play-card:hover .play-go::after { transform: translateX(3px); }
+.play-card[data-soon] .play-go { opacity: 0.75; }
+
+.play-card.is-nudged { animation: play-nudge 0.4s ease; }
+@keyframes play-nudge {
+  0%, 100% { translate: 0; }
+  25% { translate: -4px; }
+  75% { translate: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-card, .play-glyph, .play-go::after { transition: none; }
+  .play-card:hover { transform: none; }
+  .play-card.is-nudged { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Playground REPL (src/play.md). A shell only for now: custom.js prints a
+   "runtime not available" line on Run. Reuses the notebook In[] palette
+   (--nb-in-bg / --nb-in-border) so it reads as the same kind of code box.
+   -------------------------------------------------------------------------- */
+.repl {
+  margin: 1.2em 0 2em;
+  border: 1px solid var(--nb-in-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--nb-in-bg);
+  font-family: "New Computer Modern Mono", monospace;
+}
+.repl-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--nb-in-border);
+  font-family: "New Computer Modern Sans", sans-serif;
+  font-size: 0.75em;
+}
+.repl-dots { display: inline-flex; gap: 5px; }
+.repl-dots i {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 18%, transparent);
+}
+.repl-title { opacity: 0.7; letter-spacing: 0.03em; }
+.repl-status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.7;
+}
+.repl-status i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--play-orange);
+}
+.repl-code {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9em;
+  line-height: 1.45;
+  tab-size: 4;
+}
+.repl-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-top: 1px dashed var(--nb-in-border);
+}
+.repl-hint {
+  font-family: "New Computer Modern Sans", sans-serif;
+  font-size: 0.72em;
+  opacity: 0.5;
+}
+.repl-run {
+  padding: 3px 14px;
+  border: 1px solid var(--play-blue);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--play-blue);
+  font-family: "New Computer Modern Sans", sans-serif;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.repl-run:hover,
+.repl-run:focus-visible {
+  background: var(--play-blue);
+  color: var(--bg);
+  outline: none;
+}
+.repl-out {
+  margin: 0;
+  padding: 10px 14px;
+  min-height: 1.5em;
+  border-top: 1px solid var(--nb-in-border);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  color: var(--nb-out-color);
+  font: inherit;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}
+.repl-out .repl-muted { color: var(--fg); opacity: 0.4; }
+.repl-out .repl-err { color: var(--nb-error-color); }
