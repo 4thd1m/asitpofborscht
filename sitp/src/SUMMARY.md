@@ -6,6 +6,5 @@
 [II. Neural Networks](./2.md)
 [III. Scaling Networks]()
 [Afterword](./after.md)
-[Appendix](./ap.md)
 [Bibiliography](./bib.md)
 <!-- [Back Matter](./back.md) -->
