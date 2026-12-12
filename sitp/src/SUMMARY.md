@@ -2,9 +2,8 @@
 [Dedication](./dedi.md)
 [Playground](./play.md)
 [Course Thesis](./thesis.md)
-[I. Elements of Networks](./1.md)
-[II. Neural Networks](./2.md)
-[III. Scaling Networks]()
+[I. Elements of Networks](./1.md) <!-- multi-layer perceptron -->
+[II. Neural Networks](./2.md) <!-- nanogpt -->
+[III. Scaling Networks]() <!-- chatgpt. o1 -->
 [Afterword](./after.md)
 [Bibiliography](./bib.md)
-<!-- [Back Matter](./back.md) -->

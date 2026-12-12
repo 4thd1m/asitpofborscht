@@ -122,6 +122,11 @@ model.backward()
 Although there are specific tactics and design choices which I'll outline below, in short it's people who **care** that others **learn**. In short, empathy.<span class="sidenote-number"></span><span class="sidenote">*They also tend to enjoy programming with Lisp, Scheme, and Racket. Mileage may vary.*</span>
 This is no different from the __mechanical empathy__ performance engineers have for every cycle and nanosecond of their kernels take. Nor is it different from the __taste__ artificial intelligence researcher have for every label and dataset in the corpus that is fed to their neural nets.
 
+all text was human written: https://paulgraham.com/writes.html
+many tikz diagrams and javascript animations were ai generated
+
+3Blue1Brown's Series on Entropy, Linear Algebra, Calculus, and Neural Networks
+
 CS109 -> CS229 -> CS224N -> CS234 -> CS336 -> CS312 -> CS329Z
 
 
