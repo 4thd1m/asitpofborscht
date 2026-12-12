@@ -129,6 +129,8 @@ many tikz diagrams and javascript animations were ai generated
 
 CS109 -> CS229 -> CS224N -> CS234 -> CS336 -> CS312 -> CS329Z
 
+GPU MODE
+
 
 <!-- The [How to Design Programs](https://htdp.org/) <span class="smallcaps">HTDP</span> text  <span class="sidenote-number"></span><span class="sidenote">*This was the actual text used at my alma matter. Thank you to [Professor Ragde](https://cs.uwaterloo.ca/~plragde/flaneries/) for bringing it over, and to [Professor Vasiga](https://cs.uwaterloo.ca/~tmjvasig/) for bringing it to life.*</span> was also seminal in that it was the first computer science text to treat curriculum design *as* scientific research and an engineering problem [(Felleisen et al. 2004)](https://cs.brown.edu/people/sk/Publications/Papers/Published/fffk-htdp-vs-sicp-journal/), building *off* the shoulders of the giant that <span class="smallcaps">SICP</span> (Abelson and Sussman 1996) is.
 
@@ -269,7 +271,7 @@ this is why SITP heavily uses LLM101n
 
 Jeffrey Zhang<br>
 Waterloo, Ontario<br>
-August 2026<br>
+August 2027<br>
 
 ## Acknowledgements
 
