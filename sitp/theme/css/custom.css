@@ -1881,12 +1881,6 @@ html.ayu img.tensors {
   content: url("../../assets/tensors_dark.webp");
 }
 
-html.coal img.open_data_lineage,
-html.navy img.open_data_lineage,
-html.ayu img.open_data_lineage {
-  content: url("../../assets/open_data_lineage_dark.svg");
-}
-
 html.coal img.randvar,
 html.navy img.randvar,
 html.ayu img.randvar {
@@ -3176,3 +3170,442 @@ main a.play-card:hover {
 }
 .repl-out .repl-muted { color: var(--fg); opacity: 0.4; }
 .repl-out .repl-err { color: var(--nb-error-color); }
+
+/* Text and figure side by side: prose in the left column, image in the right,
+   no wrapping. `--split` is the text column's share of the measure. A sidenote's
+   percentages resolve against its containing block, which here is the narrower
+   text column, so they're scaled by 1 / --split to land on the same gutter as
+   every other note. Under the sidenote breakpoint the columns stack. */
+.split {
+  --split: 0.65;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.split-text {
+  flex: 0 0 calc(var(--split) * 100% - 0.75rem);
+  min-width: 0;
+}
+
+.split-text .sidenote {
+  margin-right: calc(-1 * (100% * (1 - var(--split)) + var(--margin-note-offset)) / var(--split));
+  width: calc(35% / var(--split));
+}
+
+.split-fig {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.split-fig > img {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 740px) {
+  .split {
+    flex-direction: column;
+  }
+
+  .split-text {
+    flex-basis: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pretraining-data explorer (Interactive Figure 1.2.2, src/1.md), built by
+   src/assets/datasets/datasets-widget.js into a bare <div class="dsx">.
+   Dressed like the GPT-2 figure before it: a --quote-bg panel, mono type, bars
+   in the text color at part strength. Blue and orange keep the meaning they
+   have everywhere else in the book, input x and output y, so they color
+   nothing but document text, and every other mark is the text color. They're
+   declared here rather than read from --okabe-*, which the color-key toggle
+   remaps to `inherit` (invalid inside color-mix): a figure keeps its colors
+   when the prose's key is off.
+
+   Widths are in ch of the figure's mono type, one character each, and heights
+   in its em, so the layout follows the text it holds; rem, 10px in this book,
+   only pads.
+   -------------------------------------------------------------------------- */
+.dsx {
+  --dsx-x: #0072b2;
+  --dsx-y: #b87f00;
+  --dsx-ink: color-mix(in srgb, var(--fg) 42%, transparent);
+  --dsx-ink-hi: color-mix(in srgb, var(--fg) 72%, transparent);
+  --dsx-rule: color-mix(in srgb, var(--fg) 14%, transparent);
+  --dsx-wash: color-mix(in srgb, var(--fg) 6%, transparent);
+  --dsx-s: 0px; /* page width the open sidebar takes */
+  --dsx-g: 5vw; /* margin each side: the book's full-bleed 5vw, or clear of the chapter arrows */
+  container-type: inline-size;
+  box-sizing: border-box; /* the margins above are measured to its outer edge */
+  max-width: min(130ch, 100vw - var(--dsx-s) - 2 * var(--dsx-g));
+  margin: 1.5rem auto 0.4rem;
+  padding: 0.8rem 1rem 0.9rem;
+  border-radius: 6px;
+  background: var(--quote-bg);
+  color: var(--fg);
+  font-family: var(--mono-font, "Source Code Pro", monospace);
+  font-size: 0.85em;
+  line-height: 1.45;
+}
+html.coal .dsx,
+html.navy .dsx,
+html.ayu .dsx {
+  --dsx-x: #56b4e9;
+  --dsx-y: #e69f00;
+}
+
+/* The figure is sized to the page that's visible, so the mix never lands under
+   the sidebar and no row sits under a chapter arrow. Those arrows are links
+   the full height of the window, at least 90px wide, one against the sidebar
+   (or the left edge) and one 15px in from the right edge. mdBook shows them
+   past 1080px, or past 1380px with the sidebar open; 120px clears them with a
+   scrollbar in the way. From 620px up an open sidebar narrows the page by its
+   width and its resize strip. The selectors are mdBook's own, from chrome.css. */
+@media (width >= 620px) {
+  #mdbook-sidebar-toggle-anchor:checked ~ .page-wrapper .dsx {
+    --dsx-s: calc(var(--sidebar-width) + var(--sidebar-resize-indicator-width));
+  }
+}
+@media (width > 1080px) {
+  .dsx { --dsx-g: 120px; }
+}
+@media (1080px < width <= 1380px) {
+  #mdbook-sidebar-toggle-anchor:checked ~ .page-wrapper .dsx { --dsx-g: 5vw; }
+}
+/* In this band the book centers a full-bleed figure on the window (the
+   `.full-bleed` rule under `@media (740px < width < 1345px)`). With the
+   sidebar open, the page's middle is half the sidebar's width further right. */
+@media (740px < width < 1345px) {
+  .dsx { translate: calc(var(--dsx-s) / 2); }
+}
+.dsx button {
+  font: inherit;
+  color: inherit;
+}
+.dsx :focus-visible {
+  outline: 2px solid var(--dsx-ink-hi);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+.dsx-cap {
+  margin-bottom: 0.5rem;
+  font-size: 0.8em;
+  opacity: 0.5;
+  user-select: none;
+}
+
+/* Tabs underlined like a rule rather than boxed like buttons. */
+.dsx-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--dsx-rule);
+}
+.dsx-tab {
+  margin: 0 0 -1px;
+  padding: 0.3rem 0.7rem 0.35rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.dsx-tab b { font-weight: 600; }
+.dsx-tab span { margin-left: 0.4em; opacity: 0.7; }
+.dsx-tab:hover { opacity: 0.85; }
+.dsx-tab[aria-selected="true"] {
+  border-bottom-color: currentColor;
+  opacity: 1;
+}
+
+/* One height for all three tabs, so switching corpus never moves the page
+   under the reader; the document scrolls inside it. 46em holds the Pile's 22
+   rows and 5 headings (about 44.7em with the bar legend and the about line); a
+   screen too short for that gets the whole figure on it, the list scrolling.
+   The mix gives up width before the document does, down to 30ch against 40. */
+.dsx-main {
+  display: grid;
+  grid-template-columns: minmax(30ch, 46ch) minmax(40ch, 1fr);
+  gap: 1rem;
+  height: clamp(30em, 100vh - 12em, 46em);
+}
+.dsx-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.dsx-sum { margin-bottom: 0.6rem; }
+.dsx-big {
+  margin-right: 0.45em;
+  font-size: 1.45em;
+  font-weight: 600;
+}
+.dsx-facts { opacity: 0.75; }
+.dsx-unit {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+/* The about line follows the list, beside the rows it describes; leftover
+   height collects below it. */
+.dsx-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0 -0.3rem;
+  padding: 0 0.3rem;
+  overflow-y: auto;
+  line-height: 1.35;
+}
+.dsx-group {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.4rem 0.3rem 0;
+  font-size: 0.8em;
+  letter-spacing: 0.05em;
+  opacity: 0.55;
+}
+/* --dsx-name-w is the corpus's longest name, set by the script; on a narrow
+   screen a name gives way (with an ellipsis) at 55% of the row. Values are at
+   most 5 characters: "14.4%", "3.36T". */
+.dsx-row {
+  display: grid;
+  grid-template-columns: min(var(--dsx-name-w, 21ch), 55%) minmax(0, 1fr) 5.5ch;
+  gap: 0.75ch;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.dsx-row:hover { background: var(--dsx-wash); }
+.dsx-row[aria-pressed="true"] {
+  --dsx-seg-ink: var(--dsx-ink-hi);
+  background: color-mix(in srgb, var(--fg) 11%, transparent);
+}
+.dsx-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Part of the mix, but taken down: listed, never fetched. */
+.dsx-row.withheld .dsx-name {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  opacity: 0.65;
+}
+.dsx-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+
+/* The whole row is the hit target; the band painted in it is a thin mark. A
+   FineWeb year is split into its crawls, 2px of panel between each. */
+.dsx-bar {
+  display: flex;
+  align-items: center;
+  height: 1.3em;
+}
+.dsx-fill {
+  display: flex;
+  gap: 2px;
+  height: 0.7em;
+}
+.dsx-seg {
+  flex: 1 1 0;
+  min-width: 1px;
+  background: var(--dsx-seg-ink, var(--dsx-ink));
+}
+.dsx-seg:last-child { border-radius: 0 2px 2px 0; }
+.dsx-seg.hover { --dsx-seg-ink: var(--fg); }
+.dsx-seg.on { --dsx-seg-ink: var(--fg); }
+/* Written or rewritten by an LLM: the same ink, hatched at 45°. */
+.dsx-row.llm .dsx-seg,
+.dsx-key.llm {
+  background: repeating-linear-gradient(-45deg, var(--dsx-seg-ink, var(--dsx-ink)) 0 1.5px, transparent 1.5px 4px);
+  box-shadow: inset 0 0 0 1px var(--dsx-seg-ink, var(--dsx-ink));
+}
+.dsx-key {
+  display: inline-block;
+  width: 1.5em;
+  height: 0.7em;
+  vertical-align: -0.04em;
+  background: var(--dsx-ink);
+}
+/* Room for four lines, the longest a row's description runs in the Pile, so
+   pointing along the list doesn't change the list's height. */
+.dsx-about {
+  min-height: 5.8em;
+  margin-top: 0.5rem;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+.dsx-credit {
+  min-height: 2.9em; /* two lines, FineWeb's, for every tab */
+  margin-top: 0.6rem;
+  font-size: 0.75em;
+  opacity: 0.55;
+}
+/* Links in the text color, underlined, since blue here means input x. As
+   specific as mdBook's `.content a:link`, and later, so this wins. */
+.dsx a:is(:link, :visited) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.15em;
+}
+.dsx a:is(:link, :visited):hover { text-decoration-color: currentColor; }
+.dsx a.dsx-meta-r { text-decoration: none; } /* its ↗ says link */
+
+/* The document sits on the page's own background, so its blue and orange
+   keep the contrast they have in the prose. */
+.dsx-doc {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--quote-border);
+  border-radius: 5px;
+  background: var(--bg);
+}
+.dsx-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--dsx-rule);
+  font-size: 0.85em;
+}
+.dsx-meta-l {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+.dsx-meta-r {
+  flex: none;
+  opacity: 0.7;
+}
+.dsx-meta-r:hover { opacity: 1; }
+.dsx-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.6rem 0.75rem 0.8rem;
+  overflow: auto;
+}
+.dsx-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  transition: opacity 0.15s ease;
+}
+.dsx-doc.loading .dsx-text { opacity: 0.35; }
+.dsx-placeholder {
+  font-style: italic;
+  opacity: 0.55;
+}
+.dsx-more {
+  display: block;
+  margin: 0.8rem 0 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--quote-border);
+  border-radius: 4px;
+  background: var(--quote-bg);
+  font-size: 0.85em;
+  cursor: pointer;
+}
+.dsx-more[hidden] { display: none; }
+
+/* The cut. Everything before the word is x, the word is y, and what follows
+   hasn't been read yet, so it dims: the split shows without color too. No
+   rule here changes a glyph's width, so pointing never reflows the text. */
+.dsx-text.cut .w { color: var(--dsx-x); }
+.dsx-text.cut .w.on {
+  color: var(--dsx-y);
+  background: color-mix(in srgb, var(--dsx-y) 15%, transparent);
+  border-radius: 2px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.dsx-text.cut .w.on ~ .w {
+  color: inherit;
+  opacity: 0.3;
+}
+.dsx-xy {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-top: 1px solid var(--dsx-rule);
+}
+.dsx-pair {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dsx-pair sup { font-size: 0.7em; }
+.dsx-hint { opacity: 0.55; }
+.dsx q { quotes: '"' '"'; }
+.dsx-qx { color: var(--dsx-x); }
+.dsx-qy { color: var(--dsx-y); }
+.dsx-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+.dsx-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-top: 1px dashed var(--dsx-rule);
+}
+.dsx-next {
+  flex: none;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--quote-border);
+  border-radius: 4px;
+  background: var(--quote-bg);
+  cursor: pointer;
+}
+.dsx-next:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.dsx-status {
+  min-width: 0;
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsx-text { transition: none; }
+}
+
+/* No room for the mix (30ch) beside the document (40ch): stack them, let the
+   list run its full length, and give the document a window of its own. Asked
+   of the figure's own width, which a phone and an open sidebar both cut. */
+@container (width < 78ch) {
+  .dsx-main {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .dsx-list { overflow: visible; }
+  .dsx-scroll { max-height: 24em; }
+}
+
+/* Three tabs with their years run past a phone's width: keep the names. */
+@container (width < 50ch) {
+  .dsx-tab span { display: none; }
+}
