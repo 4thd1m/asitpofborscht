@@ -23,4 +23,4 @@ Extend `borscht.Tensor` with cutedsl, and triton
 
 ## Lab 7: Custom Autograd Backwards for VLA
 
-- Extend `Tensor.backward()` which we developed in [Chapter 4.1 Automatic Differentiation](./2.md#41-automatic-differentation) with accelerated VLA operations from Lab 6 -->
+- Extend `Tensor.backward()` which we developed in [Chapter 4.1 Automatic Differentiation with Backpropagation](./1.md#41-automatic-differentiation-with-backpropagation) with accelerated VLA operations from Lab 6 -->

@@ -33,6 +33,13 @@ additional-js = ["theme/js/highlight-lean.min.js", "theme/js/custom.js", "theme/
 default-theme = "light"
 preferred-dark-theme = "ayu"
 
+# Parts II and III used to be pages of their own; they now follow Part I on
+# 1.html. A bare old URL lands on the part's heading, and one with an anchor
+# (2.html#42-gradient-based-optimization) keeps it, since the anchors carried over.
+[output.html.redirect]
+"/2.html" = "1.html#ii-neural-networks"
+"/3.html" = "1.html#iii-scaling-networks"
+
 # Embeds committed, already-executed Jupyter notebooks as static In[]/Out[]
 # cells via `{{#nb file.ipynb}}` / `{{#nb file.ipynb:tag}}`. Replaced the old
 # Pyodide REPL. Add `hl=3-5,8` to a directive to band those source lines of the

@@ -62,15 +62,16 @@ from Andrej Karpathy's [Neural Networks: Zero to Hero](https://karpathy.ai/zero-
 While it was illuminating to start implementing each individual torch call that the nets from `makemore` were making,
 my knowledge and foundation was quite fragmented as I personally never took any statistical machine learning course from college<span class="sidenote-number"></span><span class="sidenote">*Only remembering my amazing lecturer's in algebra and analysis [Professor. West](https://www.math.uwaterloo.ca/%7Ejjwest/OfficeHours.htm)'s [juggling](https://www.youtube.com/watch?v=sy4g2W6NU1M), and [Professor. Wolczuk](https://wolczuk.com/)'s [Ukrainian floor dancing](https://www.youtube.com/results?search_query=dan+wolczuk+dancing)*</span>,
 and I wasn't sure how to bridge myself to industrial deep learning systems such as `tinygrad`<span class="sidenote-number"></span><span class="sidenote">*Here's a small PR I landed in tinygrad [making logsumexp numerically stable](https://github.com/tinygrad/tinygrad/pull/6921). It felt like I was contributing to <span class="smallcaps">LLVM</span> without having taken a course on compiler construction to learn the basics of parsing, optimization, and lowering.*</span>, `torch`, `jax`, `vllm`, and `sglang`.
+In other words, I was a neural network script kiddie!
 
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet" data-conversation="none" data-width="300"><p lang="en" dir="ltr">We really could use a SICP for DL. We have the Little Lisper for DL (<a href="https://t.co/su31hFJeUe">https://t.co/su31hFJeUe</a>) but that&#39;s a different type of book entirely.</p>&mdash; Shriram Krishnamurthi (primary: Bluesky) (@ShriramKMurthi) <a href="https://x.com/ShriramKMurthi/status/2051049923617968353?ref_src=twsrc%5Etfw">May 3, 2026</a></blockquote></div>
 
 Shortly after, I decided to take the plunge and started drinking from the firehose of deep learning canon
-such as (Duda et al., 1973), (Wasserman 2004), (Mackay 2003), (Hastie et al. 2001), (Goodfellow et al. 2015), and (Bishop and Bishop 2023).
+such as (Duda et al., 1973), (Wasserman 2004), (Mackay 2003), (Hastie et al. 2009), (Goodfellow et al. 2016), (Murphy 2022), and (Bishop and Bishop 2023).
 The one thought I could not get out of my head was *where is the <span class="smallcaps">SICP</span> for software 2.0*?
 Given how the acceleration of Scaling Laws and the slowing of Moore's Law created evolutionary pressure to turn our deep learning frameworks
 into full-fledged systems with fusion compilers and inference engines all powered by tensor cores,
-where is the book that can lead me through various layers of software 2.0 abstraction the same way SICP led us all through software 1.0's substitution model, environment model, evaluator model, and translator + register model of compute?
+where is the book that can lead me through various layers of software 2.0 abstraction the same way <span class="smallcaps">SICP</span> led us all through software 1.0's substitution model, environment model, evaluator model, and translator + register model of compute?
 
 While I found two excellent resources on building your own torch-like autograd by Tianqi Chen's 10-414 Carnegie Mellon and Alexander Rush's CS5781 at Cornell,
 I personally would have enjoyed a more unified resource that took me from math, to deep learning, to deep learning systems in a *single unbroken sequence of exposition*,
@@ -83,7 +84,7 @@ In other words, what is one possible pedagogical basis for the convex hull of ar
 <summary>Click to read the behind the scenes cognitive science and education research driving the curriculum of the textbook. Otherwise, start diving into the book!</summary>
 
 First and foremost, while the *substance* of this book — the sheer breadth of the semantic chasm it bridges, namely from ngram models to tensor compilers — is heavily inspired by Harold Abelson, Gerald Sussman with Julie Sussman in <span class="smallcaps">SICP</span> — bridging the learner from evaluating arithmetic in Scheme to implementing a compiler for it — the *form* is heavily inspired by Shriram Krishnamurthi from his involvement in the [How to Design Programs](https://htdp.org/), [Data-Centric Introduction to Computing](https://dcic-world.org/), and [Programming Languages: Application and Interpretation](https://www.plai.org/) textbooks, who takes pedagogy as a teaching professor seriously.
-While I wasn't going to publish any novel research nor contributions in the field of deep learning systems during this transitory period of my career, I decided that I was going to do this book "right".<br><br> What does "right" look like?<br> In short and in spirit, it looks like treating curriculum design *as* a research engineering problem:
+While I wasn't going to publish any novel research nor contributions in the field of deep learning systems during this transitory period of my career, I decided that I was going to do this book "right"<span class="sidenote-number"></span><span class="sidenote">*Or at the very least, better than the [Typescript](https://www.youtube.com/@j4orz/playlists) and [Algorithm](https://github.com/4thd1m/iruka) tutorials I made during sophmore year.*</span><br><br> What does "right" look like?<br> In short and in spirit, it looks like treating curriculum design *as* a research engineering problem:
 
 <div class="full-bleed">
 <iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/5c0BvOlR5gs?si=E5axS5kecZ3JaNqu"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -101,7 +102,7 @@ In practice, this means being able to accelerate their research — whether in a
 While these may seem artificially constructed to the expert (see the phenomena of *expert blind spot* [Nathan et al., 2001](https://website.education.wisc.edu/mnathan/Publications_files/2001_NathanEtAl_ICCS_EBS.pdf)), these are indeed *challenging* bridges to transfer across.
 
 They would have to read three excellent textbooks and one course:<br>
-For the first transfer, there exists [Mathematics for Machine Learning (Deisenroth et al., 2020)](https://mml-book.github.io/).<br>
+For the first transfer, there exists [Mathematics for Machine Learning (Deisenroth et al., 2020)](https://mml-book.github.io/),<br>
 for the second transfer, there exists [Speech and Language Processing (Jurafky and Martin 2026)](https://web.stanford.edu/~jurafsky/slp3/),<br>
 for the third transfer, there exists [Programming Massively Parallel Processors (Hwu et al., 2026)]().<br>
 
@@ -117,6 +118,10 @@ While there does indeed *exist* some traditional resources that try to nudge our
 **Method**
 
 Now that we understand *what* the goal of the textbook is, *how* do we achieve such a goal?
+
+1. Explicit Instruction
+2. Deep Structural Similarity
+3. Process for Performing Tasks
 
 **Evaluation**
 

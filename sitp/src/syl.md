@@ -110,8 +110,8 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 *Modeling Language with Multi Layer Perceptrons*
 
 - Watch [▶️ Lecture 5]()
-- Read [📖 Chapter 3.1 Learning Static Representations with FFNs](./2.md#31-learning-static-representations-with-ffns)
-- Read [📖 Chapter 3.2 Iterative Optimization](./2.md#32-iterative-optimization)
+- Read [📖 Chapter 3.1 Learning Static Representations with FFNs](./1.md#31-learning-static-representations-with-ffns)
+- Read [📖 Chapter 3.2 Iterative Optimization](./1.md#32-iterative-optimization)
 - Write [Lab 5. Embedding Projector]()
 
 **Week 6. Plato's Cave 𐦂𖨆𐀪𖠋**
@@ -119,9 +119,9 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 *Modeling Language with Conv Nets, Recurrent Nets, and Transformers*
 
 - Watch [▶️ Lecture 6]()
-- Read [📖 Chapter 3.3 Learning Representations with CNNs](./2.md#33-learning-representations-with-cnns)
-- Read [📖 Chapter 3.4 Learning Representations with RNNs](./2.md#34-learning-representations-with-rnns)
-- Read [📖 Chapter 3.5 Learning Representations with GPTs](./2.md#35-learning-dynamic-representations-with-gpts)
+- Read [📖 Chapter 3.3 Learning Representations with CNNs](./1.md#33-learning-representations-with-cnns)
+- Read [📖 Chapter 3.4 Learning Representations with RNNs](./1.md#34-learning-representations-with-rnns)
+- Read [📖 Chapter 3.5 Learning Representations with GPTs](./1.md#35-learning-dynamic-representations-with-gpts)
 - Write [✍️ Lab 6. Vision Language Action Model]()
 
 **Week 7. AutoNabla (≧∇≦)**
@@ -129,8 +129,8 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 *Implementing* <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;"> `borscht.Tensor.backward()`
 
 - Watch [▶️ Lecture 7]()
-- Read [📖 Chapter 4.1 Automatic Differentiation](./2.md#41-automatic-differentation)
-- Read [📖 Chapter 4.2 Gradient Based Optimization](./2.md#42-gradient-based-optimization)
+- Read [📖 Chapter 4.1 Automatic Differentiation with Backpropagation](./1.md#41-automatic-differentiation-with-backpropagation)
+- Read [📖 Chapter 4.2 Gradient Based Optimization](./1.md#42-gradient-based-optimization)
 - Write [✍️ Lab 7. Custom Autograd Backwards for VLA](./lab.md#lab-7-custom-autograd-backwards-for-vla)
 
 **Week 8. Don't Think 🤔 (TODO)**
@@ -166,4 +166,4 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 
 **Lab 7: Custom Autograd Backwards for VLA**
 
-- Extend `Tensor.backward()` which we developed in [Chapter 4.1 Automatic Differentiation](./2.md#41-automatic-differentation) with accelerated VLA operations from Lab 6
+- Extend `Tensor.backward()` which we developed in [Chapter 4.1 Automatic Differentiation with Backpropagation](./1.md#41-automatic-differentiation-with-backpropagation) with accelerated VLA operations from Lab 6

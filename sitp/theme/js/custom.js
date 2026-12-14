@@ -1188,8 +1188,8 @@ document.addEventListener("DOMContentLoaded", function () {
           // The contents lists are read two different ways, and only one of them
           // wants cards.
           //
-          // A part's root outline (`.toc-root`, the fifty-odd entries under
-          // "I. Table of Contents") is read *as a list*: the reader runs an eye
+          // A part's root outline (`.toc-root`, the hundred-odd entries under
+          // "Table of Contents") is read *as a list*: the reader runs an eye
           // down it to find where they are going, and a card opening under every
           // entry the pointer crosses on the way is in the way of that. It has
           // its own, quieter answer already — the hover-expanded panel, which
