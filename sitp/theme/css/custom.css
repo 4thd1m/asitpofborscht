@@ -1844,6 +1844,12 @@ html.coal img.die {
   content: url("../../assets/die_dark.webp");
 }
 
+html.navy img.mat,
+html.ayu img.mat,
+html.coal img.mat {
+  content: url("../../assets/mat_dark.webp");
+}
+
 html.navy img.perp_ant,
 html.ayu img.perp_ant,
 html.coal img.perp_ant {
