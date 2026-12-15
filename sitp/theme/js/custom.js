@@ -300,14 +300,14 @@ document.addEventListener("DOMContentLoaded", function () {
       return a.top - b.top;
     });
 
-    // Formulas that start out in this gutter (a math | code `.dual`, see
-    // custom.css) are fixed obstacles: a note that would land on one drops
+    // Formulas that start out in this gutter (a math | code `.dual-gutter`,
+    // see custom.css) are fixed obstacles: a note that would land on one drops
     // below it instead. Only cells that actually overhang the text column
     // count, so a stacked or in-measure formula is ignored.
     const main = document.querySelector(".content main");
     const columnLeft = main ? main.getBoundingClientRect().left : 0;
     const blocks = Array.prototype.slice
-      .call(document.querySelectorAll(".dual > :has(> .katex-display)"))
+      .call(document.querySelectorAll(".dual-gutter > :has(> .katex-display)"))
       .map(function (el) {
         return el.getBoundingClientRect();
       })

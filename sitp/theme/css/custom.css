@@ -1391,8 +1391,8 @@ p:has(+ ul) {
 /* A plotting cell gives the right gutter to its outputs instead, so the row
    reads math | code | plot. Same pair as the formula row: prose or math, then a notebook
    cell. Prose narrows to a fifth of the measure and the code takes the other
-   four fifths without overhanging (math instead starts in the left gutter, see
-   below), while the whole `.nb-outputs` stack (the
+   four fifths without overhanging (math in a `.dual-gutter` instead starts in
+   the left gutter, see below), while the whole `.nb-outputs` stack (the
    plot and any Out[] printed beside it, in order) hangs where a `.sidenote`
    would. The grid is exactly the measure wide, so with the `.dual` as
    containing block the stack reuses `.sidenote`'s gutter geometry as-is, and
@@ -1438,8 +1438,8 @@ p:has(+ ul) {
   }
 }
 
-/* A formula beside its code starts out in the left gutter, on the edge a
-   `.defnote` hangs from, and the code takes everything right of it, so the
+/* Opt-in with `.dual-gutter`: a formula beside its code starts out in the
+   left gutter, on the edge a `.defnote` hangs from, and the code takes everything right of it, so the
    listing gets as much of the measure as the math leaves. A formula that fits
    the gutter takes no measure at all and the code starts flush on the text's
    left edge; a wider one runs into the measure only by the difference
@@ -1459,35 +1459,36 @@ p:has(+ ul) {
    gutter doesn't leave a gap where the code should start. Left-gutter notes
    hung from the prose above step down past the formula (custom.js, the
    defnote sweep). `:has()` cannot nest, so the math and the code are asked for
-   in two separate `:has`. A doc preview stacks. */
+   in two separate `:has`. A doc preview stacks. A plain `.dual` keeps the
+   even split, its code overhanging the right gutter as above. */
 @media (width > 740px) {
-  .dual:not(.dual-margin, .xref-body *):has(> :nth-last-child(2) > .katex-display):has(> :is(pre, .nb-cell):last-child) {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *):has(> :nth-last-child(2) > .katex-display):has(> :is(pre, .nb-cell):last-child) {
     container-type: inline-size;
     grid-template-columns: minmax(0, max-content) minmax(40%, 1fr);
     column-gap: 0;
   }
 
-  .dual:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
     --math-gutter: 37cqw;
     margin-left: calc(-1 * var(--math-gutter)) !important;
     margin-right: 1.5rem !important;
   }
 
-  .dual:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child) > .katex-display {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child) > .katex-display {
     text-align: left;
   }
 
-  .dual:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child) > .katex-display > .katex > .katex-html:has(> .tag) > .base:first-child {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child) > .katex-display > .katex > .katex-html:has(> .tag) > .base:first-child {
     margin-left: 0;
   }
 
-  .dual:not(.dual-margin) > :nth-last-child(2):has(> .katex-display) + :is(pre, .nb-cell):last-child {
+  .dual.dual-gutter:not(.dual-margin) > :nth-last-child(2):has(> .katex-display) + :is(pre, .nb-cell):last-child {
     margin-right: 0 !important;
   }
 }
 
 @media (740px < width < 1345px) {
-  .dual:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
     --math-gutter: 20cqw;
   }
 }
@@ -1831,7 +1832,7 @@ html.navy img.owl,
 html.ayu img.owl {
   content: url("../../assets/owl3.webp");
 }
-
+n
 html.navy img.hipowl,
 html.ayu img.hipowl,
 html.coal img.hipowl {
