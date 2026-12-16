@@ -1110,6 +1110,57 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   text-wrap: pretty;
 }
 
+/* While hovering a box slides the Table of Contents into that order (see
+   preview() in order.js), each entry is a card on the page's own background,
+   so an entry passing over another hides it instead of printing over it. */
+.toc-root > ul.order-sliding > li {
+  position: relative;
+  background: var(--bg);
+  /* Feathers the card's edge into the page. A hard edge caught between two
+     pixels mid-slide draws as a faint stray line across the list. */
+  box-shadow: 0 0 3px 3px var(--bg);
+}
+
+/* The margin note drawn while a box is hovered (annotate() in order.js): a
+   label per track in the right-hand margin, each with an arrow forking to its
+   chapters. It hangs off the book's contents, which is positioned for it, and
+   sits above the entries, which become stacked cards while they slide. */
+.toc-root {
+  position: relative;
+}
+
+.order-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.order-note-architecture {
+  color: var(--okabe-orange);
+}
+
+.order-note-systems {
+  color: var(--okabe-green);
+}
+
+.order-note path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.order-note text {
+  fill: currentColor;
+  font-style: italic;
+  font-size: 0.95em;
+  letter-spacing: 0.01em;
+}
+
 @media (max-width: 740px) {
   .order-toggle {
     grid-template-columns: 1fr;
