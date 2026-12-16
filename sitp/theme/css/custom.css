@@ -1,4 +1,5 @@
-.katex-display, .box {
+.katex-display,
+.box {
   /* background-color: var(--quote-bg); */
   /* border-radius: 4px; */
   /* padding: 0.75em 1em; */
@@ -8,7 +9,7 @@
 
 /* KaTeX's second vlist row only measures depth, but it otherwise sits above
    links in array cells and intercepts pointer events. */
-.katex .vlist-t2 > .vlist-r:nth-child(2) {
+.katex .vlist-t2>.vlist-r:nth-child(2) {
   pointer-events: none;
 }
 
@@ -161,13 +162,13 @@ p.em-only {
    rules serve both roles: a rail cell spans two tracks, so `1 / -2` is just its
    player track, while the stage spans all of them and the same span reaches the
    last player track — stopping short of the caption. */
-.video-cell > iframe,
-.video-cell > .video-cell-toggle {
+.video-cell>iframe,
+.video-cell>.video-cell-toggle {
   grid-column: 1;
   grid-row: 1 / -2;
 }
 
-.video-cell > p {
+.video-cell>p {
   grid-column: 1;
   grid-row: -2 / -1;
   align-self: start;
@@ -184,8 +185,8 @@ p.em-only {
    what gives the shared tracks their heights. The bare-iframe selector is the
    pre-JS fallback: until custom.js wraps them in cells the players are direct
    children, and they still paint at 16/9. */
-.video-cell > iframe,
-.video-row > iframe {
+.video-cell>iframe,
+.video-row>iframe {
   display: block;
   width: 100%;
   height: auto;
@@ -198,7 +199,7 @@ p.em-only {
    the stage's one. Filling is what puts the edges where the request wants them;
    the small surplus becomes letterboxing inside the player, which sits on the
    player's own black background and is not visible in practice. */
-.video-cell.is-active > iframe {
+.video-cell.is-active>iframe {
   height: 100%;
   aspect-ratio: auto;
 }
@@ -243,7 +244,7 @@ p.em-only {
   opacity: 1;
 }
 
-.video-cell.is-active > .video-cell-toggle {
+.video-cell.is-active>.video-cell-toggle {
   display: none;
 }
 
@@ -273,7 +274,7 @@ p.em-only {
     order: -1;
   }
 
-  .video-cell.is-active > iframe {
+  .video-cell.is-active>iframe {
     height: auto;
     aspect-ratio: 16 / 9;
   }
@@ -595,15 +596,22 @@ img.icon {
    and a pink box for tracebacks.
    -------------------------------------------------------------------------- */
 :root {
-  --nb-prompt: #2e6d8e;        /* In[]/Out[] labels */
-  --nb-in-bg: #fdf6ec;         /* input code box */
+  --nb-prompt: #2e6d8e;
+  /* In[]/Out[] labels */
+  --nb-in-bg: #fdf6ec;
+  /* input code box */
   --nb-in-border: #e7dcc0;
-  --nb-out-color: #9c4a1c;     /* text/plain + execute_result output */
-  --nb-error-bg: #f7d7d9;      /* traceback box */
+  --nb-out-color: #9c4a1c;
+  /* text/plain + execute_result output */
+  --nb-error-bg: #f7d7d9;
+  /* traceback box */
   --nb-error-color: #7b241c;
-  --nb-stderr-bg: #fdeaea;     /* stderr stream */
-  --nb-out-max-height: 22em;   /* tall outputs scroll instead of running on */
-  --nb-hl-bg: rgba(184, 127, 0, 0.15);  /* `hl=` line band, okabe orange */
+  --nb-stderr-bg: #fdeaea;
+  /* stderr stream */
+  --nb-out-max-height: 22em;
+  /* tall outputs scroll instead of running on */
+  --nb-hl-bg: rgba(184, 127, 0, 0.15);
+  /* `hl=` line band, okabe orange */
   /* Line height of the In[] code, pinned rather than left at `normal` because
      the `hl=` bands are positioned in multiples of it. mdbook-nb emits the band
      offsets as calc(var(--nb-code-lh) * 1em * n); change this and they follow.
@@ -620,7 +628,10 @@ img.icon {
   --nb-code-lh: 1.15;
   --nb-hl-bleed: 1rem;
 }
-html.coal, html.navy, html.ayu {
+
+html.coal,
+html.navy,
+html.ayu {
   --nb-prompt: #6bb3d6;
   --nb-in-bg: #1f2733;
   --nb-in-border: #33404f;
@@ -706,7 +717,7 @@ html.coal, html.navy, html.ayu {
 /* Close the browser's default `pre` top margin so the label sits on the box the
    way .nb-file does. `+ pre` covers both the plain block and the `playground`
    one mdBook emits for runnable Rust. */
-.code-file + pre {
+.code-file+pre {
   margin-top: 0;
 }
 
@@ -716,7 +727,7 @@ html.coal, html.navy, html.ayu {
   border-radius: 4px;
 }
 
-.nb-in-code pre > code {
+.nb-in-code pre>code {
   line-height: var(--nb-code-lh);
 }
 
@@ -733,7 +744,7 @@ html.coal, html.navy, html.ayu {
    stay pinned. Painted on <code>, not <pre>, because the active highlight.js
    stylesheet gives <code> its own opaque background — a band under that would
    be invisible — and because `1em` then means the code's font size. */
-.nb-in-code[data-hl] pre > code {
+.nb-in-code[data-hl] pre>code {
   background-image: var(--nb-hl-img);
   background-size: var(--nb-hl-size);
   background-position: var(--nb-hl-pos);
@@ -752,19 +763,26 @@ html.coal, html.navy, html.ayu {
    spans only, never on <code>'s background, so the `hl=` bands above survive. */
 .nb-in-code {
   --nb-c-fg: #1f1f1f;
-  --nb-c-kw: #0000ff;       /* def, class, lambda, and/or/not, True/None */
-  --nb-c-ctrl: #af00db;     /* import, for, in, if, return, ... */
+  --nb-c-kw: #0000ff;
+  /* def, class, lambda, and/or/not, True/None */
+  --nb-c-ctrl: #af00db;
+  /* import, for, in, if, return, ... */
   --nb-c-fn: #795e26;
   --nb-c-var: #001080;
-  --nb-c-type: #267f99;     /* classes and modules */
+  --nb-c-type: #267f99;
+  /* classes and modules */
   --nb-c-str: #a31515;
   --nb-c-num: #098658;
   --nb-c-com: #008000;
-  --nb-c-br1: #0431fa;      /* bracket pair colorization, by nesting depth */
+  --nb-c-br1: #0431fa;
+  /* bracket pair colorization, by nesting depth */
   --nb-c-br2: #319331;
   --nb-c-br3: #7b3814;
 }
-html.coal .nb-in-code, html.navy .nb-in-code, html.ayu .nb-in-code {
+
+html.coal .nb-in-code,
+html.navy .nb-in-code,
+html.ayu .nb-in-code {
   --nb-c-fg: #cccccc;
   --nb-c-kw: #569cd6;
   --nb-c-ctrl: #c586c0;
@@ -778,28 +796,82 @@ html.coal .nb-in-code, html.navy .nb-in-code, html.ayu .nb-in-code {
   --nb-c-br2: #da70d6;
   --nb-c-br3: #179fff;
 }
-.nb-in-code code.language-python { color: var(--nb-c-fg); }
-.nb-in-code code.language-python span { font-style: normal; font-weight: normal; }
-.nb-in-code .hljs-keyword, .nb-in-code .hljs-literal { color: var(--nb-c-kw); }
-.nb-in-code .hljs-string { color: var(--nb-c-str); }
-.nb-in-code .hljs-subst { color: var(--nb-c-fg); }
-.nb-in-code .hljs-number { color: var(--nb-c-num); }
-.nb-in-code .hljs-comment { color: var(--nb-c-com); }
-.nb-in-code .hljs-title, .nb-in-code .hljs-meta,
-.nb-in-code .hljs-built_in, .nb-in-code .nb-fn { color: var(--nb-c-fn); }
-.nb-in-code .hljs-params { color: inherit; }
-.nb-in-code .hljs-keyword.nb-ctrl { color: var(--nb-c-ctrl); }
-.nb-in-code .hljs-built_in.nb-type, .nb-in-code .nb-type { color: var(--nb-c-type); }
-.nb-in-code .nb-var { color: var(--nb-c-var); }
-.nb-in-code .nb-fbrace { color: var(--nb-c-kw); }
-.nb-in-code .nb-br1 { color: var(--nb-c-br1); }
-.nb-in-code .nb-br2 { color: var(--nb-c-br2); }
-.nb-in-code .nb-br3 { color: var(--nb-c-br3); }
+
+.nb-in-code code.language-python {
+  color: var(--nb-c-fg);
+}
+
+.nb-in-code code.language-python span {
+  font-style: normal;
+  font-weight: normal;
+}
+
+.nb-in-code .hljs-keyword,
+.nb-in-code .hljs-literal {
+  color: var(--nb-c-kw);
+}
+
+.nb-in-code .hljs-string {
+  color: var(--nb-c-str);
+}
+
+.nb-in-code .hljs-subst {
+  color: var(--nb-c-fg);
+}
+
+.nb-in-code .hljs-number {
+  color: var(--nb-c-num);
+}
+
+.nb-in-code .hljs-comment {
+  color: var(--nb-c-com);
+}
+
+.nb-in-code .hljs-title,
+.nb-in-code .hljs-meta,
+.nb-in-code .hljs-built_in,
+.nb-in-code .nb-fn {
+  color: var(--nb-c-fn);
+}
+
+.nb-in-code .hljs-params {
+  color: inherit;
+}
+
+.nb-in-code .hljs-keyword.nb-ctrl {
+  color: var(--nb-c-ctrl);
+}
+
+.nb-in-code .hljs-built_in.nb-type,
+.nb-in-code .nb-type {
+  color: var(--nb-c-type);
+}
+
+.nb-in-code .nb-var {
+  color: var(--nb-c-var);
+}
+
+.nb-in-code .nb-fbrace {
+  color: var(--nb-c-kw);
+}
+
+.nb-in-code .nb-br1 {
+  color: var(--nb-c-br1);
+}
+
+.nb-in-code .nb-br2 {
+  color: var(--nb-c-br2);
+}
+
+.nb-in-code .nb-br3 {
+  color: var(--nb-c-br3);
+}
 
 /* Output: no box, warm-brown monospace, aligned to the code column. */
 .nb-out {
   margin: 0.25rem 0 0.1rem;
 }
+
 .nb-out-text,
 .nb-out-html {
   font-family: var(--mono-font, "Source Code Pro", monospace);
@@ -818,16 +890,19 @@ html.coal .nb-in-code, html.navy .nb-in-code, html.ayu .nb-in-code {
   overflow-x: auto;
   overflow-y: hidden;
 }
+
 /* Text output: don't wrap long lines (a one-line list/array), scroll sideways.
    HTML output (pandas tables etc.) keeps normal wrapping so cells lay out. */
 .nb-out-text {
   white-space: pre;
 }
+
 .nb-out-stderr {
   background: var(--nb-stderr-bg);
   padding: 0.3em 0.5em;
   border-radius: 3px;
 }
+
 .nb-out-img img {
   max-width: 100%;
   height: auto;
@@ -837,14 +912,25 @@ html.coal .nb-in-code, html.navy .nb-in-code, html.ayu .nb-in-code {
    output metadata (see preprocessors/mdbook-nb), emitted alongside the light
    one. Show light by default; swap to dark on the dark themes. Single-image
    outputs have no .nb-img-* class and are unaffected. */
-.nb-out-img .nb-img-dark { display: none; }
+.nb-out-img .nb-img-dark {
+  display: none;
+}
+
 html.coal .nb-out-img .nb-img-dark,
 html.navy .nb-out-img .nb-img-dark,
-html.ayu  .nb-out-img .nb-img-dark { display: block; }
+html.ayu .nb-out-img .nb-img-dark {
+  display: block;
+}
+
 html.coal .nb-out-img .nb-img-light,
 html.navy .nb-out-img .nb-img-light,
-html.ayu  .nb-out-img .nb-img-light { display: none; }
-.nb-out-html { color: inherit; }
+html.ayu .nb-out-img .nb-img-light {
+  display: none;
+}
+
+.nb-out-html {
+  color: inherit;
+}
 
 .nb-error {
   background: var(--nb-error-bg);
@@ -870,9 +956,9 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
    rather than a layer over it. A mask also fades .nb-out-stderr's and
    .nb-error's tinted backgrounds along with their text, which an overlay in one
    fixed color could not do across six themes. */
-.nb-out.nb-clamped > .nb-out-text,
-.nb-out.nb-clamped > .nb-out-html,
-.nb-out.nb-clamped > .nb-error {
+.nb-out.nb-clamped>.nb-out-text,
+.nb-out.nb-clamped>.nb-out-html,
+.nb-out.nb-clamped>.nb-error {
   max-height: var(--nb-out-max-height);
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5em), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5em), transparent);
@@ -972,6 +1058,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
 }
 
 @media (max-width: 740px) {
+
   .sidenote,
   .defnote,
   .lecnote,
@@ -1013,7 +1100,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   /* The lecture list follows the sidenote list under its own heading rather
      than joining it: dropping unnumbered items into that <ol> would walk its
      numbering out of step with the .sidenote-number markers in the text. */
-  .mobile-sidenotes h6 + ul {
+  .mobile-sidenotes h6+ul {
     list-style: none;
     padding-left: 0;
   }
@@ -1021,7 +1108,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   /* Every list but the first is preceded by its own heading, whichever kind
      of list it is — sidenotes come as an <ol>, lectures and C++ notes as
      <ul>s. */
-  .mobile-sidenotes :is(ol, ul) + h6 {
+  .mobile-sidenotes :is(ol, ul)+h6 {
     margin-top: 1rem;
   }
 
@@ -1047,7 +1134,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   margin: 1rem 0 1.8rem;
 }
 
-.order-toggle > button {
+.order-toggle>button {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -1062,18 +1149,18 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   transition: border-color 100ms ease-out, background-color 100ms ease-out;
 }
 
-.order-toggle > button:hover {
+.order-toggle>button:hover {
   border-color: var(--fg);
 }
 
-.order-toggle > button[aria-pressed="true"] {
+.order-toggle>button[aria-pressed="true"] {
   border-color: var(--links);
   box-shadow: inset 0 0 0 1px var(--links);
   background: var(--quote-bg);
   cursor: default;
 }
 
-.order-toggle > button:focus-visible {
+.order-toggle>button:focus-visible {
   outline: 2px solid var(--links);
   outline-offset: 2px;
 }
@@ -1097,7 +1184,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   opacity: 0.6;
 }
 
-.order-toggle > button[aria-pressed="true"] .order-name::before {
+.order-toggle>button[aria-pressed="true"] .order-name::before {
   background: var(--links);
   border-color: var(--links);
   opacity: 1;
@@ -1113,7 +1200,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
 /* While hovering a box slides the Table of Contents into that order (see
    preview() in order.js), each entry is a card on the page's own background,
    so an entry passing over another hides it instead of printing over it. */
-.toc-root > ul.order-sliding > li {
+.toc-root>ul.order-sliding>li {
   position: relative;
   background: var(--bg);
   /* Feathers the card's edge into the page. A hard edge caught between two
@@ -1168,7 +1255,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .order-toggle > button {
+  .order-toggle>button {
     transition: none;
   }
 }
@@ -1178,7 +1265,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   list-style: none;
 }
 
-.toc > ul {
+.toc>ul {
   padding-left: 0;
 }
 
@@ -1197,19 +1284,19 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
    crossing the list from flickering panels open on the way past. Everything in
    this paragraph is the pointer half; the touch half is the `@media (hover:
    none)` block at the end of the section. */
-.toc ul ul > li {
+.toc ul ul>li {
   position: relative;
 }
 
 /* The affordance: an entry that has an expansion says so. */
-.toc ul ul > li:has(> ul) > a::after {
+.toc ul ul>li:has(> ul)>a::after {
   content: " ▾";
   font-size: 0.8em;
   opacity: 0.4;
 }
 
-.toc ul ul > li:hover > a::after,
-.toc ul ul > li:focus-within > a::after {
+.toc ul ul>li:hover>a::after,
+.toc ul ul>li:focus-within>a::after {
   opacity: 0.75;
 }
 
@@ -1237,8 +1324,8 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   transition: opacity 100ms ease-out, visibility 0s linear 100ms;
 }
 
-.toc ul ul > li:hover > ul,
-.toc ul ul > li:focus-within > ul {
+.toc ul ul>li:hover>ul,
+.toc ul ul>li:focus-within>ul {
   opacity: 1;
   visibility: visible;
   transition: opacity 120ms ease-in 140ms, visibility 0s linear 140ms;
@@ -1249,7 +1336,7 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
    blurb to a readable measure, and — since a max-content sized box is clamped
    by its children's max-widths — it is also what stops one long sentence from
    stretching the whole panel to the full text column. */
-.toc ul ul ul > .toc-blurb {
+.toc ul ul ul>.toc-blurb {
   max-width: 58ch;
   margin-bottom: 0.9rem;
   padding-bottom: 0.9rem;
@@ -1262,18 +1349,19 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
 /* The blurb arrives as the blockquote's own markup — a <p>, sometimes several —
    so its paragraph margins are re-set to the panel's own spacing rather than
    the body's. */
-.toc ul ul ul > .toc-blurb > p {
+.toc ul ul ul>.toc-blurb>p {
   margin: 0;
 }
 
-.toc ul ul ul > .toc-blurb > p + p {
+.toc ul ul ul>.toc-blurb>p+p {
   margin-top: 0.6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .toc ul ul ul,
-  .toc ul ul > li:hover > ul,
-  .toc ul ul > li:focus-within > ul,
+  .toc ul ul>li:hover>ul,
+  .toc ul ul>li:focus-within>ul,
   .toc-toggle::after {
     transition: none;
   }
@@ -1312,13 +1400,13 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
      fallback dropped, since it showed every panel at once and would have
      carried a paragraph for each. A panel opened by tap is one the reader
      asked for, and the blurb is most of the answer. */
-  .toc ul ul > li[data-toc-open] > ul {
+  .toc ul ul>li[data-toc-open]>ul {
     display: block;
   }
 
   /* The ▾ moves off the link and onto the button, which is what a tap can
      actually land on without also following the link. */
-  .toc ul ul > li:has(> ul) > a::after {
+  .toc ul ul>li:has(> ul)>a::after {
     content: none;
   }
 
@@ -1359,11 +1447,11 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
     inset: -0.7rem -3.2rem -0.7rem -0.3rem;
   }
 
-  .toc ul ul > li[data-toc-open] > .toc-toggle {
+  .toc ul ul>li[data-toc-open]>.toc-toggle {
     opacity: 0.85;
   }
 
-  .toc ul ul > li[data-toc-open] > .toc-toggle::after {
+  .toc ul ul>li[data-toc-open]>.toc-toggle::after {
     transform: rotate(180deg);
   }
 }
@@ -1384,16 +1472,16 @@ p:has(> img):has(+ p > small:only-child):has(+ p + h2) {
   margin-bottom: 0;
 }
 
-p:has(> img):has(+ p > small:only-child):has(+ p + h2) > img {
+p:has(> img):has(+ p > small:only-child):has(+ p + h2)>img {
   display: block;
 }
 
-p:has(> img) + p:has(> small:only-child):has(+ h2) {
+p:has(> img)+p:has(> small:only-child):has(+ h2) {
   margin-top: 0.25em;
   margin-bottom: 0;
 }
 
-p:has(> img) + p:has(> small:only-child) + h2 {
+p:has(> img)+p:has(> small:only-child)+h2 {
   margin-top: 0.5em;
 }
 
@@ -1405,13 +1493,16 @@ small.secnav {
   display: flex;
   align-items: baseline;
 }
-small.secnav > * {
+
+small.secnav>* {
   flex: 1;
 }
-small.secnav > :nth-child(2) {
+
+small.secnav> :nth-child(2) {
   flex: 0 0 auto;
 }
-small.secnav > :last-child {
+
+small.secnav> :last-child {
   text-align: right;
 }
 
@@ -1436,7 +1527,7 @@ p:has(+ ul) {
    <pre> demands more than its 1fr share, stretches its track, and shoves the
    divider off-center (and the second column off-screen). Zeroing it lets the
    tracks stay equal and the code scroll inside its own box. */
-.dual > * {
+.dual>* {
   margin: 0 !important;
   min-width: 0;
 }
@@ -1456,8 +1547,8 @@ p:has(+ ul) {
    than the breakpoint's `display: block`) puts it on the same line as the
    filename label, so the header stays one line tall and the two cells' code
    boxes still start level. */
-.dual-margin > *:nth-child(2) .nb-file,
-.dual-margin > *:nth-child(2) .nb-prompt {
+.dual-margin>*:nth-child(2) .nb-file,
+.dual-margin>*:nth-child(2) .nb-prompt {
   position: static;
   display: inline-block;
   width: auto;
@@ -1465,7 +1556,7 @@ p:has(+ ul) {
   padding: 0 0 0.2rem 0;
 }
 
-.dual-margin > *:nth-child(2) .nb-file {
+.dual-margin>*:nth-child(2) .nb-file {
   padding-right: 0.6em;
 }
 
@@ -1481,7 +1572,7 @@ p:has(+ ul) {
 /* Prose/code columns want their tops flush (hence `align-items: start` above),
    but paired figures rarely have matching aspect ratios — center them so the
    shorter one doesn't hang off the top of the row. */
-.dual > img {
+.dual>img {
   align-self: center;
   justify-self: center;
 }
@@ -1495,13 +1586,13 @@ p:has(+ ul) {
    0.37 × 1.5rem; the 0.555rem makes that up.
    A `{{#nb}}` embed (`.nb-cell`) counts as code here just like a bare <pre>.
    Where both cells are code, the whole pair bleeds instead (see below). */
-.dual:not(.dual-margin) > *:not(pre, .nb-cell) + :is(pre, .nb-cell):last-child {
+.dual:not(.dual-margin)>*:not(pre, .nb-cell)+ :is(pre, .nb-cell):last-child {
   margin-right: calc(-2 * var(--margin-note-offset) - 0.555rem) !important;
 }
 
 /* Stacked, there is no gutter to overhang into. */
 @media (max-width: 740px) {
-  .dual:not(.dual-margin) > *:not(pre, .nb-cell) + :is(pre, .nb-cell):last-child {
+  .dual:not(.dual-margin)>*:not(pre, .nb-cell)+ :is(pre, .nb-cell):last-child {
     margin-right: 0 !important;
   }
 }
@@ -1548,12 +1639,12 @@ p:has(+ ul) {
     grid-template-columns: 1fr 4fr;
   }
 
-  .dual:not(.dual-margin) > *:not(pre, .nb-cell) + .nb-cell:last-child:has(.nb-out-img) {
+  .dual:not(.dual-margin)>*:not(pre, .nb-cell)+.nb-cell:last-child:has(.nb-out-img) {
     position: static;
     margin-right: 0 !important;
   }
 
-  .dual:not(.dual-margin) > *:not(pre, .nb-cell) + .nb-cell:last-child .nb-outputs:has(.nb-out-img) {
+  .dual:not(.dual-margin)>*:not(pre, .nb-cell)+.nb-cell:last-child .nb-outputs:has(.nb-out-img) {
     position: absolute;
     top: 0;
     right: calc(-1 * var(--margin-note-offset));
@@ -1561,7 +1652,7 @@ p:has(+ ul) {
     margin-top: 0.3rem;
   }
 
-  .dual:not(.dual-margin) > *:not(pre, .nb-cell) + .nb-cell:last-child .nb-outputs:has(.nb-out-img) .nb-prompt {
+  .dual:not(.dual-margin)>*:not(pre, .nb-cell)+.nb-cell:last-child .nb-outputs:has(.nb-out-img) .nb-prompt {
     position: static;
     display: block;
     width: auto;
@@ -1569,7 +1660,7 @@ p:has(+ ul) {
     padding: 0 0 0.15rem 0;
   }
 
-  .dual:not(.dual-margin) > *:not(pre, .nb-cell) + .nb-cell:last-child .nb-outputs:has(.nb-out-img) .nb-out-text {
+  .dual:not(.dual-margin)>*:not(pre, .nb-cell)+.nb-cell:last-child .nb-outputs:has(.nb-out-img) .nb-out-text {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -1605,27 +1696,27 @@ p:has(+ ul) {
     column-gap: 0;
   }
 
-  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *)> :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
     --math-gutter: 37cqw;
     margin-left: calc(-1 * var(--math-gutter)) !important;
     margin-right: 1.5rem !important;
   }
 
-  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child) > .katex-display {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *)> :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child)>.katex-display {
     text-align: left;
   }
 
-  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child) > .katex-display > .katex > .katex-html:has(> .tag) > .base:first-child {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *)> :nth-last-child(2):has(+ :is(pre, .nb-cell):last-child)>.katex-display>.katex>.katex-html:has(> .tag)>.base:first-child {
     margin-left: 0;
   }
 
-  .dual.dual-gutter:not(.dual-margin) > :nth-last-child(2):has(> .katex-display) + :is(pre, .nb-cell):last-child {
+  .dual.dual-gutter:not(.dual-margin)> :nth-last-child(2):has(> .katex-display)+ :is(pre, .nb-cell):last-child {
     margin-right: 0 !important;
   }
 }
 
 @media (740px < width < 1345px) {
-  .dual.dual-gutter:not(.dual-margin, .xref-body *) > :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
+  .dual.dual-gutter:not(.dual-margin, .xref-body *)> :nth-last-child(2):has(> .katex-display):has(+ :is(pre, .nb-cell):last-child) {
     --math-gutter: 20cqw;
   }
 }
@@ -1635,23 +1726,23 @@ p:has(+ ul) {
    the `max-content` tracks above cannot see it to make room. Put it back in
    flow as a flex item pushed to the right; if the cell still cannot fit both,
    it wraps onto its own line under the formula rather than overprinting. */
-.dual .katex-display > .katex > .katex-html:has(> .tag) {
+.dual .katex-display>.katex>.katex-html:has(> .tag) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 1em;
 }
 
-.dual .katex-display > .katex > .katex-html:has(> .tag) > .base:first-child {
+.dual .katex-display>.katex>.katex-html:has(> .tag)>.base:first-child {
   margin-left: auto;
 }
 
-.dual .katex-display > .katex > .katex-html > .tag {
+.dual .katex-display>.katex>.katex-html>.tag {
   position: static;
   margin-left: auto;
 }
 
-.doc-preview-xref .xref-body .dual > :is(pre, .nb-cell):last-child {
+.doc-preview-xref .xref-body .dual> :is(pre, .nb-cell):last-child {
   margin-right: 0 !important;
 }
 
@@ -1683,11 +1774,11 @@ blockquote:has(> .verse-aside-figure) {
    sits against the longest line of the verse rather than out on the quote's
    right edge. `flex-wrap` then does the narrow-screen job on its own: when the
    pair no longer fits the measure, the figure drops below the verse. */
-blockquote:has(> .verse-aside-figure) > p {
+blockquote:has(> .verse-aside-figure)>p {
   margin: 0;
 }
 
-blockquote:has(> .verse-aside-figure) > .verse-aside-figure {
+blockquote:has(> .verse-aside-figure)>.verse-aside-figure {
   flex: none;
 }
 
@@ -1717,7 +1808,7 @@ blockquote:has(> .verse-aside-figure) > .verse-aside-figure {
   font-variant-numeric: tabular-nums;
 }
 
-.verse-aside-shapes > span {
+.verse-aside-shapes>span {
   display: block;
 }
 
@@ -1788,7 +1879,7 @@ blockquote:has(> .verse-aside-figure) > .verse-aside-figure {
    No left margin: the glyph's left side bearing is 0, so the rule sits flush
    with the text column. The right side bearing is 40/1000 (0.25em of body
    text); margin-right adds another 0.25em for a half-em gutter. */
-.dropcap > p:first-of-type::first-letter,
+.dropcap>p:first-of-type::first-letter,
 .xref-dropcap::first-letter {
   font-family: "Goudy Initialen", "New Computer Modern", serif;
   font-weight: normal;
@@ -1797,7 +1888,8 @@ blockquote:has(> .verse-aside-figure) > .verse-aside-figure {
   float: left;
   line-height: 0.8;
 }
-.dropcap > p:first-of-type::first-letter {
+
+.dropcap>p:first-of-type::first-letter {
   font-size: 6.29em;
   margin: 0.0547em 0.04em 0 0;
 }
@@ -1837,7 +1929,7 @@ blockquote:has(> .verse-aside-figure) > .verse-aside-figure {
    it's ::first-line (not a fixed word count), it reflows with the column and
    breaks at the wrap, exactly like gwern's. The ::first-letter above wins
    for the initial glyph, so only the trailing text on line 1 is affected. */
-.dropcap > p:first-of-type::first-line,
+.dropcap>p:first-of-type::first-line,
 .xref-dropcap::first-line {
   font-variant-caps: small-caps;
   font-variant: small-caps;
@@ -1891,8 +1983,14 @@ main h4 {
   letter-spacing: 0.02em;
 }
 
-main h1 code, main h2 code, main h3 code, main h4 code,
-main h1 .katex, main h2 .katex, main h3 .katex, main h4 .katex {
+main h1 code,
+main h2 code,
+main h3 code,
+main h4 code,
+main h1 .katex,
+main h2 .katex,
+main h3 .katex,
+main h4 .katex {
   font-variant-caps: normal;
   font-variant: normal;
   letter-spacing: normal;
@@ -1942,7 +2040,7 @@ main :is(h1, h2, h3, h4, h5, h6) :is(.sidenote, .sidenote-number) {
   margin: 2rem 0 2.5rem auto;
 }
 
-.epigraph > p {
+.epigraph>p {
   margin: 0 0 0.5em 0;
 }
 
@@ -1969,8 +2067,8 @@ html.navy img.owl,
 html.ayu img.owl {
   content: url("../../assets/owl3.webp");
 }
-n
-html.navy img.hipowl,
+
+n html.navy img.hipowl,
 html.ayu img.hipowl,
 html.coal img.hipowl {
   content: url("../../assets/hipowl_dark.webp");
@@ -1980,6 +2078,12 @@ html.navy img.die,
 html.ayu img.die,
 html.coal img.die {
   content: url("../../assets/die_dark.webp");
+}
+
+html.navy img.die_matrix_hug,
+html.ayu img.die_matrix_hug,
+html.coal img.die_matrix_hug {
+  content: url("../../assets/die_matrix_hug_dark.webp");
 }
 
 html.navy img.mat,
@@ -2145,6 +2249,28 @@ html.ayu img.neuron_linreg {
   content: url("../../assets/neuron_linreg_dark.webp");
 }
 
+/* A figure that sits at the right of the paragraph after it, the prose
+   wrapping round it. The figure must come before that paragraph in the source,
+   since a float only pushes aside what follows it. On a phone the column is too
+   narrow to share, so it falls back to a centred block above the text. */
+.wrap-fig {
+  float: right;
+  margin: 0.4rem 0 0.8rem 2rem;
+  text-align: center;
+}
+
+.wrap-fig img {
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 740px) {
+  .wrap-fig {
+    float: none;
+    margin: 1rem 0;
+  }
+}
+
 html.coal img.vocabindexmap,
 html.navy img.vocabindexmap,
 html.ayu img.vocabindexmap {
@@ -2206,7 +2332,10 @@ html.ayu img.venn_disjoint {
   --okabe-green: #008662;
   --okabe-purple: #a36186;
 }
-html.coal, html.navy, html.ayu {
+
+html.coal,
+html.navy,
+html.ayu {
   --okabe-orange: #e69f00;
   --okabe-blue: #56b4e9;
   --okabe-green: #35c79a;
@@ -2249,7 +2378,10 @@ html[data-colorkey="off"] {
 :root {
   --blockquote-question-color: #c9791f;
 }
-html.coal, html.navy, html.ayu {
+
+html.coal,
+html.navy,
+html.ayu {
   --blockquote-question-color: #e0a458;
 }
 
@@ -2272,7 +2404,8 @@ a.url-mono,
 a.url-mono code {
   font-family: "New Computer Modern Mono", monospace;
   font-weight: 400;
-  font-style: normal; /* -> NewCMMono10-Regular, upright like arxiv's Latin
+  font-style: normal;
+  /* -> NewCMMono10-Regular, upright like arxiv's Latin
                           Modern Mono; `normal` overrides the italic inherited
                           from the sidenotes' *…* wrapper. */
 }
@@ -2288,10 +2421,12 @@ a.url-mono code {
    Usage: <span class="mod">Linear</span>. */
 .mod {
   font-family: "New Computer Modern Sans", sans-serif;
-  font-size: 0.97em;  /* NCM Sans runs optically larger than the roman at an
+  font-size: 0.97em;
+  /* NCM Sans runs optically larger than the roman at an
                          equal em (x-height 444/1000 vs 431, caps 694 vs 683),
                          so 0.97 sits its x-height on the body's. */
-  font-style: normal; /* NCM Sans is slanted, not truly italic; keep the name
+  font-style: normal;
+  /* NCM Sans is slanted, not truly italic; keep the name
                          upright inside emphasized runs and sidenotes. */
 }
 
@@ -2313,9 +2448,12 @@ a.url-mono code {
 .theorem,
 .lemma,
 .example {
-  --snack-accent: #1c4a54;   /* left rule (and title, unless --snack-title-color) */
-  --snack-title-bg: #cbdde3; /* header bar */
-  --snack-body-bg: #ebf3f6;  /* body */
+  --snack-accent: #1c4a54;
+  /* left rule (and title, unless --snack-title-color) */
+  --snack-title-bg: #cbdde3;
+  /* header bar */
+  --snack-body-bg: #ebf3f6;
+  /* body */
   border-left: 5px solid var(--snack-accent);
   border-radius: 3px;
   margin: 1.5em 0;
@@ -2326,13 +2464,30 @@ a.url-mono code {
 
 /* Red, matching the [!CAUTION] admonition's brick-red (--blockquote-caution-color
    in the light theme): dusty-rose header, pale-pink body, near-black title. */
-.theorem { --snack-accent: #b52731; --snack-title-color: #64151b; --snack-title-bg: #e1a9ad; --snack-body-bg: #f4dfe0; }
+.theorem {
+  --snack-accent: #b52731;
+  --snack-title-color: #64151b;
+  --snack-title-bg: #e1a9ad;
+  --snack-body-bg: #f4dfe0;
+}
+
 /* Orange, sampled from circle A in the venn-diagram assets: burnt-orange
    rule, tan header, pale peach body, near-black title. */
-.lemma   { --snack-accent: #c9791f; --snack-title-color: #4a2c0c; --snack-title-bg: #e9c9a5; --snack-body-bg: #f7ebdd; }
+.lemma {
+  --snack-accent: #c9791f;
+  --snack-title-color: #4a2c0c;
+  --snack-title-bg: #e9c9a5;
+  --snack-body-bg: #f7ebdd;
+}
+
 /* Amber/yellow, matching the original Lemma screenshot: gold rule,
    warm-yellow header, cream body, near-black title. */
-.example { --snack-accent: #c8912f; --snack-title-color: #3d2f14; --snack-title-bg: #f4dfa6; --snack-body-bg: #fdf8ec; }
+.example {
+  --snack-accent: #c8912f;
+  --snack-title-color: #3d2f14;
+  --snack-title-bg: #f4dfa6;
+  --snack-body-bg: #fdf8ec;
+}
 
 .definition[data-title]::before,
 .theorem[data-title]::before,
@@ -2347,10 +2502,10 @@ a.url-mono code {
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.definition > :not(pre),
-.theorem > :not(pre),
-.lemma > :not(pre),
-.example > :not(pre) {
+.definition> :not(pre),
+.theorem> :not(pre),
+.lemma> :not(pre),
+.example> :not(pre) {
   padding-left: 1em;
   padding-right: 1em;
 }
@@ -2359,40 +2514,68 @@ a.url-mono code {
    bullets) lives inside that padding-box, and 1em is too narrow — wide
    markers like "III." get clipped against the border, reading as "I.".
    Keep the hanging-indent look but give the gutter enough room. */
-.definition > ol,
-.theorem > ol,
-.lemma > ol,
-.example > ol,
-.definition > ul,
-.theorem > ul,
-.lemma > ul,
-.example > ul {
+.definition>ol,
+.theorem>ol,
+.lemma>ol,
+.example>ol,
+.definition>ul,
+.theorem>ul,
+.lemma>ul,
+.example>ul {
   padding-left: 2.5em;
 }
 
-.definition > :first-child:not([data-title]),
-.definition > *:nth-child(1) { margin-top: 0.75em; }
-.definition > :last-child,
-.theorem > :last-child,
-.lemma > :last-child,
-.example > :last-child { margin-bottom: 0.75em; }
+.definition> :first-child:not([data-title]),
+.definition>*:nth-child(1) {
+  margin-top: 0.75em;
+}
+
+.definition> :last-child,
+.theorem> :last-child,
+.lemma> :last-child,
+.example> :last-child {
+  margin-bottom: 0.75em;
+}
 
 /* Dark themes: dim the tints so they read as panels, not glare. */
-html.coal .definition, html.navy .definition, html.ayu .definition {
-  --snack-accent: #7fb3bf; --snack-title-bg: #22333a; --snack-body-bg: #1a262c;
+html.coal .definition,
+html.navy .definition,
+html.ayu .definition {
+  --snack-accent: #7fb3bf;
+  --snack-title-bg: #22333a;
+  --snack-body-bg: #1a262c;
 }
-html.coal .theorem, html.navy .theorem, html.ayu .theorem {
-  --snack-accent: #e2707e; --snack-title-color: #f6d3d7; --snack-title-bg: #3a171b; --snack-body-bg: #2a1014;
+
+html.coal .theorem,
+html.navy .theorem,
+html.ayu .theorem {
+  --snack-accent: #e2707e;
+  --snack-title-color: #f6d3d7;
+  --snack-title-bg: #3a171b;
+  --snack-body-bg: #2a1014;
 }
-html.coal .lemma, html.navy .lemma, html.ayu .lemma {
-  --snack-accent: #e0975a; --snack-title-color: #f0d3b4; --snack-title-bg: #3a2814; --snack-body-bg: #2c1d10;
+
+html.coal .lemma,
+html.navy .lemma,
+html.ayu .lemma {
+  --snack-accent: #e0975a;
+  --snack-title-color: #f0d3b4;
+  --snack-title-bg: #3a2814;
+  --snack-body-bg: #2c1d10;
 }
-html.coal .example, html.navy .example, html.ayu .example {
-  --snack-accent: #d0a94e; --snack-title-color: #e8d9b0; --snack-title-bg: #322c1c; --snack-body-bg: #262117;
+
+html.coal .example,
+html.navy .example,
+html.ayu .example {
+  --snack-accent: #d0a94e;
+  --snack-title-color: #e8d9b0;
+  --snack-title-bg: #322c1c;
+  --snack-body-bg: #262117;
 }
-html.coal :is(.definition,.theorem,.lemma,.example)[data-title]::before,
-html.navy :is(.definition,.theorem,.lemma,.example)[data-title]::before,
-html.ayu  :is(.definition,.theorem,.lemma,.example)[data-title]::before {
+
+html.coal :is(.definition, .theorem, .lemma, .example)[data-title]::before,
+html.navy :is(.definition, .theorem, .lemma, .example)[data-title]::before,
+html.ayu :is(.definition, .theorem, .lemma, .example)[data-title]::before {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -2410,17 +2593,25 @@ html.ayu  :is(.definition,.theorem,.lemma,.example)[data-title]::before {
   font-size: 0.82em;
   line-height: 1.4;
 }
+
 .box-notes .sidenote {
   float: none;
   clear: none;
-  display: block; /* also overrides the <=740px `display:none` for margin notes */
-  position: relative; /* containing block for the absolutely-placed number */
+  display: block;
+  /* also overrides the <=740px `display:none` for margin notes */
+  position: relative;
+  /* containing block for the absolutely-placed number */
   width: auto;
   margin: 0 0 0.35em 0;
-  padding-left: 1.5em; /* gutter holding the number; content hangs past it */
+  padding-left: 1.5em;
+  /* gutter holding the number; content hangs past it */
   font-size: inherit;
 }
-.box-notes .sidenote:last-child { margin-bottom: 0; }
+
+.box-notes .sidenote:last-child {
+  margin-bottom: 0;
+}
+
 /* Footnote number: use the frozen data-n (the live CSS counter is wrong once the
    note is moved out of document order). Positioned absolutely at the top-left so
    it doesn't occupy its own line — the reference list flows up beside it. */
@@ -2432,7 +2623,10 @@ html.ayu  :is(.definition,.theorem,.lemma,.example)[data-title]::before {
   font-size: 0.75em;
   color: inherit;
 }
-html.coal .box-notes, html.navy .box-notes, html.ayu .box-notes {
+
+html.coal .box-notes,
+html.navy .box-notes,
+html.ayu .box-notes {
   border-top-color: rgba(255, 255, 255, 0.18);
 }
 
@@ -2475,24 +2669,50 @@ html.coal .box-notes, html.navy .box-notes, html.ayu .box-notes {
   opacity: 0.55;
   transition: opacity 0.12s ease, transform 0.12s ease;
 }
-a.refine-dot:hover { opacity: 0.9; transform: scale(1.25); }
-.refine-dot-current { background: currentColor; opacity: 1; }
+
+a.refine-dot:hover {
+  opacity: 0.9;
+  transform: scale(1.25);
+}
+
+.refine-dot-current {
+  background: currentColor;
+  opacity: 1;
+}
 
 /* Steps read as directions, not links: no underline, arrows on the outside. */
-.refine-step { text-decoration: none; opacity: 0.8; }
-.refine-step:hover { opacity: 1; text-decoration: underline; }
-.refine-prev::before { content: "\2190\00a0"; }  /* <- */
-.refine-next::after  { content: "\00a0\2192"; }  /* -> */
+.refine-step {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.refine-step:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.refine-prev::before {
+  content: "\2190\00a0";
+}
+
+/* <- */
+.refine-next::after {
+  content: "\00a0\2192";
+}
+
+/* -> */
 /* Ends of the ladder: the direction still shows, greyed, so the reader can see
    they are standing on the vaguest (or the most precise) statement. */
-.refine-step-off { opacity: 0.25; }
+.refine-step-off {
+  opacity: 0.25;
+}
 
 /* Box form. The `> ` selectors match the specificity of the .definition rules
    above (padding, first-child margin) so these win by source order. */
-.definition > .refine-ladder-box,
-.theorem > .refine-ladder-box,
-.lemma > .refine-ladder-box,
-.example > .refine-ladder-box {
+.definition>.refine-ladder-box,
+.theorem>.refine-ladder-box,
+.lemma>.refine-ladder-box,
+.example>.refine-ladder-box {
   justify-content: flex-end;
   margin: 0;
   padding: 0.3em 1em;
@@ -2502,15 +2722,19 @@ a.refine-dot:hover { opacity: 0.9; transform: scale(1.25); }
   /* Sits under the ::before title bar; a hairline separates the two. */
   box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06);
 }
+
 /* Restore the gap the title bar normally leaves before the body: the ladder
    displaced the first child that `*:nth-child(1)` was targeting. */
-.definition > .refine-ladder-box + *,
-.theorem > .refine-ladder-box + *,
-.lemma > .refine-ladder-box + *,
-.example > .refine-ladder-box + * { margin-top: 0.75em; }
-html.coal :is(.definition,.theorem,.lemma,.example) > .refine-ladder-box,
-html.navy :is(.definition,.theorem,.lemma,.example) > .refine-ladder-box,
-html.ayu  :is(.definition,.theorem,.lemma,.example) > .refine-ladder-box {
+.definition>.refine-ladder-box+*,
+.theorem>.refine-ladder-box+*,
+.lemma>.refine-ladder-box+*,
+.example>.refine-ladder-box+* {
+  margin-top: 0.75em;
+}
+
+html.coal :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box,
+html.navy :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box,
+html.ayu :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box {
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
@@ -2525,19 +2749,32 @@ html.ayu  :is(.definition,.theorem,.lemma,.example) > .refine-ladder-box {
 /* Landing marker: stepping to another rung scrolls to a ladder that is a few
    pixels tall, so tint the definition it belongs to instead. */
 @keyframes refine-arrive {
-  from { background-color: rgba(28, 74, 84, 0.22); }
-  to   { background-color: transparent; }
+  from {
+    background-color: rgba(28, 74, 84, 0.22);
+  }
+
+  to {
+    background-color: transparent;
+  }
 }
+
 :is(.definition, .theorem, .lemma, .example):has(.refine-ladder:target),
 .defnote:has(.refine-ladder:target) {
   animation: refine-arrive 1.6s ease-out;
 }
+
 /* A margin note is dimmed to 0.55 in the gutter; bring the one just stepped to
    up to full strength so it is findable. */
-.defnote:has(.refine-ladder:target) { opacity: 1; }
+.defnote:has(.refine-ladder:target) {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   :is(.definition, .theorem, .lemma, .example):has(.refine-ladder:target),
-  .defnote:has(.refine-ladder:target) { animation: none; }
+  .defnote:has(.refine-ladder:target) {
+    animation: none;
+  }
 }
 
 
@@ -2548,37 +2785,72 @@ html.ayu  :is(.definition,.theorem,.lemma,.example) > .refine-ladder-box {
    domain/favicon, so it's matched by its book DOI (9781400830398) and drawn as a
    masked nautilus shell that tints with the text color. */
 :root {
-  --logo-mathworld:  url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAKSElEQVRoge2Ye3SV1ZnGf8/+vnNObifQhLsXUEAuRlAQULxSrVWpraVaLg5YdDnVDg5xwJnWUU/jtFW0rZVI27S6ABGF4HJaqjhddNphqrNgIVC5VcDBCwEkICQhyck5Od9+54+D7VqdtZJwaf/K8++3vr2fZ7/vu/f7PtCNbnSjG904Deivs6yJ1Lf//9pVVQbYmdzpzAlIpUKSw/uT0EiwCeAGI4pPfPXAYYydEG3gSOY9qmY3nIltT19AqraEXlyEMQVnNwODMRxSK2YZZIWgYsDyh6/jwAYi/0uCaA1bWw7ws6+3/+0F1NTEyJWNw9vdyK4HBiA5zNJgn2BsAw5hjEKqQMqAlQBtQBysDdNOzF7FZ1ZQOWsf6KTT69QEPPVCMYUFszA/F2kgqBlsN9AT2VIi2wbmwF2F03TQe+CHgAYgWjEa8tHRoBOC3sSiR5kzfRM6ORHBSZN/traEwM0HHsKpJ95Wgd2P3Ot4q8CxDC+Hs6FIYxBDwI6DCzBiSKUnUqoYqRGUxGwIuIvZsG0X4yvqWLeuyyJOTsBTLxQTuPlI9yKLYbxN2s+hoL0BC64BTQUNRtYbXBOwAaceoAymvUgR0AAW4lQKVgzWgtSOOA9pLAVl7zOhYm9XRYRdJl9TE6O9YBZmc4DNQD3iYwo1mihxF6IAqR7YQktTNekLWiitj5FgKDA3Xxf+O8hdj7d6As0Ey2FKIwaAHcR0Li54jL4j6oDtXaHV9QjcdOdlYN/D0YZy/4wPypG7FafRwBvkoicwDuM0hUTRemL1CeLhfDxXg5ZgVorcLUCId/+OiwaB2wQWgvYjZcE2gS7HcFz7d2/xmxXZzmi5LpFP1Zbg7W7Mzsb7H2OBIcZh1gN8NVsbaqiccYjWaA3YBrxVEyv6IaaQ0N3Lf+tp2tvuBfskf2x+GriBGCOROw8YgrQBp3LgKNJXiLdO6gq1rgnorQvBX4+cR3wAegBsM7ADcwPofyB/m7XtPo73byMbAroQYyPf2LGHVV+NKCo6CyRyeoSg/VE8yzB2Yf4+zN7Csw1vyxEFQD9CdycLfpHsjFrnKZRKhRT1mgO6FofHNAyxEd/+BN4dwGkmxX3eYdzII5QP/xzOPYTZK4g/AHdwU69yrvvKYULNxutjCo8t5b676rlhSgan80gXvEisvQ7xBZRbggVxxERgIPHcb1nzyocd0es8Asnh/YHJiF3APrAMGRYxd2YT7dl1eHsb7GHKh03D6R6MF8nqcTJ8n9D9K9JAEu5pjFuR305bUSHgkB1FKibMxHDBFsRxfHALogw4jijENJWamtjpCUgwGjEIyOGtCLkQ8/n/HpzVQmA14NtxwQKwd/HZZcybmmbe1DT33b6OKHoM6SCQQdyFiz1H9coHCWNXIEsS11lYNCD/drhKjL4YPweaEeNJJ8tOQ4AJGINZDLM+GIvAZ0i4yX86mUw8By7IF6guxbvLSS0u+HQBAgLMJ8H+HmMOso1gY8AewHQDsiXI/RKny0AQ+WdQtBR0CNGbwJ3VEcOOayCFo6jPbGA00jtY9gm8+yPSdNrD/Xz5a4dR5h8wyomoRGrBuVkUBaOYPLWewVceo7z0S0AZzdHLzJvxPuMq1tPa89eUuP8B9cPnniTyPyXLSwQ6G2elZIPfEdg1oMEYr/PGK3tPMQKAKEYCaTsZ6sm534PfSBA+RLZtBmgizp6lctp2/MeLwR4BVwL2NMP6fhPZbLA32RxrAqCqylM1s4koewTzjVj4DpV37GH+9H1YtAk0nFjmHKT+QIgn3hG9TgRcGGIWIoTZefhsD+ZNTePdz/Dsx+xJjJ1YsBWAuXMz3D9tM22ZeZhewHQbqALcBVytS3h8+WdI1cbzqRkkwJVQkPtzy2DhbtBQXOJboN5InfYKnQjYkUPK4i2H2SCKkl+ktjagoKEB+V04jgAjMH87zywr/dNvD85qwUW/AeowViIVg/8XSoJFlNu3qa79OgSTgUIybgQLl49n0aopBP4LiEGYNWN+LYbhrcOeqCu90GFEGvgvsNupD3biSuqQuxHju8hyoPsIYmP5/ssLmT99Dxj4leOR4jS0fo+EayAqKKcgGkYQjEGMRYzC6I9zj2MujY+OAvVgh5BbgtkMoA3zracuoKrKWLhiByIAdmF8hHIponALWCPZ479ifY9GLs/8kXjsYQqChVSvWIJb8RZenwe/hoe/dpD8SNkCfASs5Zk1CdS0AFkTuXAZufY2grbj+JwjXro6v5+GYdZE6Oo7othZERs51iNlkSaCW4VYg/gy0k6a6ppY9dWIf5q5GRfdjeclpC+B+ynSWCJ2k1oc5y8Hp+yREKezMdtB5W35An5gdgO+MAkIbzdjNgr4kFxu/+kIgMb0XmAjMAlxObloNWbHMCZTPvJ2frCyEIBv3HGMT3q/RLr9mxhpIIn0LXoV/YiFtTfz1IsDSaXyEVdwDtAPac+fN0o5CoKLcBqEYzaiJ+JXHH2vuSN6XRspF66cg2MBsDf/mNnVmG3B6TZMq2nJLiX93gGqqjw/qR1Jzr+I8RhmrThNBncZWAtYHcZ2HKWYbiUX3Y1I49z5GOMIdCNGT2RJTE1EuZuovGNPR9S6Ng9MvvUQFlyNbBTSpcC7NGefJB6+CVxBIphCcZ8kN0xrBn8PzmVo0bPMn7aTG6/6HdbzNZTbhtGEdC5iKuJDnIbidAnQD0eENAp4H6kv0mK2N61m02u+I2pdm8i2thygoserSCNOiB5Dj8RE3mn8Dy7q/Rg+cw1Os3HRnYiziaJ/Y9Or+dDPnZsB6oA6zNaxaMVnwU3ElCJru3Bxj2v2KLgWc9NBF4N9RDaq7Yrd0rUIbHrN8/lb9uHC0UAFUhIYS59EIVFuO0d3bSZXuJbC+JWgC5Drz8ARPbluSoZJUzJ88RpjwgRjazoOmWmINNsanufxWa2Ubmunv5UQC+aCrkCAZwHH+q1l3dIOTx9OylYxUf3yWAieRYwA+0+MZnBZ8L8G9y74R5GtxqwRufEY54PagcNIBzFrQ0zH7HUi/zZh2APvz0eagHQdWAzP86itivvv/KQrrE7OFzIT1SuuxLlq4ByM3wN/AMbkbw1roT36R47t/l9KRyZQtidBbCBOw4AhwAwgA3YQ1AQ6CnYpsgvzzoUtJ/KPUDnjUFcpnZytUlUF4yvqKCh7H7mL828DvXCsxewSTGU4N46C8h7gPc4dIwz2E9duPEOBwUS6n0T4PK3ReuJ2LjAJ5PEsxvuqkyEPp+rMpVKOviNGEnEPTlMwPoNZDum3ePsIEcdRiFGYtwvNg64CvYvYjrc+SMOBgWAf4O05lHmlq2lz+gI+xYJfJIm3TiIezMTrc8jHT5i3jRgfA4YYCRRh1o5cEZxozox9SMvJ5mpp7L+Lqkm5U6FwZuz1Bc8lKS4djdl0xHhEb4wkECKBYeQ90EbwH4JeI5d7g53NH5yOM33mBHyKmpoY6WQZgTsLowxPnBDwZphvRYlDpMP9tG5poaqq0yuyG93oRje68VfH/wGdlFfhAo71zAAAAABJRU5ErkJggg==");
-  --logo-wikipedia:  url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAZlBMVEX///8AAAAzMzMwMDAtLS0eHh4oKCj6+voYGBgaGhrR0dFbW1s9PT3z8/NPT09WVlYQEBDo6OhjY2Pf3995eXnExMRtbW1FRUWXl5doaGi+vr6zs7OdnZ3Z2dkjIyOQkJCEhISmpqYcB05TAAABn0lEQVRYhe2UyWKEIAyG2XFDUdxm3Mb3f8mCgJ0e6mBPPfBd/AUTEpIIQCQSiUT+Kz1kQ5WXhYRqhHjQisJlg6zMhxRmoxbVIGH9uwOuNkkIpqMAvO4pIWwy6sHY+jyWGMGduA5ioog0VjYEl4dQCbGn1klycTzwZt7BItGqjOjgblcU3D7agyxBVFn5IKw1z3xwe3P6If6DArOX85UiqUNeYGffedEG2JtbkNzKhhhfee52OqhCHAiEV5dzl2IiMpi5nbwMsQdgY3hwIeh0xsoHoHwqn6glou5TnQ5OFu8Y8TAHppKVVbzApHerYp0D7XXqSLrr2tcznQmG1NBSnpUUuivcjYbV8DyX2OP2BGF8qAUuVyY/4bqJj3MFeyFEJyP7/NrmJy3DyDxnaaQpv5DPOw4UPSrJ4WSKmmo50zv2uukIeejKF8BPNQ2uoeVJUaqENP20UJRknQyvoWVFbBsLH03/uFFDy7wiLO0U6b4iYXP4Tr2evzY9Ur6179Ay3856pGjgHL6TQT9FeqSK0Dl8p/n+AU/7H+wjkUjkJl+4BBLrIwrZsAAAAABJRU5ErkJggg==");
+  --logo-mathworld: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAKSElEQVRoge2Ye3SV1ZnGf8/+vnNObifQhLsXUEAuRlAQULxSrVWpraVaLg5YdDnVDg5xwJnWUU/jtFW0rZVI27S6ABGF4HJaqjhddNphqrNgIVC5VcDBCwEkICQhyck5Od9+54+D7VqdtZJwaf/K8++3vr2fZ7/vu/f7PtCNbnSjG904Deivs6yJ1Lf//9pVVQbYmdzpzAlIpUKSw/uT0EiwCeAGI4pPfPXAYYydEG3gSOY9qmY3nIltT19AqraEXlyEMQVnNwODMRxSK2YZZIWgYsDyh6/jwAYi/0uCaA1bWw7ws6+3/+0F1NTEyJWNw9vdyK4HBiA5zNJgn2BsAw5hjEKqQMqAlQBtQBysDdNOzF7FZ1ZQOWsf6KTT69QEPPVCMYUFszA/F2kgqBlsN9AT2VIi2wbmwF2F03TQe+CHgAYgWjEa8tHRoBOC3sSiR5kzfRM6ORHBSZN/traEwM0HHsKpJ95Wgd2P3Ot4q8CxDC+Hs6FIYxBDwI6DCzBiSKUnUqoYqRGUxGwIuIvZsG0X4yvqWLeuyyJOTsBTLxQTuPlI9yKLYbxN2s+hoL0BC64BTQUNRtYbXBOwAaceoAymvUgR0AAW4lQKVgzWgtSOOA9pLAVl7zOhYm9XRYRdJl9TE6O9YBZmc4DNQD3iYwo1mihxF6IAqR7YQktTNekLWiitj5FgKDA3Xxf+O8hdj7d6As0Ey2FKIwaAHcR0Li54jL4j6oDtXaHV9QjcdOdlYN/D0YZy/4wPypG7FafRwBvkoicwDuM0hUTRemL1CeLhfDxXg5ZgVorcLUCId/+OiwaB2wQWgvYjZcE2gS7HcFz7d2/xmxXZzmi5LpFP1Zbg7W7Mzsb7H2OBIcZh1gN8NVsbaqiccYjWaA3YBrxVEyv6IaaQ0N3Lf+tp2tvuBfskf2x+GriBGCOROw8YgrQBp3LgKNJXiLdO6gq1rgnorQvBX4+cR3wAegBsM7ADcwPofyB/m7XtPo73byMbAroQYyPf2LGHVV+NKCo6CyRyeoSg/VE8yzB2Yf4+zN7Csw1vyxEFQD9CdycLfpHsjFrnKZRKhRT1mgO6FofHNAyxEd/+BN4dwGkmxX3eYdzII5QP/xzOPYTZK4g/AHdwU69yrvvKYULNxutjCo8t5b676rlhSgan80gXvEisvQ7xBZRbggVxxERgIPHcb1nzyocd0es8Asnh/YHJiF3APrAMGRYxd2YT7dl1eHsb7GHKh03D6R6MF8nqcTJ8n9D9K9JAEu5pjFuR305bUSHgkB1FKibMxHDBFsRxfHALogw4jijENJWamtjpCUgwGjEIyOGtCLkQ8/n/HpzVQmA14NtxwQKwd/HZZcybmmbe1DT33b6OKHoM6SCQQdyFiz1H9coHCWNXIEsS11lYNCD/drhKjL4YPweaEeNJJ8tOQ4AJGINZDLM+GIvAZ0i4yX86mUw8By7IF6guxbvLSS0u+HQBAgLMJ8H+HmMOso1gY8AewHQDsiXI/RKny0AQ+WdQtBR0CNGbwJ3VEcOOayCFo6jPbGA00jtY9gm8+yPSdNrD/Xz5a4dR5h8wyomoRGrBuVkUBaOYPLWewVceo7z0S0AZzdHLzJvxPuMq1tPa89eUuP8B9cPnniTyPyXLSwQ6G2elZIPfEdg1oMEYr/PGK3tPMQKAKEYCaTsZ6sm534PfSBA+RLZtBmgizp6lctp2/MeLwR4BVwL2NMP6fhPZbLA32RxrAqCqylM1s4koewTzjVj4DpV37GH+9H1YtAk0nFjmHKT+QIgn3hG9TgRcGGIWIoTZefhsD+ZNTePdz/Dsx+xJjJ1YsBWAuXMz3D9tM22ZeZhewHQbqALcBVytS3h8+WdI1cbzqRkkwJVQkPtzy2DhbtBQXOJboN5InfYKnQjYkUPK4i2H2SCKkl+ktjagoKEB+V04jgAjMH87zywr/dNvD85qwUW/AeowViIVg/8XSoJFlNu3qa79OgSTgUIybgQLl49n0aopBP4LiEGYNWN+LYbhrcOeqCu90GFEGvgvsNupD3biSuqQuxHju8hyoPsIYmP5/ssLmT99Dxj4leOR4jS0fo+EayAqKKcgGkYQjEGMRYzC6I9zj2MujY+OAvVgh5BbgtkMoA3zracuoKrKWLhiByIAdmF8hHIponALWCPZ479ifY9GLs/8kXjsYQqChVSvWIJb8RZenwe/hoe/dpD8SNkCfASs5Zk1CdS0AFkTuXAZufY2grbj+JwjXro6v5+GYdZE6Oo7othZERs51iNlkSaCW4VYg/gy0k6a6ppY9dWIf5q5GRfdjeclpC+B+ynSWCJ2k1oc5y8Hp+yREKezMdtB5W35An5gdgO+MAkIbzdjNgr4kFxu/+kIgMb0XmAjMAlxObloNWbHMCZTPvJ2frCyEIBv3HGMT3q/RLr9mxhpIIn0LXoV/YiFtTfz1IsDSaXyEVdwDtAPac+fN0o5CoKLcBqEYzaiJ+JXHH2vuSN6XRspF66cg2MBsDf/mNnVmG3B6TZMq2nJLiX93gGqqjw/qR1Jzr+I8RhmrThNBncZWAtYHcZ2HKWYbiUX3Y1I49z5GOMIdCNGT2RJTE1EuZuovGNPR9S6Ng9MvvUQFlyNbBTSpcC7NGefJB6+CVxBIphCcZ8kN0xrBn8PzmVo0bPMn7aTG6/6HdbzNZTbhtGEdC5iKuJDnIbidAnQD0eENAp4H6kv0mK2N61m02u+I2pdm8i2thygoserSCNOiB5Dj8RE3mn8Dy7q/Rg+cw1Os3HRnYiziaJ/Y9Or+dDPnZsB6oA6zNaxaMVnwU3ElCJru3Bxj2v2KLgWc9NBF4N9RDaq7Yrd0rUIbHrN8/lb9uHC0UAFUhIYS59EIVFuO0d3bSZXuJbC+JWgC5Drz8ARPbluSoZJUzJ88RpjwgRjazoOmWmINNsanufxWa2Ubmunv5UQC+aCrkCAZwHH+q1l3dIOTx9OylYxUf3yWAieRYwA+0+MZnBZ8L8G9y74R5GtxqwRufEY54PagcNIBzFrQ0zH7HUi/zZh2APvz0eagHQdWAzP86itivvv/KQrrE7OFzIT1SuuxLlq4ByM3wN/AMbkbw1roT36R47t/l9KRyZQtidBbCBOw4AhwAwgA3YQ1AQ6CnYpsgvzzoUtJ/KPUDnjUFcpnZytUlUF4yvqKCh7H7mL828DvXCsxewSTGU4N46C8h7gPc4dIwz2E9duPEOBwUS6n0T4PK3ReuJ2LjAJ5PEsxvuqkyEPp+rMpVKOviNGEnEPTlMwPoNZDum3ePsIEcdRiFGYtwvNg64CvYvYjrc+SMOBgWAf4O05lHmlq2lz+gI+xYJfJIm3TiIezMTrc8jHT5i3jRgfA4YYCRRh1o5cEZxozox9SMvJ5mpp7L+Lqkm5U6FwZuz1Bc8lKS4djdl0xHhEb4wkECKBYeQ90EbwH4JeI5d7g53NH5yOM33mBHyKmpoY6WQZgTsLowxPnBDwZphvRYlDpMP9tG5poaqq0yuyG93oRje68VfH/wGdlFfhAo71zAAAAABJRU5ErkJggg==");
+  --logo-wikipedia: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAZlBMVEX///8AAAAzMzMwMDAtLS0eHh4oKCj6+voYGBgaGhrR0dFbW1s9PT3z8/NPT09WVlYQEBDo6OhjY2Pf3995eXnExMRtbW1FRUWXl5doaGi+vr6zs7OdnZ3Z2dkjIyOQkJCEhISmpqYcB05TAAABn0lEQVRYhe2UyWKEIAyG2XFDUdxm3Mb3f8mCgJ0e6mBPPfBd/AUTEpIIQCQSiUT+Kz1kQ5WXhYRqhHjQisJlg6zMhxRmoxbVIGH9uwOuNkkIpqMAvO4pIWwy6sHY+jyWGMGduA5ioog0VjYEl4dQCbGn1klycTzwZt7BItGqjOjgblcU3D7agyxBVFn5IKw1z3xwe3P6If6DArOX85UiqUNeYGffedEG2JtbkNzKhhhfee52OqhCHAiEV5dzl2IiMpi5nbwMsQdgY3hwIeh0xsoHoHwqn6glou5TnQ5OFu8Y8TAHppKVVbzApHerYp0D7XXqSLrr2tcznQmG1NBSnpUUuivcjYbV8DyX2OP2BGF8qAUuVyY/4bqJj3MFeyFEJyP7/NrmJy3DyDxnaaQpv5DPOw4UPSrJ4WSKmmo50zv2uukIeejKF8BPNQ2uoeVJUaqENP20UJRknQyvoWVFbBsLH03/uFFDy7wiLO0U6b4iYXP4Tr2evzY9Ur6179Ay3856pGjgHL6TQT9FeqSK0Dl8p/n+AU/7H+wjkUjkJl+4BBLrIwrZsAAAAABJRU5ErkJggg==");
   --logo-grokipedia: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEUNDQ0AAAD8/Pz///8HBwfp6enLy8v4+PgYGBgvLy+8vLzT09PHx8fOzs6EhISrq6vg4OBBQUGcnJw5OTlXV1eNjY0mJiajo6N7e3va2tqWlpYfHx+2trZISEh1dXVsbGwzpoV0AAACBUlEQVRYhe2W2ZaDIAxAGxapWnG32vX//3LYbEcLwfacmafmTZJcTCAJu91XvoILLOQD76ssk3yqpjwp+1v6FoQBjAe6FFL09VYIQEOUh/LiRVaWWS7Ul/6klZBxAoORGPtJPhLQHoVa0otxAECubSnvANhzEUpL6GMASM1e9LKKlsHdrJ8iAGhpyM4QaIMDYG/3L31mOgq/5pdNZeP3W4HQoaH+jc1UHQD0lB4wAAzWPwkYMaC0QAGZBXQhIzjQCQHMPxDIgLaQiFKpjxYQTjQbTiMG4BZwD9swrJggNf6EPm/we6ICNADxdu+YARcbQf4xILcA9KqgAB47hBhA2BxG6g0BuEOIVfzfA45rADNtkTkJD4k5B+uKZ8O1TtNhb+WctnXdegm2mZCXglWNaC2VH1BYwFoL48QptfGZzk4m/0m7xq1qYa1Qkkrh/MshmIObA1w9eoBubhbhYsfPEfB2Z0xyrJqAG2WGAUb3C2fvVDClggJ2QAJXaTOgd4fl60lbAI+K9o2fbYDWZcEzGTYBsDw6AHaMxuxkgxDDy33cBpgTSdV0WJo6QLzlQkfcnaufl16XA8cm/4Kg+ruxpdWpc4+sWmZu7aXUPMJgyOj8sBO84uLRCAq5bWypPWVClk1EFI3+n61jT7e+dmwuSZEnyaWR3e6D9/Lirf3hwP3KV/5JfgDkFRJivFlZxgAAAABJRU5ErkJggg==");
-  --logo-pcm:        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAilBMVEX////yjTDzkB3yiyzzmk3++fPzjRD97NzzigD2sWzxhhf74tPxhx/5z67xhRLzjhf2tYD1oEP4v4n0lif859b5zKLzlUD+8+ryiyb4w5n4xJLykTT4yaTyhgD1qGj1rXL617v3u4373cX1pE/0n1b606z0nDj1qVr0o173un785M761rTxfwD2rWJzOlF8AAACBklEQVRYhe2XXXejIBCGESJalmC6GoMxnyabtun2//+9ZYYkp3vOINr20veKo8PDzDAwytikH9SvHlWrAYDaqLB0spvHIDOR9EgIrXfVNwAgq/Z9XiBAB2Q93dpDBLCZk2r2rbEYiWn6ACJJg6+zo0aEWnwRwFi6UOCkCvkQBTB2wFSo7ssAVglHEC1t9QBksiz5EzxaFiWIl6d1diMo2KpjBJAXhfQAN/LKt09+2TkQDFkOnwCc3wH8oZx7J84uCE3mkQTcHABCwXHdq4IsDAT8uTyjLrl0BPlyt0sMdSoIwEPZCwST4/5ttIthMxLA2Ie8P4SNsPvRgJUDFCW8TqEUzqMB7OQymWMaa2dYjwdADN8CXJwHEkNoneFsNKBzD4sLjFbuVIvXsYCMQwrWMIRKstSlQADSzKtaSyhGn4IG6mA+DLDc5jfhaViiXQ2VmA0EfDpMPPdRdXAWqE2IAOT2zZu1IlDJdAgS5WI4Xb3V0WVAWPJKIgDd22/U+v1+gxzwRiIdiBWSn6+hu1BVNAzQwL0uNLUFQwDVDNZPzIGeHzvO72eD/dFQNRQCdIubXmutcbpQofVJwMZYL+Gbs9CzQPwhgP7vG0OLcGuOAYTVqm36Gx8F+Gu8VLtr+r9vaED6UGxyADBOE2ACTAAv/OVBgOuI24/xgKxygkF6dYOeq2vSj+sfqlooEnLksIYAAAAASUVORK5CYII=");
+  --logo-pcm: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAilBMVEX////yjTDzkB3yiyzzmk3++fPzjRD97NzzigD2sWzxhhf74tPxhx/5z67xhRLzjhf2tYD1oEP4v4n0lif859b5zKLzlUD+8+ryiyb4w5n4xJLykTT4yaTyhgD1qGj1rXL617v3u4373cX1pE/0n1b606z0nDj1qVr0o173un785M761rTxfwD2rWJzOlF8AAACBklEQVRYhe2XXXejIBCGESJalmC6GoMxnyabtun2//+9ZYYkp3vOINr20veKo8PDzDAwytikH9SvHlWrAYDaqLB0spvHIDOR9EgIrXfVNwAgq/Z9XiBAB2Q93dpDBLCZk2r2rbEYiWn6ACJJg6+zo0aEWnwRwFi6UOCkCvkQBTB2wFSo7ssAVglHEC1t9QBksiz5EzxaFiWIl6d1diMo2KpjBJAXhfQAN/LKt09+2TkQDFkOnwCc3wH8oZx7J84uCE3mkQTcHABCwXHdq4IsDAT8uTyjLrl0BPlyt0sMdSoIwEPZCwST4/5ttIthMxLA2Ie8P4SNsPvRgJUDFCW8TqEUzqMB7OQymWMaa2dYjwdADN8CXJwHEkNoneFsNKBzD4sLjFbuVIvXsYCMQwrWMIRKstSlQADSzKtaSyhGn4IG6mA+DLDc5jfhaViiXQ2VmA0EfDpMPPdRdXAWqE2IAOT2zZu1IlDJdAgS5WI4Xb3V0WVAWPJKIgDd22/U+v1+gxzwRiIdiBWSn6+hu1BVNAzQwL0uNLUFQwDVDNZPzIGeHzvO72eD/dFQNRQCdIubXmutcbpQofVJwMZYL+Gbs9CzQPwhgP7vG0OLcGuOAYTVqm36Gx8F+Gu8VLtr+r9vaED6UGxyADBOE2ACTAAv/OVBgOuI24/xgKxygkF6dYOeq2vSj+sfqlooEnLksIYAAAAASUVORK5CYII=");
 }
-.ref-list { display: block; margin: 0; padding-left: 0; } /* indent comes from .sidenote's gutter */
-.ref-item { display: block; padding-left: 1.5em; margin: 0.2em 0; line-height: 1.35; }
+
+.ref-list {
+  display: block;
+  margin: 0;
+  padding-left: 0;
+}
+
+/* indent comes from .sidenote's gutter */
+.ref-item {
+  display: block;
+  padding-left: 1.5em;
+  margin: 0.2em 0;
+  line-height: 1.35;
+}
+
 /* Whole reference list in New Computer Modern Mono Regular, upright — matching
    arxiv's Latin Modern Mono URL style (deterministic; also covers the non-URL
    PCM citation, keeping the list uniform). */
-.ref-item a { font-family: "New Computer Modern Mono", monospace; font-weight: 400; font-style: normal; }
+.ref-item a {
+  font-family: "New Computer Modern Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
 .ref-item a[href*="mathworld.wolfram.com"]::before,
 .ref-item a[href*="wikipedia.org"]::before,
 .ref-item a[href*="grokipedia.com"]::before,
 .ref-item a[href*="9781400830398"]::before {
   content: "";
   display: inline-block;
-  width: 1em; height: 1em;
-  margin-left: -1.5em;   /* hang into the .ref-item indent, acting as the bullet */
+  width: 1em;
+  height: 1em;
+  margin-left: -1.5em;
+  /* hang into the .ref-item indent, acting as the bullet */
   margin-right: 0.5em;
   vertical-align: -0.15em;
   background: center/contain no-repeat;
 }
-.ref-item a[href*="mathworld.wolfram.com"]::before { background-image: var(--logo-mathworld); }
-.ref-item a[href*="wikipedia.org"]::before        { background-image: var(--logo-wikipedia); }
-.ref-item a[href*="grokipedia.com"]::before       { background-image: var(--logo-grokipedia); }
-.ref-item a[href*="9781400830398"]::before        { background-image: var(--logo-pcm); }
+
+.ref-item a[href*="mathworld.wolfram.com"]::before {
+  background-image: var(--logo-mathworld);
+}
+
+.ref-item a[href*="wikipedia.org"]::before {
+  background-image: var(--logo-wikipedia);
+}
+
+.ref-item a[href*="grokipedia.com"]::before {
+  background-image: var(--logo-grokipedia);
+}
+
+.ref-item a[href*="9781400830398"]::before {
+  background-image: var(--logo-pcm);
+}
+
 /* Dark themes: the black Wikipedia W would vanish — flip it to white. */
 html.coal .ref-item a[href*="wikipedia.org"]::before,
 html.navy .ref-item a[href*="wikipedia.org"]::before,
-html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightness(1.7); }
+html.ayu .ref-item a[href*="wikipedia.org"]::before {
+  filter: invert(1) brightness(1.7);
+}
 
 /* --------------------------------------------------------------------------
    Hover previews (behavior in theme/js/custom.js). One small floating card,
@@ -2609,11 +2881,13 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   pointer-events: none;
   transition: opacity 0.12s ease, transform 0.12s ease;
 }
+
 .doc-preview.visible {
   opacity: 1;
   transform: none;
   pointer-events: auto;
 }
+
 .doc-preview-sig {
   font-family: var(--mono-font, "Source Code Pro", monospace);
   font-size: 1.2rem;
@@ -2622,13 +2896,16 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   word-break: break-word;
   margin-bottom: 0.4rem;
 }
+
 .doc-preview-summary {
   margin: 0;
 }
+
 .doc-preview-loading {
   color: var(--nb-prompt);
   font-style: italic;
 }
+
 .doc-preview-src {
   margin-top: 0.5rem;
   font-size: 1.1rem;
@@ -2644,6 +2921,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
 .doc-preview-xref {
   max-width: min(460px, calc(100vw - 24px));
 }
+
 /* Where the quote comes from: the name of the section it sits in, or a chapter's
    own title for a bare chapter link. A quote that carries its own heading — a
    section, a numbered box — gets none, since that heading rides in the run
@@ -2659,6 +2937,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   font-size: 1.25rem;
   margin-bottom: 0.45rem;
 }
+
 /* A run too long for the card is capped rather than allowed to fill the screen
    — this is a peek, and the link is right there for the rest of it — but capped
    is not cut off: the chapter either side of the quote scrolls in place, and the
@@ -2688,31 +2967,45 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    #000 var(--fade-top),
-    #000 calc(100% - var(--fade-bottom)),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    #000 var(--fade-top),
-    #000 calc(100% - var(--fade-bottom)),
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to bottom,
+      transparent 0,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent 100%);
+  mask-image: linear-gradient(to bottom,
+      transparent 0,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent 100%);
 }
+
 /* Drawn only where there really is more, by measurement in theme/js/custom.js
    and re-measured as the card is scrolled: a short quote gets no phantom fade, a
    reader who has scrolled to the foot of a long one sees its last line plainly,
    and one who has scrolled to the head of the run sees its first the same way. */
-.doc-preview-xref .xref-body.xref-clipped { --fade-bottom: 3em; }
-.doc-preview-xref .xref-body.xref-clipped-top { --fade-top: 1.2em; }
-.doc-preview-xref .xref-body p { margin: 0 0 0.5em; }
-.doc-preview-xref .xref-body > :first-child { margin-top: 0; }
-.doc-preview-xref .xref-body > :last-child { margin-bottom: 0; }
-.doc-preview-xref .xref-body img { max-width: 100%; }
+.doc-preview-xref .xref-body.xref-clipped {
+  --fade-bottom: 3em;
+}
+
+.doc-preview-xref .xref-body.xref-clipped-top {
+  --fade-top: 1.2em;
+}
+
+.doc-preview-xref .xref-body p {
+  margin: 0 0 0.5em;
+}
+
+.doc-preview-xref .xref-body> :first-child {
+  margin-top: 0;
+}
+
+.doc-preview-xref .xref-body> :last-child {
+  margin-bottom: 0;
+}
+
+.doc-preview-xref .xref-body img {
+  max-width: 100%;
+}
 
 /* A heading the reader has scrolled down onto. The card's quote runs on past
    the section it was opened for (see `blocks` in theme/js/custom.js), so these
@@ -2731,12 +3024,14 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   padding-top: 0.9em;
   border-top: 1px solid var(--nb-in-border);
 }
+
 /* Nothing to rule off at the very top of the card: the first heading in a run
    is either the card's opening or right under its title. */
-.doc-preview-xref .xref-body > :is(h1, h2, h3, h4, h5, h6):first-child {
+.doc-preview-xref .xref-body> :is(h1, h2, h3, h4, h5, h6):first-child {
   padding-top: 0;
   border-top: 0;
 }
+
 /* Identifiers are case-bearing, so they opt back out — `borscht.forward()` in
    small caps reads as a typo. (The same courtesy `main h1`-`h4` extends above.) */
 .doc-preview-xref .xref-body :is(h1, h2, h3, h4, h5, h6) :is(code, .katex) {
@@ -2744,6 +3039,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   font-variant: normal;
   letter-spacing: normal;
 }
+
 /* mdBook wraps every heading's title in its own anchor. On the page that anchor
    is invisible — a heading is not blue — and in the card it stays that way; it
    is still live, so a reader who has scrolled to a section can click into it. */
@@ -2751,6 +3047,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   color: inherit;
   text-decoration: none;
 }
+
 /* A code block quoted mid-run, set a notch down so a card's worth of it is a
    useful amount. It keeps its own horizontal scroll — a card is narrower than
    the text column, and wrapping code to fit would misrepresent it. */
@@ -2760,6 +3057,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   padding: 0.5em 0.6em;
   overflow-x: auto;
 }
+
 /* A side-by-side pair, met in a card that is narrower than one of the two
    columns it wants. It stacks, which is what it already does on a phone (the
    `.dual` rule in the mobile block above). */
@@ -2767,6 +3065,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   grid-template-columns: 1fr;
   gap: 0.6rem;
 }
+
 /* A figure quoted mid-run. `.full-bleed` widens itself to 90vw and pulls left
    by half of that, which in a 460px card would hang most of the image off the
    side of the screen; in here it is simply as wide as the card. */
@@ -2775,6 +3074,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   left: auto;
   margin-left: 0;
 }
+
 /* A quoted definition box keeps its own border and numbered title bar — it
    should look like the thing the reader is about to jump to — and loses the
    page margins it would otherwise press against the card's padding. It keeps a
@@ -2783,6 +3083,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
 .doc-preview-xref .xref-body :is(.definition, .theorem, .lemma, .example) {
   margin: 0 0 0.6em;
 }
+
 /* The word the link was pointing at, banded in the same wash the notebooks use
    to point at a line of code. */
 .doc-preview-xref .xref-term {
@@ -2800,7 +3101,9 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
 }
 
 @keyframes retype-blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 
@@ -2843,7 +3146,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   margin-bottom: 0.75em;
 }
 
-.holo + p:has(> small:only-child) {
+.holo+p:has(> small:only-child) {
   margin-top: 0;
 }
 
@@ -2873,7 +3176,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
     0 0 50px -20px var(--holo-glow);
 }
 
-.holo-card > * {
+.holo-card>* {
   grid-area: 1 / 1;
   border-radius: inherit;
   overflow: hidden;
@@ -2939,7 +3242,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
    toward the far corner. */
 .holo-shine::after {
   background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
-    hsla(0, 0%, 90%, 0.8) 0%, hsla(0, 0%, 78%, 0.1) 25%, black 90%);
+      hsla(0, 0%, 90%, 0.8) 0%, hsla(0, 0%, 78%, 0.1) 25%, black 90%);
   mix-blend-mode: luminosity;
   filter: brightness(0.6) contrast(4);
 }
@@ -2951,7 +3254,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
 .holo-glare {
   display: grid;
   background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
-    hsla(0, 0%, 100%, 0.7) 10%, hsla(0, 0%, 100%, 0.45) 25%, hsla(0, 0%, 100%, 0) 75%);
+      hsla(0, 0%, 100%, 0.7) 10%, hsla(0, 0%, 100%, 0.45) 25%, hsla(0, 0%, 100%, 0) 75%);
   mix-blend-mode: overlay;
   opacity: calc(var(--card-opacity) * 0.8);
 }
@@ -2960,7 +3263,7 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   content: "";
   grid-area: 1 / 1;
   background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
-    hsl(180, 100%, 95%) 5%, hsla(180, 100%, 95%, 0) 45%);
+      hsl(180, 100%, 95%) 5%, hsla(180, 100%, 95%, 0) 45%);
   mix-blend-mode: overlay;
   filter: brightness(0.6) contrast(3);
 }
@@ -3009,11 +3312,11 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   margin-block: 1.5em;
 }
 
-.text-over > * {
+.text-over>* {
   grid-area: 1 / 1;
 }
 
-.content .text-over > img {
+.content .text-over>img {
   display: block;
   width: 100%;
   height: auto;
@@ -3031,11 +3334,11 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   box-shadow: 0 4px 24px -6px rgb(0 0 0 / 0.35);
 }
 
-.text-over-body > :first-child {
+.text-over-body> :first-child {
   margin-top: 0;
 }
 
-.text-over-body > :last-child {
+.text-over-body> :last-child {
   margin-bottom: 0;
 }
 
@@ -3074,14 +3377,14 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   gap: 1em;
 }
 
-.summary-points > img {
+.summary-points>img {
   flex: none;
   width: 75px;
 }
 
 /* `min-width: 0` lets the list column shrink below its longest unbroken line,
    so a long point wraps within the note instead of overflowing it. */
-.summary-points > div {
+.summary-points>div {
   min-width: 0;
 }
 
@@ -3100,12 +3403,21 @@ html.ayu  .ref-item a[href*="wikipedia.org"]::before { filter: invert(1) brightn
   --play-blue: #0072b2;
   --play-orange: #b87f00;
 }
-html.coal, html.navy, html.ayu {
+
+html.coal,
+html.navy,
+html.ayu {
   --play-blue: #56b4e9;
   --play-orange: #e69f00;
 }
-.play-train { --play-accent: var(--play-blue); }
-.play-infer { --play-accent: var(--play-orange); }
+
+.play-train {
+  --play-accent: var(--play-blue);
+}
+
+.play-infer {
+  --play-accent: var(--play-orange);
+}
 
 .play-grid {
   display: grid;
@@ -3119,6 +3431,7 @@ main a.play-card:hover {
   text-decoration: none;
   color: var(--fg);
 }
+
 .play-card {
   position: relative;
   display: flex;
@@ -3133,6 +3446,7 @@ main a.play-card:hover {
     var(--bg);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
+
 .play-card:hover,
 .play-card:focus-visible {
   transform: translateY(-3px);
@@ -3162,9 +3476,19 @@ main a.play-card:hover {
   stroke-linejoin: round;
   transition: transform 0.25s ease;
 }
-.play-glyph .play-fill { fill: color-mix(in srgb, var(--play-accent) 22%, transparent); }
-.play-glyph .play-faint { opacity: 0.4; }
-.play-card:hover .play-glyph { transform: scale(1.06); transform-origin: left center; }
+
+.play-glyph .play-fill {
+  fill: color-mix(in srgb, var(--play-accent) 22%, transparent);
+}
+
+.play-glyph .play-faint {
+  opacity: 0.4;
+}
+
+.play-card:hover .play-glyph {
+  transform: scale(1.06);
+  transform-origin: left center;
+}
 
 .play-name {
   font-family: "New Computer Modern Mono", monospace;
@@ -3172,6 +3496,7 @@ main a.play-card:hover {
   font-weight: bold;
   letter-spacing: 0.01em;
 }
+
 .play-desc {
   font-size: 0.88em;
   line-height: 1.4;
@@ -3189,30 +3514,66 @@ main a.play-card:hover {
   font-family: "New Computer Modern Sans", sans-serif;
   font-size: 0.75em;
 }
+
 .play-tag {
   font-variant: small-caps;
   letter-spacing: 0.04em;
   opacity: 0.6;
 }
-.play-go { color: var(--play-accent); }
+
+.play-go {
+  color: var(--play-accent);
+}
+
 .play-go::after {
   content: " \2192";
   display: inline-block;
   transition: transform 0.18s ease;
 }
-.play-card:hover .play-go::after { transform: translateX(3px); }
-.play-card[data-soon] .play-go { opacity: 0.75; }
 
-.play-card.is-nudged { animation: play-nudge 0.4s ease; }
-@keyframes play-nudge {
-  0%, 100% { translate: 0; }
-  25% { translate: -4px; }
-  75% { translate: 4px; }
+.play-card:hover .play-go::after {
+  transform: translateX(3px);
 }
+
+.play-card[data-soon] .play-go {
+  opacity: 0.75;
+}
+
+.play-card.is-nudged {
+  animation: play-nudge 0.4s ease;
+}
+
+@keyframes play-nudge {
+
+  0%,
+  100% {
+    translate: 0;
+  }
+
+  25% {
+    translate: -4px;
+  }
+
+  75% {
+    translate: 4px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .play-card, .play-glyph, .play-go::after { transition: none; }
-  .play-card:hover { transform: none; }
-  .play-card.is-nudged { animation: none; }
+
+  .play-card,
+  .play-glyph,
+  .play-go::after {
+    transition: none;
+  }
+
+  .play-card:hover {
+    transform: none;
+  }
+
+  .play-card.is-nudged {
+    animation: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3228,6 +3589,7 @@ main a.play-card:hover {
   background: var(--nb-in-bg);
   font-family: "New Computer Modern Mono", monospace;
 }
+
 .repl-bar {
   display: flex;
   align-items: center;
@@ -3237,12 +3599,24 @@ main a.play-card:hover {
   font-family: "New Computer Modern Sans", sans-serif;
   font-size: 0.75em;
 }
-.repl-dots { display: inline-flex; gap: 5px; }
+
+.repl-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
 .repl-dots i {
-  width: 9px; height: 9px; border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
   background: color-mix(in srgb, var(--fg) 18%, transparent);
 }
-.repl-title { opacity: 0.7; letter-spacing: 0.03em; }
+
+.repl-title {
+  opacity: 0.7;
+  letter-spacing: 0.03em;
+}
+
 .repl-status {
   margin-left: auto;
   display: inline-flex;
@@ -3250,10 +3624,14 @@ main a.play-card:hover {
   gap: 6px;
   opacity: 0.7;
 }
+
 .repl-status i {
-  width: 7px; height: 7px; border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--play-orange);
 }
+
 .repl-code {
   display: block;
   box-sizing: border-box;
@@ -3270,6 +3648,7 @@ main a.play-card:hover {
   line-height: 1.45;
   tab-size: 4;
 }
+
 .repl-actions {
   display: flex;
   justify-content: flex-end;
@@ -3278,11 +3657,13 @@ main a.play-card:hover {
   padding: 6px 12px;
   border-top: 1px dashed var(--nb-in-border);
 }
+
 .repl-hint {
   font-family: "New Computer Modern Sans", sans-serif;
   font-size: 0.72em;
   opacity: 0.5;
 }
+
 .repl-run {
   padding: 3px 14px;
   border: 1px solid var(--play-blue);
@@ -3294,12 +3675,14 @@ main a.play-card:hover {
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
+
 .repl-run:hover,
 .repl-run:focus-visible {
   background: var(--play-blue);
   color: var(--bg);
   outline: none;
 }
+
 .repl-out {
   margin: 0;
   padding: 10px 14px;
@@ -3312,8 +3695,15 @@ main a.play-card:hover {
   font-size: 0.85em;
   white-space: pre-wrap;
 }
-.repl-out .repl-muted { color: var(--fg); opacity: 0.4; }
-.repl-out .repl-err { color: var(--nb-error-color); }
+
+.repl-out .repl-muted {
+  color: var(--fg);
+  opacity: 0.4;
+}
+
+.repl-out .repl-err {
+  color: var(--nb-error-color);
+}
 
 /* Text and figure side by side: prose in the left column, image in the right,
    no wrapping. `--split` is the text column's share of the measure. A sidenote's
@@ -3343,7 +3733,7 @@ main a.play-card:hover {
   text-align: center;
 }
 
-.split-fig > img {
+.split-fig>img {
   display: block;
   max-width: 100%;
   max-height: 200px;
@@ -3382,10 +3772,13 @@ main a.play-card:hover {
   --dsx-ink-hi: color-mix(in srgb, var(--fg) 72%, transparent);
   --dsx-rule: color-mix(in srgb, var(--fg) 14%, transparent);
   --dsx-wash: color-mix(in srgb, var(--fg) 6%, transparent);
-  --dsx-s: 0px; /* page width the open sidebar takes */
-  --dsx-g: 5vw; /* margin each side: the book's full-bleed 5vw, or clear of the chapter arrows */
+  --dsx-s: 0px;
+  /* page width the open sidebar takes */
+  --dsx-g: 5vw;
+  /* margin each side: the book's full-bleed 5vw, or clear of the chapter arrows */
   container-type: inline-size;
-  box-sizing: border-box; /* the margins above are measured to its outer edge */
+  box-sizing: border-box;
+  /* the margins above are measured to its outer edge */
   max-width: min(130ch, 100vw - var(--dsx-s) - 2 * var(--dsx-g));
   margin: 1.5rem auto 0.4rem;
   padding: 0.8rem 1rem 0.9rem;
@@ -3396,6 +3789,7 @@ main a.play-card:hover {
   font-size: 0.85em;
   line-height: 1.45;
 }
+
 html.coal .dsx,
 html.navy .dsx,
 html.ayu .dsx {
@@ -3410,32 +3804,44 @@ html.ayu .dsx {
    past 1080px, or past 1380px with the sidebar open; 120px clears them with a
    scrollbar in the way. From 620px up an open sidebar narrows the page by its
    width and its resize strip. The selectors are mdBook's own, from chrome.css. */
-@media (width >= 620px) {
-  #mdbook-sidebar-toggle-anchor:checked ~ .page-wrapper .dsx {
+@media (width >=620px) {
+  #mdbook-sidebar-toggle-anchor:checked~.page-wrapper .dsx {
     --dsx-s: calc(var(--sidebar-width) + var(--sidebar-resize-indicator-width));
   }
 }
+
 @media (width > 1080px) {
-  .dsx { --dsx-g: 120px; }
+  .dsx {
+    --dsx-g: 120px;
+  }
 }
-@media (1080px < width <= 1380px) {
-  #mdbook-sidebar-toggle-anchor:checked ~ .page-wrapper .dsx { --dsx-g: 5vw; }
+
+@media (1080px < width <=1380px) {
+  #mdbook-sidebar-toggle-anchor:checked~.page-wrapper .dsx {
+    --dsx-g: 5vw;
+  }
 }
+
 /* In this band the book centers a full-bleed figure on the window (the
    `.full-bleed` rule under `@media (740px < width < 1345px)`). With the
    sidebar open, the page's middle is half the sidebar's width further right. */
 @media (740px < width < 1345px) {
-  .dsx { translate: calc(var(--dsx-s) / 2); }
+  .dsx {
+    translate: calc(var(--dsx-s) / 2);
+  }
 }
+
 .dsx button {
   font: inherit;
   color: inherit;
 }
+
 .dsx :focus-visible {
   outline: 2px solid var(--dsx-ink-hi);
   outline-offset: 1px;
   border-radius: 3px;
 }
+
 .dsx-cap {
   margin-bottom: 0.5rem;
   font-size: 0.8em;
@@ -3451,6 +3857,7 @@ html.ayu .dsx {
   margin-bottom: 0.75rem;
   border-bottom: 1px solid var(--dsx-rule);
 }
+
 .dsx-tab {
   margin: 0 0 -1px;
   padding: 0.3rem 0.7rem 0.35rem;
@@ -3460,9 +3867,20 @@ html.ayu .dsx {
   cursor: pointer;
   opacity: 0.6;
 }
-.dsx-tab b { font-weight: 600; }
-.dsx-tab span { margin-left: 0.4em; opacity: 0.7; }
-.dsx-tab:hover { opacity: 0.85; }
+
+.dsx-tab b {
+  font-weight: 600;
+}
+
+.dsx-tab span {
+  margin-left: 0.4em;
+  opacity: 0.7;
+}
+
+.dsx-tab:hover {
+  opacity: 0.85;
+}
+
 .dsx-tab[aria-selected="true"] {
   border-bottom-color: currentColor;
   opacity: 1;
@@ -3479,23 +3897,33 @@ html.ayu .dsx {
   gap: 1rem;
   height: clamp(30em, 100vh - 12em, 46em);
 }
+
 .dsx-side {
   display: flex;
   flex-direction: column;
   min-height: 0;
 }
-.dsx-sum { margin-bottom: 0.6rem; }
+
+.dsx-sum {
+  margin-bottom: 0.6rem;
+}
+
 .dsx-big {
   margin-right: 0.45em;
   font-size: 1.45em;
   font-weight: 600;
 }
-.dsx-facts { opacity: 0.75; }
+
+.dsx-facts {
+  opacity: 0.75;
+}
+
 .dsx-unit {
   margin: 0.15rem 0 0.35rem;
   font-size: 0.85em;
   opacity: 0.6;
 }
+
 /* The about line follows the list, beside the rows it describes; leftover
    height collects below it. */
 .dsx-list {
@@ -3506,6 +3934,7 @@ html.ayu .dsx {
   overflow-y: auto;
   line-height: 1.35;
 }
+
 .dsx-group {
   display: flex;
   justify-content: space-between;
@@ -3514,6 +3943,7 @@ html.ayu .dsx {
   letter-spacing: 0.05em;
   opacity: 0.55;
 }
+
 /* --dsx-name-w is the corpus's longest name, set by the script; on a narrow
    screen a name gives way (with an ellipsis) at 55% of the row. Values are at
    most 5 characters: "14.4%", "3.36T". */
@@ -3531,22 +3961,29 @@ html.ayu .dsx {
   text-align: left;
   cursor: pointer;
 }
-.dsx-row:hover { background: var(--dsx-wash); }
+
+.dsx-row:hover {
+  background: var(--dsx-wash);
+}
+
 .dsx-row[aria-pressed="true"] {
   --dsx-seg-ink: var(--dsx-ink-hi);
   background: color-mix(in srgb, var(--fg) 11%, transparent);
 }
+
 .dsx-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 /* Part of the mix, but taken down: listed, never fetched. */
 .dsx-row.withheld .dsx-name {
   text-decoration: line-through;
   text-decoration-thickness: 1px;
   opacity: 0.65;
 }
+
 .dsx-val {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -3560,25 +3997,38 @@ html.ayu .dsx {
   align-items: center;
   height: 1.3em;
 }
+
 .dsx-fill {
   display: flex;
   gap: 2px;
   height: 0.7em;
 }
+
 .dsx-seg {
   flex: 1 1 0;
   min-width: 1px;
   background: var(--dsx-seg-ink, var(--dsx-ink));
 }
-.dsx-seg:last-child { border-radius: 0 2px 2px 0; }
-.dsx-seg.hover { --dsx-seg-ink: var(--fg); }
-.dsx-seg.on { --dsx-seg-ink: var(--fg); }
+
+.dsx-seg:last-child {
+  border-radius: 0 2px 2px 0;
+}
+
+.dsx-seg.hover {
+  --dsx-seg-ink: var(--fg);
+}
+
+.dsx-seg.on {
+  --dsx-seg-ink: var(--fg);
+}
+
 /* Written or rewritten by an LLM: the same ink, hatched at 45°. */
 .dsx-row.llm .dsx-seg,
 .dsx-key.llm {
   background: repeating-linear-gradient(-45deg, var(--dsx-seg-ink, var(--dsx-ink)) 0 1.5px, transparent 1.5px 4px);
   box-shadow: inset 0 0 0 1px var(--dsx-seg-ink, var(--dsx-ink));
 }
+
 .dsx-key {
   display: inline-block;
   width: 1.5em;
@@ -3586,6 +4036,7 @@ html.ayu .dsx {
   vertical-align: -0.04em;
   background: var(--dsx-ink);
 }
+
 /* Room for four lines, the longest a row's description runs in the Pile, so
    pointing along the list doesn't change the list's height. */
 .dsx-about {
@@ -3594,12 +4045,15 @@ html.ayu .dsx {
   font-size: 0.85em;
   opacity: 0.85;
 }
+
 .dsx-credit {
-  min-height: 2.9em; /* two lines, FineWeb's, for every tab */
+  min-height: 2.9em;
+  /* two lines, FineWeb's, for every tab */
   margin-top: 0.6rem;
   font-size: 0.75em;
   opacity: 0.55;
 }
+
 /* Links in the text color, underlined, since blue here means input x. As
    specific as mdBook's `.content a:link`, and later, so this wins. */
 .dsx a:is(:link, :visited) {
@@ -3608,8 +4062,16 @@ html.ayu .dsx {
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-underline-offset: 0.15em;
 }
-.dsx a:is(:link, :visited):hover { text-decoration-color: currentColor; }
-.dsx a.dsx-meta-r { text-decoration: none; } /* its ↗ says link */
+
+.dsx a:is(:link, :visited):hover {
+  text-decoration-color: currentColor;
+}
+
+.dsx a.dsx-meta-r {
+  text-decoration: none;
+}
+
+/* its ↗ says link */
 
 /* The document sits on the page's own background, so its blue and orange
    keep the contrast they have in the prose. */
@@ -3622,6 +4084,7 @@ html.ayu .dsx {
   border-radius: 5px;
   background: var(--bg);
 }
+
 .dsx-meta {
   display: flex;
   justify-content: space-between;
@@ -3630,6 +4093,7 @@ html.ayu .dsx {
   border-bottom: 1px solid var(--dsx-rule);
   font-size: 0.85em;
 }
+
 .dsx-meta-l {
   min-width: 0;
   overflow: hidden;
@@ -3637,27 +4101,38 @@ html.ayu .dsx {
   white-space: nowrap;
   opacity: 0.7;
 }
+
 .dsx-meta-r {
   flex: none;
   opacity: 0.7;
 }
-.dsx-meta-r:hover { opacity: 1; }
+
+.dsx-meta-r:hover {
+  opacity: 1;
+}
+
 .dsx-scroll {
   flex: 1 1 auto;
   min-height: 0;
   padding: 0.6rem 0.75rem 0.8rem;
   overflow: auto;
 }
+
 .dsx-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   transition: opacity 0.15s ease;
 }
-.dsx-doc.loading .dsx-text { opacity: 0.35; }
+
+.dsx-doc.loading .dsx-text {
+  opacity: 0.35;
+}
+
 .dsx-placeholder {
   font-style: italic;
   opacity: 0.55;
 }
+
 .dsx-more {
   display: block;
   margin: 0.8rem 0 0;
@@ -3668,12 +4143,18 @@ html.ayu .dsx {
   font-size: 0.85em;
   cursor: pointer;
 }
-.dsx-more[hidden] { display: none; }
+
+.dsx-more[hidden] {
+  display: none;
+}
 
 /* The cut. Everything before the word is x, the word is y, and what follows
    hasn't been read yet, so it dims: the split shows without color too. No
    rule here changes a glyph's width, so pointing never reflows the text. */
-.dsx-text.cut .w { color: var(--dsx-x); }
+.dsx-text.cut .w {
+  color: var(--dsx-x);
+}
+
 .dsx-text.cut .w.on {
   color: var(--dsx-y);
   background: color-mix(in srgb, var(--dsx-y) 15%, transparent);
@@ -3681,10 +4162,12 @@ html.ayu .dsx {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.dsx-text.cut .w.on ~ .w {
+
+.dsx-text.cut .w.on~.w {
   color: inherit;
   opacity: 0.3;
 }
+
 .dsx-xy {
   display: flex;
   justify-content: space-between;
@@ -3692,22 +4175,40 @@ html.ayu .dsx {
   padding: 0.4rem 0.75rem;
   border-top: 1px solid var(--dsx-rule);
 }
+
 .dsx-pair {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.dsx-pair sup { font-size: 0.7em; }
-.dsx-hint { opacity: 0.55; }
-.dsx q { quotes: '"' '"'; }
-.dsx-qx { color: var(--dsx-x); }
-.dsx-qy { color: var(--dsx-y); }
+
+.dsx-pair sup {
+  font-size: 0.7em;
+}
+
+.dsx-hint {
+  opacity: 0.55;
+}
+
+.dsx q {
+  quotes: '"' '"';
+}
+
+.dsx-qx {
+  color: var(--dsx-x);
+}
+
+.dsx-qy {
+  color: var(--dsx-y);
+}
+
 .dsx-count {
   flex: none;
   font-variant-numeric: tabular-nums;
   opacity: 0.55;
 }
+
 .dsx-foot {
   display: flex;
   align-items: center;
@@ -3715,6 +4216,7 @@ html.ayu .dsx {
   padding: 0.45rem 0.75rem;
   border-top: 1px dashed var(--dsx-rule);
 }
+
 .dsx-next {
   flex: none;
   padding: 0.2rem 0.75rem;
@@ -3723,10 +4225,12 @@ html.ayu .dsx {
   background: var(--quote-bg);
   cursor: pointer;
 }
+
 .dsx-next:disabled {
   cursor: default;
   opacity: 0.5;
 }
+
 .dsx-status {
   min-width: 0;
   font-size: 0.85em;
@@ -3734,7 +4238,9 @@ html.ayu .dsx {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dsx-text { transition: none; }
+  .dsx-text {
+    transition: none;
+  }
 }
 
 /* No room for the mix (30ch) beside the document (40ch): stack them, let the
@@ -3745,11 +4251,19 @@ html.ayu .dsx {
     grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
-  .dsx-list { overflow: visible; }
-  .dsx-scroll { max-height: 24em; }
+
+  .dsx-list {
+    overflow: visible;
+  }
+
+  .dsx-scroll {
+    max-height: 24em;
+  }
 }
 
 /* Three tabs with their years run past a phone's width: keep the names. */
 @container (width < 50ch) {
-  .dsx-tab span { display: none; }
+  .dsx-tab span {
+    display: none;
+  }
 }
