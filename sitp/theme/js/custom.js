@@ -1039,9 +1039,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // A heading that introduces a table of contents: the book writes each one
-    // as a `<div class="toc">` directly under its heading.
+    // as a `<div class="toc">` directly under its heading, or under the
+    // chapter-order toggle that sits between the book's own and its heading.
     function isContents(el) {
       var n = HEADING.test(el.tagName) ? el.nextElementSibling : null;
+      if (n && n.classList.contains("order-toggle")) n = n.nextElementSibling;
       return !!(n && n.classList.contains("toc"));
     }
 
@@ -1188,7 +1190,7 @@ document.addEventListener("DOMContentLoaded", function () {
           // The contents lists are read two different ways, and only one of them
           // wants cards.
           //
-          // A part's root outline (`.toc-root`, the hundred-odd entries under
+          // The book's root outline (`.toc-root`, the hundred-odd entries under
           // "Table of Contents") is read *as a list*: the reader runs an eye
           // down it to find where they are going, and a card opening under every
           // entry the pointer crosses on the way is in the way of that. It has

@@ -1036,6 +1036,92 @@ html.ayu  .nb-out-img .nb-img-light { display: none; }
   }
 }
 
+/* Chapter order: the two boxes under the Table of Contents (wired up in
+   theme/js/order.js). Two side-by-side choices rather than a switch, so each
+   can say in a line what it means; the chosen one wears the link color and a
+   filled dot, like a radio button. */
+.order-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 1rem 0 1.8rem;
+}
+
+.order-toggle > button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.75rem 0.95rem;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--quote-border, rgba(127, 127, 127, 0.35));
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 100ms ease-out, background-color 100ms ease-out;
+}
+
+.order-toggle > button:hover {
+  border-color: var(--fg);
+}
+
+.order-toggle > button[aria-pressed="true"] {
+  border-color: var(--links);
+  box-shadow: inset 0 0 0 1px var(--links);
+  background: var(--quote-bg);
+  cursor: default;
+}
+
+.order-toggle > button:focus-visible {
+  outline: 2px solid var(--links);
+  outline-offset: 2px;
+}
+
+.order-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  font-size: 1.1em;
+}
+
+.order-name::before {
+  content: "";
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.order-toggle > button[aria-pressed="true"] .order-name::before {
+  background: var(--links);
+  border-color: var(--links);
+  opacity: 1;
+}
+
+.order-line {
+  font-size: 0.85em;
+  line-height: 1.45;
+  opacity: 0.72;
+  text-wrap: pretty;
+}
+
+@media (max-width: 740px) {
+  .order-toggle {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-toggle > button {
+    transition: none;
+  }
+}
+
 .toc ul,
 .toc li {
   list-style: none;

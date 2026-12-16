@@ -29,16 +29,19 @@ macros = "katex_macros.txt"
 
 [output.html]
 additional-css = ["theme/css/custom.css", "theme/css/lean.css"]
-additional-js = ["theme/js/highlight-lean.min.js", "theme/js/custom.js", "theme/js/lean.js"]
+# order.js comes first: it rearranges the chapters before anything else reads
+# the page in document order (see the comment at its top).
+additional-js = ["theme/js/order.js", "theme/js/highlight-lean.min.js", "theme/js/custom.js", "theme/js/lean.js"]
 default-theme = "light"
 preferred-dark-theme = "ayu"
 
-# Parts II and III used to be pages of their own; they now follow Part I on
-# 1.html. A bare old URL lands on the part's heading, and one with an anchor
+# Parts II and III used to be pages of their own; their chapters now follow
+# Chapter 2 on 1.html, and the parts themselves are gone. A bare old URL lands on
+# the first chapter of its old part, and one with an anchor
 # (2.html#42-gradient-based-optimization) keeps it, since the anchors carried over.
 [output.html.redirect]
-"/2.html" = "1.html#ii-neural-networks"
-"/3.html" = "1.html#iii-scaling-networks"
+"/2.html" = "1.html#3-self-supervised-sequence-modeling-with-deep-networks"
+"/3.html" = "1.html#5-scaling-parrots-to-assistants-reasoners-and-agents"
 
 # Embeds committed, already-executed Jupyter notebooks as static In[]/Out[]
 # cells via `{{#nb file.ipynb}}` / `{{#nb file.ipynb:tag}}`. Replaced the old
