@@ -4267,3 +4267,48 @@ html.ayu .dsx {
     display: none;
   }
 }
+
+/* == Comments =============================================================
+   The giscus thread at the end of each chapter and intermezzo, put there by
+   theme/js/giscus.js. It clears the floats so a sidenote hung off a chapter's
+   last lines can't sit over the widget, and fades in once giscus has loaded.
+   -------------------------------------------------------------------------- */
+.discuss {
+  clear: both;
+  margin: 4rem 0 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--quote-border, rgba(127, 127, 127, 0.35));
+}
+
+.discuss-label {
+  margin: 0 0 0.75rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  /* Muted gray via opacity so it tracks --fg in both light and dark themes. */
+  opacity: 0.55;
+}
+
+/* `color-scheme: light dark` whatever the mdBook theme, as giscus's own
+   default.css has it. The widget page declares `light dark` (a <meta>), so its
+   scheme follows the OS, and an iframe whose scheme differs from its document's
+   gets an opaque backdrop. Inheriting `dark` from a dark theme put a white box
+   behind giscus's transparent_dark on a light-mode OS; a fixed `light` put a
+   black one behind giscus's light theme on a dark-mode OS. */
+.discuss-frame {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  border: none;
+  color-scheme: light dark;
+  transition: opacity 0.2s;
+}
+
+.discuss-frame.is-loading {
+  opacity: 0;
+}
+
+@media print {
+  .discuss {
+    display: none;
+  }
+}

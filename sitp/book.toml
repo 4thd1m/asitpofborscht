@@ -30,8 +30,9 @@ macros = "katex_macros.txt"
 [output.html]
 additional-css = ["theme/css/custom.css", "theme/css/lean.css"]
 # order.js comes first: it rearranges the chapters before anything else reads
-# the page in document order (see the comment at its top).
-additional-js = ["theme/js/order.js", "theme/js/highlight-lean.min.js", "theme/js/custom.js", "theme/js/lean.js"]
+# the page in document order (see the comment at its top). giscus.js follows it,
+# to put each chapter's comment thread at the end of the chapter as now placed.
+additional-js = ["theme/js/order.js", "theme/js/giscus.js", "theme/js/highlight-lean.min.js", "theme/js/custom.js", "theme/js/lean.js"]
 default-theme = "light"
 preferred-dark-theme = "ayu"
 
