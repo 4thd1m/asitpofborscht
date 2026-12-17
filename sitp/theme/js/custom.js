@@ -95,6 +95,56 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+// Pyrefly inlay hints for notebook In[] cells (`probs: Tensor`, `randn(size=d)`).
+// Pyrefly can't run at build time, so preprocessors/inlay-hints.py asks it ahead
+// of time and stores the hints in the notebook; mdbook-nb hands them over as
+// data-inlay='[[line, col, label], ...]' on the .nb-in-code box. They're placed
+// here rather than baked into the HTML because hljs rebuilds <code> from its
+// text (see the `hl=` notes in custom.css), and after the coloring pass above,
+// which also replaces text nodes. `col` counts UTF-16 code units (LSP's default),
+// as JS string offsets do. Each hint is an empty span whose text is drawn by
+// `.nb-inlay::before`, so, as in an editor, it is never selected or copied.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".nb-in-code[data-inlay]").forEach(function (box) {
+    var code = box.querySelector("code"), hints;
+    try { hints = JSON.parse(box.dataset.inlay); } catch (e) { return; }
+    if (!code || !hints.length) return;
+
+    var full = code.textContent, starts = [0];
+    for (var i = 0; i < full.length; i++) if (full[i] === "\n") starts.push(i + 1);
+    var nodes = [], offset = 0;
+    var walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    for (var n = walker.nextNode(); n; n = walker.nextNode()) {
+      // Empty nodes (the coloring pass leaves some) would claim a hint at their
+      // offset without holding the character it goes before.
+      if (n.nodeValue) nodes.push({ node: n, at: offset });
+      offset += n.nodeValue.length;
+    }
+    if (!nodes.length) return;
+
+    // Last hint first: splitting a text node then never moves the offsets of
+    // the hints still to come, which all lie before it.
+    hints.map(function (h) {
+      var at = starts[h[0]] === undefined ? full.length : Math.min(starts[h[0]] + h[1], full.length);
+      return { at: at, label: h[2] };
+    }).sort(function (a, b) { return b.at - a.at; }).forEach(function (h) {
+      var span = document.createElement("span");
+      span.className = "nb-inlay";
+      span.dataset.hint = h.label;
+      span.setAttribute("aria-hidden", "true");
+      var k = nodes.length - 1;
+      while (k > 0 && nodes[k].at > h.at) k--;
+      var e = nodes[k], local = h.at - e.at;
+      if (local >= e.node.nodeValue.length) { code.appendChild(span); return; }
+      if (local > 0) { e.node.parentNode.insertBefore(span, e.node.splitText(local)); return; }
+      // At the start of a token: go before the token's own span(s), not inside.
+      var ref = e.node;
+      while (ref.parentNode !== code && !ref.previousSibling) ref = ref.parentNode;
+      ref.parentNode.insertBefore(span, ref);
+    });
+  });
+});
+
 // Custom "> [!QUESTION]" admonition. mdBook's built-in GFM-style alerts only
 // recognize NOTE/TIP/IMPORTANT/WARNING/CAUTION (hardcoded in the mdBook
 // binary, not configurable from book.toml), so an unrecognized tag like

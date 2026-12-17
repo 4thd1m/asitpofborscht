@@ -53,6 +53,14 @@ Jupyter Book-style visibility tags are honored: `remove-cell` skips the cell,
 `full-output` to lift the scroll-box height cap (`--nb-out-max-height`) so its
 output renders at full height.
 
+Inlay hints: a cell may carry Pyrefly's inlay hints (`probs: Tensor`,
+`randn(size=d)`) under `metadata["inlay"]`, baked in by
+`preprocessors/inlay-hints.py` since Pyrefly can't run at build time. They're
+passed to the page as `data-inlay` on the In[] box and placed by the inlay pass
+in theme/js/custom.js; like `hl=`, they can't be markup in the code, which
+highlight.js would discard. Hints whose cell source has since changed are
+dropped with a warning rather than drawn in the wrong places.
+
 Dark-mode images: an image output may carry a dark-styled variant as a MIME
 bundle under its `metadata["dark"]` (e.g. {"image/png": "<base64>"}). When
 present, both images are emitted and the theme-swap CSS (`.nb-img-light` /
@@ -78,6 +86,7 @@ Config (book.toml)
     max-traceback = false   # true -> full ANSI-stripped traceback, not just
                             #         `ename: evalue`
 """
+import hashlib
 import html
 import json
 import os
@@ -175,6 +184,26 @@ def _hl_style(ranges, n_lines, where):
         ",".join(imgs), ",".join(sizes), ",".join(positions))
 
 
+def _src_hash(code):
+    """Same fingerprint inlay-hints.py stores beside a cell's hints (its
+    `src_hash`): keep the two in step."""
+    return hashlib.sha256(code.encode("utf-8")).hexdigest()[:16]
+
+
+def _inlay_attr(cell, code, where):
+    """A cell's baked inlay hints -> ` data-inlay="[[line, col, label], ...]"`,
+    or "" when it has none or they no longer match its source."""
+    inlay = cell.get("metadata", {}).get("inlay")
+    if not inlay or not inlay.get("hints"):
+        return ""
+    if inlay.get("src") != _src_hash(code):
+        _warn("stale inlay hints on cell %s of %s (its source changed); rerun "
+              "preprocessors/inlay-hints.py" % (cell.get("id", "?"), where))
+        return ""
+    return ' data-inlay="%s"' % html.escape(
+        json.dumps(inlay["hints"], ensure_ascii=False, separators=(",", ":")), quote=True)
+
+
 def _pick(bundle):
     """Choose the richest renderable representation from a MIME bundle."""
     for mime in ("text/html", "image/svg+xml", "image/png", "image/jpeg", "text/plain"):
@@ -267,12 +296,12 @@ def render_cell(cell, max_traceback, filename=None, href=None, hl=None, where=""
         # inside the surrounding raw-HTML block; the browser re-nests the
         # resulting <pre> inside .nb-cell since the div stays open until </div>.
         code = "".join(cell.get("source", [])) if isinstance(cell.get("source"), list) else cell.get("source", "")
-        attrs = ""
+        attrs = _inlay_attr(cell, code, where)
         if hl:
             style = _hl_style(hl, code.rstrip("\n").count("\n") + 1, where)
             if style:
                 spec = ",".join("%d" % a if a == b else "%d-%d" % (a, b) for a, b in hl)
-                attrs = ' data-hl="%s" style="%s"' % (
+                attrs += ' data-hl="%s" style="%s"' % (
                     html.escape(spec, quote=True), html.escape(style, quote=True))
         parts.append('<div class="nb-in-code"%s>\n\n```python\n%s\n```\n\n</div>' % (attrs, code))
     if "remove-output" not in tags:

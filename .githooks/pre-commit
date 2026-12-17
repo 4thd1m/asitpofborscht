@@ -32,7 +32,7 @@ nbs=$(git diff --cached --name-only --diff-filter=ACM -- '*.ipynb')
 [ -z "$nbs" ] && exit 0
 
 if [ ! -x "$py" ]; then
-  echo "retheme: $py not found; skipping figure retheme (commit continues)" >&2
+  echo "retheme: $py not found; skipping figure retheme and inlay hints (commit continues)" >&2
   exit 0
 fi
 
@@ -41,3 +41,25 @@ for nb in $nbs; do
   "$py" "$script" "$nb"
   git add "$nb"
 done
+
+# Then bake Pyrefly's inlay hints (`probs: Tensor`, `randn(size=d)`) into the same
+# notebooks, so the book's In[] cells show the types the editor does. See
+# sitp/preprocessors/inlay-hints.py. Nothing is executed, and one pyrefly server
+# covers every staged notebook. borscht's pinned pyrefly (the one `uv run pyrefly
+# check` above runs) is preferred; without it the script finds its own. A failure
+# never blocks the commit: mdbook-nb drops hints that no longer match a cell's
+# source, so the worst case is a cell rendered without them.
+inlay="sitp/preprocessors/inlay-hints.py"
+staged=""
+for nb in $nbs; do
+  if [ -f "$nb" ]; then staged="$staged $nb"; fi
+done
+pyrefly=""
+if [ -x borscht/.venv/bin/pyrefly ]; then pyrefly="--pyrefly borscht/.venv/bin/pyrefly"; fi
+if [ -n "$staged" ]; then
+  if "$py" "$inlay" $pyrefly $staged; then
+    git add $staged
+  else
+    echo "inlay: hints not refreshed (commit continues)" >&2
+  fi
+fi

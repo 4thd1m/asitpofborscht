@@ -778,6 +778,9 @@ html.ayu {
   /* bracket pair colorization, by nesting depth */
   --nb-c-br2: #319331;
   --nb-c-br3: #7b3814;
+  --nb-c-inlay: #7c8591;
+  /* Pyrefly inlay hints, see .nb-inlay */
+  --nb-c-inlay-bg: rgba(90, 105, 130, 0.1);
 }
 
 html.coal .nb-in-code,
@@ -795,6 +798,25 @@ html.ayu .nb-in-code {
   --nb-c-br1: #ffd700;
   --nb-c-br2: #da70d6;
   --nb-c-br3: #179fff;
+  --nb-c-inlay: #969696;
+  --nb-c-inlay-bg: rgba(140, 140, 140, 0.16);
+}
+
+/* Pyrefly inlay hints (`probs: Tensor`, `randn(size=d)`), baked into the
+   notebook by preprocessors/inlay-hints.py and placed by the inlay pass in
+   theme/js/custom.js. The label is generated content on an empty span, so it
+   is never selected or copied with the code. Smaller than the code and not
+   padded vertically, so a hinted line keeps --nb-code-lh and the `hl=` bands
+   stay on their lines. */
+.nb-inlay::before {
+  content: attr(data-hint);
+  color: var(--nb-c-inlay);
+  background: var(--nb-c-inlay-bg);
+  border-radius: 3px;
+  padding: 0 0.2em;
+  font-size: 0.88em;
+  font-style: normal;
+  font-weight: normal;
 }
 
 .nb-in-code code.language-python {
@@ -2092,6 +2114,12 @@ html.coal img.mat {
   content: url("../../assets/mat_dark.webp");
 }
 
+html.navy img.borscht_mascot,
+html.ayu img.borscht_mascot,
+html.coal img.borscht_mascot {
+  content: url("../../assets/borscht_mascot_dark.webp");
+}
+
 html.navy img.perp_ant,
 html.ayu img.perp_ant,
 html.coal img.perp_ant {
@@ -2127,6 +2155,12 @@ html.coal img.tensors,
 html.navy img.tensors,
 html.ayu img.tensors {
   content: url("../../assets/tensors_dark.webp");
+}
+
+html.coal img.spaces,
+html.navy img.spaces,
+html.ayu img.spaces {
+  content: url("../../assets/spaces_dark.webp");
 }
 
 html.coal img.randvar,
