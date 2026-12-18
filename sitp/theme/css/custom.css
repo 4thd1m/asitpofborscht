@@ -2077,6 +2077,21 @@ main :is(h1, h2, h3, h4, h5, h6) :is(.sidenote, .sidenote-number) {
   }
 }
 
+/* A die callout floats its mascot left, but a float's top may not sit above any
+   earlier float's top. After a cluster of sidenotes (right floats with
+   `clear: right`, stacking down the gutter) the last note can start a line or
+   two into the callout, which drags the die down to it: the first line runs
+   full width and the die starts beside the second. Its trailing
+   `<br style="clear: both">` also waits out those notes, padding the callout.
+   flow-root gives the callout its own float context, so the die stays level
+   with the first line and the br clears only the die. The notes' margin boxes
+   lie wholly in the gutter, so the callout keeps its width. A callout holding a
+   sidenote is left alone: inside its own context that note would stop
+   stacking under the gutter's earlier notes and could overlap them. */
+p:has(> img.die:first-child):not(:has(.sidenote)) {
+  display: flow-root;
+}
+
 /* Theme-dependent owl illustration. The default <img src> points at owl.webp
    (used by the light/rust themes); these override the rendered image per theme
    via `content`. Paths are relative to this CSS file, which mdBook emits at
