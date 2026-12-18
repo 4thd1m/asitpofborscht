@@ -2138,6 +2138,12 @@ html.coal img.die_matrix_nabla {
   content: url("../../assets/die_matrix_nabla_dark.webp");
 }
 
+html.navy img.mat_returns_to_die,
+html.ayu img.mat_returns_to_die,
+html.coal img.mat_returns_to_die {
+  content: url("../../assets/mat_returns_to_die_dark.webp");
+}
+
 /* Theme-dependent probability-space diagram, mirroring the owl swap above. */
 html.coal img.probspace,
 html.navy img.probspace,
@@ -2286,9 +2292,13 @@ html.ayu img.neuron_linreg {
 /* A figure that sits at the right of the paragraph after it, the prose
    wrapping round it. The figure must come before that paragraph in the source,
    since a float only pushes aside what follows it. On a phone the column is too
-   narrow to share, so it falls back to a centred block above the text. */
+   narrow to share, so it falls back to a centred block above the text.
+   clear: right stops it stacking beside an earlier figure that still hangs
+   below a short paragraph (as happens on wide screens), which would squeeze
+   the prose into a thin column; it drops below that figure instead. */
 .wrap-fig {
   float: right;
+  clear: right;
   margin: 0.4rem 0 0.8rem 2rem;
   text-align: center;
 }
@@ -2402,6 +2412,28 @@ html[data-colorkey="off"] {
 
 .okabe-purple {
   color: var(--okabe-purple);
+}
+
+/* Right/wrong marks in math (\htmlClass{mark-good}{\checkmark}). Not part of
+   the color key, so the droplet toggle above leaves them colored. */
+:root {
+  --mark-bad: #c62828;
+  --mark-good: #008662;
+}
+
+html.coal,
+html.navy,
+html.ayu {
+  --mark-bad: #ff6b6b;
+  --mark-good: #35c79a;
+}
+
+.mark-bad {
+  color: var(--mark-bad);
+}
+
+.mark-good {
+  color: var(--mark-good);
 }
 
 /* Custom [!QUESTION] admonition, populated by custom.js (mdBook's built-in
