@@ -25,6 +25,46 @@ At that momment, Sussman was enlightened<br>
 - curriculum. nanochat. muon optimizer. muon kernels.
 - progressive closure, knuth's deliberate lying. -->
 
+<div class="dropcap">
+
+The Intelligence Revolution is currently taking it's course, and when future generations of humanity look back
+at the 21st century, they will ask: "why there weren't more people who successfully navigated this transition?".
+This is no different to how some prospered during the Industrial Revolution, while others did not.
+This led to a group of people taking advantage of the fear and resentment from the latter with the most atrocious economic philosophy ever to spread that called itself Communism. History doesn't repeat itself but it rhymes.
+If you are technical enough to understand high school math — which surprisingly, is all you need to train artificial intelligence — then you have no excuse to not understand the most powerful technology of this century.
+
+</div>
+
+Everyone should know how to train a neural network, in the same way we educate ourselves with foundational literacy
+in the sciences and humanities.
+Heeding OpenAI's call for AI to maximize human empowerment<span class="sidenote-number"></span><span class="sidenote">*See [(Altman and Brockman 2026)](https://openai.com/index/people-must-remain-in-control-of-the-future/?utm_source=chatgpt.com) and [(OpenAI 2026)](https://openai.com/index/human-oversight-of-ai-research/).*</span>,
+this textbook is a book with explanations, visualizations, and motivations hand-crafted for humans to stay in the loop, and understand the technology we call artificial intelligence.
+
+The sample efficiency and compression of human intelligence is still *better* than that of current artificial intelligence, and that this textbook will help you transition through this revolution better than using a large language model strictly by itself.
+The number of prompts you would have to figure out are worth asking and then digesting
+all of the textbook's content — which guides you from the mathematics of machine learning, to deep learning, and even deep learning systems — is, bluntly speaking, a lot.
+This is the textbook I wish I had just two years ago.
+
+First principles thinking becomes more crucial during times of change, crisis, and kairos.
+Because knowledge is power (*scientia potentia est*), AI researchers are starting to make it harder to access.
+For instance, in late 2026, we are seeing Anthropic lobotomizing model capabilities for AI research
+and individuals such as Michael Nielson withdrawing their deep learning textbook — both under the name of safety<span class="sidenote-number"></span><span class="sidenote">*See [(McClandish 2026)](https://www.anthropic.com/news/expanding-safeguards-ai-research) and [(Nielson 2026)](https://neuralnetworksanddeeplearning.com/).*</span>, albeit on different sides of the coin.
+The only normative claim this book makes is that individuals *should* understand how this technology works.
+
+Whether those individuals end up making the next breakthrough in AI capability,<br>
+whether they make the next breakthrough in AI safety,<br>
+whether they help us find cheaper power for GPUs,<br>
+whether they harnessing AI with human-centered creative design,<br>
+or find the right policy for our countries,<br>
+having knowledge of the underlying technology is necessary<br>
+for the individual human (*magnifica humanitas*) in the 21st century.<br>
+
+So take nobody's word for it (*nullius in verba*),
+and build your own artificial intelligence running on your own deep learning framework, both from scratch.
+Then, make your own conclusions yourself.
+
+<details>
+<summary>Click to read how I found myself writing this book. Otherwise, dive right in.</summary>
 
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet" data-conversation="none" data-width="300"><p lang="en" dir="ltr">1.5k lines of rust and 100 commits later, we can now inference the FFN neural language model from (Bengio et al. 2003) straight from Karpathy&#39;s Zero to Hero. all you have to do is replace the single &quot;import torch&quot; line with &quot;import picograd&quot; 😎</p>&mdash; j4orz (@j4orz) <a href="https://x.com/j4orz/status/1907452857248350421?ref_src=twsrc%5Etfw">April 2, 2025</a></blockquote></div>
 
@@ -80,13 +120,19 @@ and perhaps others would feel similarly. That is the genesis story for this book
 **What does the SICP for deep learning look like**?<br>
 In other words, what is one possible pedagogical basis for the convex hull of artificial intelligence?<br>
 
+</details>
+
 <details>
-<summary>Click to read the behind the scenes cognitive science and education research driving the curriculum of the textbook. Otherwise, start diving into the book!</summary>
+<summary>Click to read the behind the scenes cognitive science and education research driving the curriculum of the textbook. Otherwise, dive into the book!</summary>
 
 <div class="defnote defnote-embed"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I would fail this interview question</p>&mdash; difficultyang (@difficultyang) <a href="https://x.com/difficultyang/status/1978662834813694202?ref_src=twsrc%5Etfw">October 16, 2025</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
 
+<div class="dropcap">
+
 First and foremost, while the *substance* of this book — the sheer breadth of the semantic chasm it bridges, namely from ngram models to tensor compilers — is heavily inspired by Harold Abelson, Gerald Sussman with Julie Sussman in <span class="smallcaps">SICP</span> — bridging the learner from evaluating arithmetic in Scheme to implementing a compiler for it — the *form* is heavily inspired by Shriram Krishnamurthi from his involvement in the [How to Design Programs](https://htdp.org/), [Data-Centric Introduction to Computing](https://dcic-world.org/), and [Programming Languages: Application and Interpretation](https://www.plai.org/) textbooks, who takes pedagogy as a teaching professor seriously.
 While I wasn't going to publish any novel research nor contributions in the field of deep learning systems during this transitory period of my career, I decided that I was going to do this book "right"<span class="sidenote-number"></span><span class="sidenote">*Or at the very least, better than the [Typescript](https://www.youtube.com/@j4orz/playlists) and [Algorithm](https://github.com/4thd1m/iruka) tutorials I made during sophmore year.*</span><br><br> What does "right" look like?<br> In short and in spirit, it looks like treating curriculum design *as* a [research engineering problem](https://youtu.be/5c0BvOlR5gs?si=j1jqNb19mpfpCrXy).
+
+</div>
 
 **Goal**
 
