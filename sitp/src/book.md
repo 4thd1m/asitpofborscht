@@ -129,10 +129,10 @@ Down the rabbit hole we go.<br>
     - [1.2.2 Estimating the Counts of Markov Biased Conditionals](#122-estimating-the-counts-of-markov-biased-conditionals)
     - [1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20)
     - [1.2.4 Summary and Further Reading](#124-summary-and-further-reading)
-  - [1.3 Parameterizing Classification with Perceptrons](#13-parameterizing-classification-with-perceptrons)
-    - [1.3.1 The Parameter Estimation of Software 2.0](#131-the-parameter-estimation-of-software-20)
+  - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
+    - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
     - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
-    - [1.3.3 From Discrete to Dimensional Data](#133-from-discrete-to-dimensional-data)
+    - [1.3.3 The Scoring of Software 2.0](#133-the-scoring-of-software-20)
     - [1.3.4 The Optimization of Scores in Software 2.0](#134-the-optimization-of-scores-in-software-20)
     - [1.3.5 Perceptron Redux with Discriminative Probabilistic Models](#135-perceptron-redux-with-discriminative-probabilistic-models)
     - [1.3.6 Perceptron Redux Two with Generative Probabilistic Models](#136-perceptron-redux-two-with-generative-probabilistic-models)
@@ -828,10 +828,10 @@ We are now ready to transition from *evaluating* distributions with probability 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
 ### 1.2 Next Token Prediction is Classification and Compression
-<small class="secnav">[$\leftarrow$ Chapter 1.1](#11-from-certain-to-uncertain-knowledge) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.3 $\rightarrow$](#13-parameterizing-classification-with-perceptrons)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.1](#11-from-certain-to-uncertain-knowledge) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
 
 > <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;">  In which we shift our perspective from coding deterministic variables with software 1.0 to recovering, inferring, or estimating random variables (and thus their distributions) with software 2.0; settle for good rather than perfect by implementing our first language model by counting [Ngram](https://en.wikipedia.org/wiki/Word_n-gram_language_model) conditionals with Markovian bias following Markov in 1913 and Shannon in 1948; evaluate such language model based on it's ability to compress;
-understand how intelligence is both prediction and compression using two sides of the same coin — probability theory and information theory; which all prepares us for [Chapter 1.3 Parameterizing Classification with Discriminant Functions](#13-parameterizing-classification-with-discriminant-functions) where we modify both the method and architecture from counting ngrams to estimating the parameters of a perceptron, following McCullough and Pitts in 1943, and Rosenblatt in 1958. <br style="clear: both;">
+understand how intelligence is both prediction and compression using two sides of the same coin — probability theory and information theory; which all prepares us for [Chapter 1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data) where we modify both the method and architecture from counting ngrams to estimating the parameters of a perceptron, following McCullough and Pitts in 1943, and Rosenblatt in 1958. <br style="clear: both;">
 
 <!-- > [!NOTE]
 > <img class="owl" src="./assets/owl.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> This is an important chapter for the method of maximum likelihood estimation, as well as the evaluation of bias variance tradeoff and the curse of dimensionality will be applied to linear models in the following sections. Moreover, in [Chapter 3. Self-Supervised Sequence Modeling with Deep Networks](#3-self-supervised-sequence-modeling-with-deep-networks), we will explore how deep nets solve the bias variance tradeoff and the curse of dimensionality with double descent and decomposition respectively. Make sure to read carefully. <br style="clear: both;"> -->
@@ -1317,17 +1317,17 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
-### 1.3 Parameterizing Classification with Perceptrons
+### 1.3 From Discrete to Dimensional Data
 <small class="secnav">[$\leftarrow$ Chapter 1.2](#12-next-token-prediction-is-classification-and-compression) [$\uparrow$ Table of Contents](#table-of-contents) [Intermezzo One $\rightarrow$](#intermezzo-one-the-language-of-continuous-mathematics)</small>
 
 > <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 140px; margin: 0 0 -6px 0;"> In which we transition from counting non-parametric histograms to optimizing biologically inspired parametric perceptrons (corresponding to a single layer network of weights and biases) following [McCullough and Pitts in 1943](https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity), and implemented on am IBM 704 by [Rosenblatt in 1958](https://en.wikipedia.org/wiki/Perceptron) by maximizing the likelihood of Gaussian-distributed data which provides the mean squared error loss; expand our notion of the <span class="mod">Vector</span> (that is a <span class="mod">Tensor</span><sup>1</sup>) from the computer science perspective as a list of numbers to the geometric perspective as a point or coordinate in some basis; batch the evaluation of the perceptron over the entire data set with a <span class="mod">Matrix</span> <span class="mod">Vector</span> multiplication where the matrix is viewed as a matrix of data rather than a matrix applying a linear transform; and overall understanding the three step differentiable programming process of specifying a parameterized architecture; scoring it's parameters with a loss function, and optimizing such loss will carry us throughout the book;
 
 <div class="toc">
 
-- [1.3 Parameterizing Classification with Perceptrons](#13-parameterizing-classification-with-discriminant-functions)
-  - [1.3.1 The Parameter Estimation of Software 2.0](#131-the-parameter-estimation-of-software-20)
+- [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
+  - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
   - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
-  - [1.3.3 From Discrete to Dimensional Data](#133-from-discrete-to-dimensional-data)
+  - [1.3.3 The Scoring of Software 2.0](#133-the-scoring-of-software-20)
   - [1.3.4 The Optimization of Scores in Software 2.0](#134-the-optimization-of-scores-in-software-20)
   - [1.3.5 Perceptron Redux with Discriminative Probabilistic Models](#135-perceptron-redux-with-discriminative-probabilistic-models)
   - [1.3.6 Perceptron Redux Two with Generative Probabilistic Models](#136-perceptron-redux-two-with-generative-probabilistic-models)
@@ -1336,9 +1336,9 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 
 </div>
 
-#### 1.3.1 The Parameter Estimation of Software 2.0
+#### 1.3.1 Parameter Estimation of Software 2.0
 
-<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 Parameterizing Classification with Discriminant Functions)](#13-parameterizing-classification-with-discriminant-functions)</small>
+<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 From Discrete to Dimensional Data)](#13-from-discrete-to-dimensional-data)</small>
 
 <div class="dropcap">
 
@@ -1391,7 +1391,7 @@ As discriminant functions, referred to by **linear regression**<span class="defn
 As discriminative probabilistic models, referred to by **logistic regression**<span class="defnote">**logistic regression**</span>, in [Chapter 1.3.5 Perceptron Redux with Discriminative Probabilistic Models](#135-perceptron-redux-with-discriminative-probabilistic-models).
 As generative probabilistic models, referred to by **naive bayes**<span class="defnote">**naive bayes**</span>, in [Chapter 1.3.6 Perceptron Redux Two with Generative Probabilistic Models](#136-perceptron-redux-two-with-generative-probabilistic-models).
 Before that, we introduce the definition of the Perceptron model along with the a general three step process for **differentiable programming**<span class="defnote">**differentiable programming**</span><span class="sidenote-number"></span><span class="sidenote">*See [(Plotkin 2018)](https://www.youtube.com/watch?v=xdINqzLNnwo) and [(Lecun 2018)](https://www.facebook.com/yann.lecun/posts/10155003011462143)*</span> of neural networks
-here in [Chapter 1.3.1 The Parameter Estimation of Software 2.0](#131-the-parameter-estimation-of-software-20).
+here in [Chapter 1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20).
 This process will be reused throughout our incremental complexification of model architecture from perceptrons all the way to transformers.
 
 Let us now introduce the biologically inspired artificial neuron more carefully. A circuit for the **perceptron**<span class="defnote" data-refine="perceptron">perceptron</span><span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | Logistic Regression | Lecture 24](https://www.youtube.com/watch?v=ILqZWvDWKEc&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=25&t=4525s)*</span><span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS229: Machine Learning | Lecture 5 - Perceptron and Logistic Regression](https://www.youtube.com/watch?v=WViuTuAOPlM&list=PLoROMvodv4rNH7qL6-efu_q2_bPuy0adh&index=5)*</span> is illustrated in Figure 1.1.3.1. Now, *rather* than produce the <span class="okabe-orange">output $p(y|x^{(1)}, \dots, x^{(t)})$</span> with a stochastic matrix containing probabilities estimated by *counting relative frequencies* like the Ngram on the left, the perceptron produces it by passing the <span class="okabe-blue">input $\mathbf{x}$</span> into the <span class="okabe-green">sum $\sum$ and squashing functions $\sigma$</span> with the sum being configured — in this case weighted — with <span class="okabe-purple">parameters $w$ and $b$</span> that are *scored and optimized*.
@@ -1541,7 +1541,7 @@ finding better and better approximations of the function for the phenomena of in
 That is, artificial intelligence is closer to the aspiration of a science by requiring many **experiments**<span class="defnote">**experimental science**</span> and **theory**<span class="defnote">**theoretical science**</span> building.
 
 #### 1.3.2 Analytic Geometry as Array Programming
-<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 Parameterizing Classification with Discriminant Functions)](#13-parameterizing-classification-with-discriminant-functions)</small>
+<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 From Discrete to Dimensional Data)](#13-from-discrete-to-dimensional-data)</small>
 
 <div class="dropcap">
 
@@ -1719,7 +1719,7 @@ Earlier, we motivated the Perceptron $f(x) := \cfun{\sum_{i=1}^{d+1}}\cparam{w_i
 That is, an artificial mathematical model of the biological neuron.
 It has inputs and outputs just similar to a pair of dendrites and axons.
 However, it's weights, that is, the synapses, turn out to also be the definition of
-the **dot product**<span class="defnote">**dot product**</span>:
+the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span>, a sum of products between two vector's respective coordinates:
 
 $$
 \begin{aligned}
@@ -1729,9 +1729,10 @@ g: \R^d \times \R^d &\to \R \\
 $$
 
 also denoted as  $\cparam{\mathbf{w}} \cdot \cin{\mathbf{x}}$ or as $\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}$.
-And what the dot product evaluates is the **similarity** between two vectors.
 How does similarity help us with separating the data with a decision boundary?
-When viewed as coordinates, we can evaluate both one-hot vectors with the bad weight vector on top and the good one on the bottom.
+Because the product evaluates the **similarity** between two vectors
+— it "rewards" coordinates that are 1. both larger and 2. share the same sign,
+we'd like to *estimate* a weight vector that produces *different* dot products for the two one-hot vectors:
 
 $$
 \begin{aligned}
@@ -1750,9 +1751,11 @@ $$
 
 In the top row with the weight vector $w$ set to $\cparam{(1,1)^{\top}}$,
 we see that evaluating the dot product does **not** differentiate, discriminate, or more precisely, *separate*
-the two one-hot input vectors. Both computations evaluate to 1. In contrast, the bottom row **does**!
-The two dot products evaluate to 1 and -1 respectively.
-That is, rather than define the decision boundary with an explicit equation for a line, we can define it implicitly with the dot product.
+the two one-hot input vectors. Both computations evaluate to 1. In contrast, the bottom row
+with $w$ being $\cparam{(1,-1)^{\top}}$ **does**!
+They have *different* signs.
+We can then use this measure of similarity between two coordinates with the dot product to implicitly define decision boundary
+rather than explicitly defining it as an equation of a line.
 
 However, while the two vectors are differentiated within $\R$, recall that a classifier at the end of the day needs to make a classification in the output space — in the case of next-token prediction, $V$.
 So, we compose $g$ with a final function $h$ that takes the Iverson bracket<span class="sidenote-number"></span><span class="sidenote">*See <https://en.wikipedia.org/wiki/Iverson_bracket>*</span> —
@@ -1768,6 +1771,39 @@ z &\mapsto
 \end{cases}
 \end{aligned}
 $$
+
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The algebraic dot product evaluates similarity with a sum of products!<br>Two vectors are more similar when they share signs and larger coordinates!** <br style="clear: both;">
+
+<div class="wrap-fig">
+<img class="lawcos_triangle" src="./assets/lawcos_triangle.webp" alt="" style="height: 350px; margin: 0 auto;">
+</div>
+
+Because we introduced vectors as lists, we were able to define the dot product
+algebraically as the sum of products between their coordinates,
+where intuitively speaking, the larger both coordinates, and the sharedness of the signs,
+the higher the similarity that the dot product reports.
+
+However, we can also lean in to the geometric perspective of vectors as points of arrows
+and define the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span> in terms of
+**length**<span class="defnote">**length**</span> and **angle**<span class="defnote">**angle**</span>:
+
+$$
+w \cdot x \stackrel{\triangle}{=} \|w\|\|x\|\cos\theta
+$$
+
+$$
+\|\bm w\|^2 = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\|\texttt{new}\|\|\texttt{york}\|\cos\theta
+            = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\langle\texttt{new},\texttt{york}\rangle,
+\quad\text{so } 2 = 1 + 1 - 0.
+$$
+
+Before proving
+
+
+
+
+
+
 
 where the final Perceptron model looks like
 
@@ -1793,27 +1829,44 @@ we are ready to *find* a good weight vector.
 However, we are not done just yet.
 Let us understand the duality of the dot product.
 
-#### 1.3.3 From Discrete to Dimensional Data
+#### 1.3.3 The Scoring of Software 2.0
 
-<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 Parameterizing Classification with Discriminant Functions)](#13-parameterizing-classification-with-discriminant-functions)</small>
+<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 From Discrete to Dimensional Data)](#13-from-discrete-to-dimensional-data)</small>
 
-dot product as the - **linear transformation**<span class="defnote">**linear transformation**</span>
+<div class="dropcap">
+
+Perceptrons, which consist of parameters weights and biases are the foundational unit of the neural network.
+They are weighted sums, more specifically dot products, which evalaute the similarity of the input vector with a weight vector.
+The similarity score also has a geometric definition. We are ready to move on to step two and three of Design Recipe 2.0,
+namely, scoring and optimizing the Perceptron's parameters.
+Recall the Design Recipe 2.0:
+
+</div>
+
+<div class="dual">
+
+$$
+\begin{aligned}
+&\mathscr{L}(\theta) := \overbrace{\ell(\theta)}^{\text{step two}} \circ \underbrace{f_{\theta}(x)}_{\text{step one}} \\
+\underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
+\end{aligned}
+$$
+
+<div>
+
+1. *parameterize* the architecture with $f_{\theta}$
+2. *score* parameters with $\ell(\theta)$
+3. *optimize* the score with $\argmin \mathscr{L}(\theta)$
+
+</div>
+
+</div>
 
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
 
 length(norm) = sqrt[angle(inner/dot product)]
-
-How do we define the notion of perpendicularity without using our eye balls?
-
-- **distance**<span class="defnote">**distance**</span> with metric
-- **length**<span class="defnote">**length**</span> with norm, euclidean norm, manhattan norm
-- **angle**<span class="defnote">**angle**</span>
-- pendicularity with **orthogonality**<span class="defnote">**orthogonal**</span>
--  **rotation**<span class="defnote">**rotation**</span>
--  **orthogonal projection**<span class="defnote">**orthogonal projection**</span>
-- **dot product**<span class="defnote">**dot product**</span> $\cfun{\sum \limits_{i=1}^{d+1}}\cparam{w_i} \cin{x_i}$ = $\mathbf{w}^{\top}\mathbf{x}$
 
 [Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
 
@@ -1827,7 +1880,7 @@ How do we define the notion of perpendicularity without using our eye balls?
 
 #### 1.3.4 The Optimization of Scores in Software 2.0
 
-<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 Parameterizing Classification with Discriminant Functions)](#13-parameterizing-classification-with-discriminant-functions)</small>
+<small>[$\hookleftarrow$ Table of Contents (Chapter 1.3 From Discrete to Dimensional Data)](#13-from-discrete-to-dimensional-data)</small>
 
 <div class="dropcap">
 
@@ -4564,7 +4617,7 @@ which can be represented by a <img class="icon" src="./assets/borscht.webp" alt=
 This was the first step in our transition from classical software 1.0 to the jazz of software 2.0,
 namely, by transitioning from *variables* to *random variables* in [Chapter 1.1 From Certain to Uncertain Knowledge](#11-from-certain-to-uncertain-knowledge).
 
-Second, we understanding that such language models probabilistically specified as autoregressive next-token predictors $f$ are *implemented* by estimating the parameterization of their functions with weights $\mathbf{w}$ and bias $b$ so that $f_{\theta}$ where $\theta:= \{\mathbf{w}, b\}$ is a function that takes in a one-hot vector $\mathbf{x}$ as input (expand, context?), evaluates the weighted sum with $\mathbf{w}$ which is the standard inner product of the dot product, and then either uses the dot product directly in the case of linear regression with [Chapter 1.3 Parameterizing Classification with Linear Regression](#13-parameterizing-classification-with-linear-regression)
+Second, we understanding that such language models probabilistically specified as autoregressive next-token predictors $f$ are *implemented* by estimating the parameterization of their functions with weights $\mathbf{w}$ and bias $b$ so that $f_{\theta}$ where $\theta:= \{\mathbf{w}, b\}$ is a function that takes in a one-hot vector $\mathbf{x}$ as input (expand, context?), evaluates the weighted sum with $\mathbf{w}$ which is the standard inner product of the dot product, and then either uses the dot product directly in the case of linear regression with [Chapter 1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
 or further composes the output with a squashing function $\sigma(\cdot)$
 in [Chapter 1.4 Parameterizing Classification with Logistic Regression](#13-parameterizing-classification-with-linear-regression). In either case, both models $f$ are specified *dimensionally* with linear algebra and implemented with the *optimization* of differential calculus.
 
