@@ -1880,7 +1880,8 @@ had the following form:
 
 $$f: V \cin{\xrightarrow{I}} \mathbb{N} \cin{\xrightarrow{E}} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \cout{\xrightarrow{h}} \N \cout{\xrightarrow{I^{-1}}} V $$
 
-we note that *because* $g$ is the only function with a *parameter*, that is, a Perceptron which evaluates the similarity of the input one-hot vector with the parameterized weight vector via dot product (i.e $g_{\theta}(\mathbf{x}) = \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}$), is it **only** and **solely** the function $g_{\theta}$ into which we apply the Design Recipe 2.0 *to*. With color-coding on, we see how $g_{\theta}$ is the primary mechanism in which the classifier discriminates an input into an output category, while the other functions take care of encoding and decoding the representation.
+we note that *because* $g$ is the only function with a *parameter*, that is, a Perceptron which evaluates the similarity of the input one-hot vector with the parameterized weight vector via dot product (i.e $g_{\theta}(\mathbf{x}) = \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}$), is it **only** and **solely** the function $g_{\theta}$ into which we apply the Design Recipe 2.0 *to*. With color-coding on, we see how $g_{\theta}$ is the primary mechanism in which the classifier discriminates an input into an output category, while the other functions are responsible for the encoding and decoding the representation
+— that is, their behavior does *not* vary with respect to any parameters $\theta$.
 So, with that said, we now apply the Design Recipe 2.0 to $g_{\theta}$. That is,
 
 </div>
@@ -1904,11 +1905,10 @@ $$
 
 </div>
 
-The score $\ell(y, \hat{y})$ is a function that maps the expected output and the actual output to a real number. And, since we have chosen to parameterize the architecture with a Perceptron, we have that $\hat{y}:=g_{\theta}(\mathbf{x})$.
+where the per-example score $\ell(y, \hat{y})$ is a function that maps the expected output and the actual output to a real number, and the overall-dataset score $\mathscr{L}$ is the function that maps the singular parameter $\theta$ to a real number, which we take to be the *average of the per-example score*.
+Since we have chosen to parameterize the architecture with a Perceptron, we have that $\hat{y}:=g_{\theta}(\mathbf{x})$ and so
 
-it is *only* the function $g$ that needs to be scored, and optimized.
-
-That is,
+<div class="dual">
 
 $$
 \begin{aligned}
@@ -1916,29 +1916,69 @@ $$
       (\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \square
 \end{aligned}
 $$
+
+$$
+\begin{aligned}
+\mathscr{L}: \Theta &\to \R \\
+      \cparam{\mathbf{w}} &\mapsto \frac{1}{n}\sum_{i=1}^{n} \ell\big(\cout{y^{(i)}}, \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)
+\end{aligned}
+$$
+
+</div>
 
 where $\hat{y}:= g_{\theta}(\mathbf{x}) = \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}$.
 Moreover, we denote the *specific* input-output pair we are dealing with from the dataset
-$d:=\{(\cin{x^{(i)}},\cout{y^{(i)}})\}_{i=1}^{n}$. Of course, with language modeling via next-token prediction, the input and ouput spaces will be string representations
-in $V^{*}$ and $V$ respectively. However, recall that the overall end to end Perceptron will map the input from strings, to indices, to one-hot vectors.
-So, what should the scorign funtion $\ell$ map the expected output with the actual output to?
+$d:=\{(\cin{x^{(i)}},\cout{y^{(i)}})\}_{i=1}^{n}$.
+So, what should the per-example score $\ell$ map the expected output with the actual output to?
+In short, it's squared error or distance, and thus the overall-dataset score is **sum of squared errors**<span class="defnote">**sum of squared errors**</span>, which trivially transliterates to <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`. That is,
+
+<div class="dual">
 
 $$
 \begin{aligned}
 \ell: \mathcal{Y} \times \mathcal{Y} &\to \R \\
-      (\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \square
+(\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2 \\
 \end{aligned}
 $$
 
-and for the Perceptron, since the only parameter $\theta$, is the weight vector $w$,
-then the domain of the score is $\R^{|V|}$, so
+{{#nb 1.3_perceptron_borscht.ipynb:ell}}
+
+</div>
+
+<div class="dual">
 
 $$
 \begin{aligned}
-\ell: \R^|V| &\to \R \\
-      \cparam{\mathbf{w}} &\mapsto ??
+
+\mathscr{L}: \Theta &\to \R \\
+      \cparam{\mathbf{w}} &\mapsto \frac{1}{n}\sum_{i=1}^{n} \ell\big(\cout{y^{(i)}}, \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big) \\
+                          &\mapsto \frac{1}{n}\sum_{i=1}^{n} \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2
 \end{aligned}
 $$
+
+{{#nb 1.3_perceptron_borscht.ipynb:L}}
+
+</div>
+
+To understand *why*, let us follow a derivation from a set of probabilistic *assumptions*.
+Recall the *scoring* of the Ngram model in [Chapter 1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), namely, by it's ability to *minimize* the *perplexity*
+which was a function of *entropy* or the average *information*.
+To score the Perceptron as a discriminant function, we'd like to do something similar
+and score it by it's **likelihood**<span class="defnote">**likelihood**</span>
+$p(y|x)$ — that is the probability it assigns to data.
+However, recall that using the Perceptron to model next-token prediction as a discriminant function does not express any uncertainty. That is, it does not infer a probability distribution by producing a <span class="mod">Vector</span> or <span class="mod">Tensor</span><sup>1</sup>.
+
+To reconcile this, we can *re-introduce* stochasticity by making a **modelling assumption**<span class="defnote">**modelling assumption**</span> that the output's $y$
+are a function of $g_{\theta}$ *plus* some **error**<span class="defnote">**error**</span> or **noise**<span class="defnote">**noise**</span> that is **randomly distributed** according to some random variable, call it $E$. That is,
+
+$$
+\cout{y^{(i)}} := g_{\cparam{\theta}}(\cin{\mathbf{x}^{(i)}}) + \epsilon^{(i)}, \qquad \epsilon^{(i)} \sim p_{E}
+$$
+
+where the random variable $E$ is **unbiased**<span class="defnote">**unbiased**</span>, and **independant**<span class="defnote">**independant**</span>.
+
+- uniquely determine the Gaussian
+- disregard whether this is actually "true" or not. it's a modeling assumption that let's us make progress
 
 #### 1.3.4 The Optimization of Scores in Software 2.0
 
