@@ -1965,7 +1965,7 @@ Recall the *scoring* of the Ngram model in [Chapter 1.2.3 The Scoring of Softwar
 which was a function of *entropy* or the average *information*.
 To score the Perceptron as a discriminant function, we'd like to do something similar
 and score it by it's **likelihood**<span class="defnote">**likelihood**</span>
-$p(y|x)$ — that is the probability it assigns to data.
+$p(d)$ — that is the probability it assigns to data.
 However, recall that using the Perceptron to model next-token prediction as a discriminant function does not express any uncertainty. That is, it does not infer a probability distribution by producing a <span class="mod">Vector</span> or <span class="mod">Tensor</span><sup>1</sup>.
 
 To reconcile this, we can *re-introduce* stochasticity by making a **modelling assumption**<span class="defnote">**modelling assumption**</span> that the output's $y$
@@ -1975,10 +1975,31 @@ $$
 \cout{y^{(i)}} := g_{\cparam{\theta}}(\cin{\mathbf{x}^{(i)}}) + \epsilon^{(i)}, \qquad \epsilon^{(i)} \sim p_{E}
 $$
 
-where the random variable $E$ is **unbiased**<span class="defnote">**unbiased**</span>, and **independant**<span class="defnote">**independant**</span>.
+where the random variable $E$ is **unbiased**<span class="defnote">**unbiased**</span>, and **independant**<span class="defnote">**independant**</span>. uniquely determine the Gaussian by CLT or maximum entropy (Jaynes). disregard whether this is actually "true" or not. it's a modeling assumption that let's us make progress.
+Thus, we have
 
-- uniquely determine the Gaussian
-- disregard whether this is actually "true" or not. it's a modeling assumption that let's us make progress
+$$
+\begin{alignedat}{2}
+         & \cout{y^{(i)}} := \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}} + \epsilon^{(i)}, \qquad \epsilon^{(i)} &&\sim \mathcal{N}(0, \sigma^2) \\
+\iff\;\; & \cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}} &&\sim \mathcal{N}(0, \sigma^2) \\
+\iff\;\; & \cout{y^{(i)}} &&\sim \mathcal{N}(\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}, \sigma^2) \\
+\iff\;\; & \cout{y^{(i)}}|\cin{x^{(i)}} &&\sim \mathcal{N}(\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}, \sigma^2) \\
+\iff\;\; & p(\cout{y^{(i)}}|\cin{\mathbf{x}^{(i)}}) &&= \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}})^2}{2\sigma^2}\right)
+\end{alignedat}
+$$
+
+Then, the log likelihood is:
+
+$$
+\begin{aligned}
+\log p(d) &= \log \prod_{i=1}^{n} p(\cout{y^{(i)}}|\cin{\mathbf{x}^{(i)}}) \\
+&= \sum_{i=1}^{n} \log p(\cout{y^{(i)}}|\cin{\mathbf{x}^{(i)}}) \\
+&= \sum_{i=1}^{n} \left[ \log \frac{1}{\sqrt{2\pi\sigma^2}} - \frac{(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}})^2}{2\sigma^2} \right] \\
+&= -\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^{n}(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}})^2
+\end{aligned}
+$$
+
+which turns out to be the sum of squared errors.
 
 #### 1.3.4 The Optimization of Scores in Software 2.0
 
