@@ -2366,6 +2366,12 @@ html.ayu img.discriminant_weight {
   content: url("../../assets/discriminant_weight_dark.webp");
 }
 
+html.coal img.lawcos_triangle,
+html.navy img.lawcos_triangle,
+html.ayu img.lawcos_triangle {
+  content: url("../../assets/lawcos_triangle_dark.webp");
+}
+
 html.coal img.venn,
 html.navy img.venn,
 html.ayu img.venn {
@@ -3832,7 +3838,7 @@ main a.play-card:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Pretraining-data explorer (Interactive Figure 1.2.2, src/1.md), built by
+   Pretraining-data explorer (Interactive Figure 1.2.2, src/book.md), built by
    src/assets/datasets/datasets-widget.js into a bare <div class="dsx">.
    Dressed like the GPT-2 figure before it: a --quote-bg panel, mono type, bars
    in the text color at part strength. Blue and orange keep the meaning they

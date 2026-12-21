@@ -46,6 +46,8 @@ Stepanov, Alexander A, and Daniel E Rose. 2014. From Mathematics to Generic Prog
 
 Tao, Terence. 2022. Analysis I Fourth Edition. Springer Nature. <https://terrytao.wordpress.com/books/analysis-i/>.
 
+Wolczuk, Dan. 2024. MATH 136 Linear Algebra. Course notes, University of Waterloo.
+
 
 <!-- Ansel, Jason, Edward Yang, Horace He, Natalia Gimelshein, Animesh Jain, Michael Voznesensky, Bin Bao, et al. 2024. “PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation.” In *Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS ’24)*. ACM. <https://doi.org/10.1145/3620665.3640366>. -->
 

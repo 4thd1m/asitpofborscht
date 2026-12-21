@@ -51,7 +51,7 @@ cuda oxide run
 
 **Part I: From Arrays to NDArrays (`borscht.Tensor`)**<br>
 In which we transition from software 1.0 arrays to software 2.0 ndarrays.<br>
-Want to read the textbook? See SITP [Chapter 2. The Massively Parallel Tensor](https://sitp.ai/1.html#2-the-massively-parallel-multidimensional-tensor)
+Want to read the textbook? See SITP [Chapter 2. The Massively Parallel Tensor](https://sitp.ai/book.html#2-the-massively-parallel-multidimensional-tensor)
 - File 1. Hello borscht ([`__init__.py`](./borscht/python/borscht/__init__.py))
 - File 2. Hello Tensor ([`tensor_managed.py`)](./borscht/python/borscht/tensor_managed.py))
 - File 3. Accelerate Tensor

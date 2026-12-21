@@ -873,7 +873,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // to another chapter of this book. Its anchor comes in one of three shapes,
   // and each wants a different slice of the target:
   //
-  //   a heading (#13-parameterizing-classification-...) — the section: the
+  //   a heading (#13-parameter-estimation-with-...) — the section: the
   //        heading itself, then the blocks of prose under it.
   //   a box — the `.definition`/`.theorem` itself, quoted whole, since it
   //        already draws its own numbered title bar.

@@ -1,5 +1,5 @@
 // Comments: a giscus thread (GitHub Discussions on 4thd1m/asitpofborscht) at
-// the end of every chapter and intermezzo of 1.html.
+// the end of every chapter and intermezzo of book.html.
 //
 // giscus's own client.js can't do this. It fills the first `.giscus` on the
 // page and resizes its iframe on every giscus message, so a second widget on
@@ -17,7 +17,7 @@
 // marker ("SITP Chapter 3"), not on its heading. Interleaved and Blocked readers
 // share a thread, and retitling a chapter keeps it. Strict matching finds the
 // discussion by a hash of that key in its body, so its title on GitHub can be
-// renamed freely. Renumbering a chapter in src/1.md moves it to a new thread.
+// renamed freely. Renumbering a chapter in src/book.md moves it to a new thread.
 (function () {
   var GISCUS = "https://giscus.app";
   var CONFIG = {

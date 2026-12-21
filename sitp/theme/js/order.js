@@ -4,7 +4,7 @@
 // Blocked reads every architecture chapter first and every systems chapter
 // after, numbered in that reading order: 1, 3, 5, 2, 4, 6 become 1–6.
 //
-// The `.order-unit` markers in src/1.md cut the page into blocks, each running
+// The `.order-unit` markers in src/book.md cut the page into blocks, each running
 // to the next marker. Blocked keeps every block in its written order except the
 // `data-track="systems"` chapters, which move behind the rest. So each
 // intermezzo stays after the chapter it follows.

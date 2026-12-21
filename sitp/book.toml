@@ -37,12 +37,15 @@ default-theme = "light"
 preferred-dark-theme = "ayu"
 
 # Parts II and III used to be pages of their own; their chapters now follow
-# Chapter 2 on 1.html, and the parts themselves are gone. A bare old URL lands on
+# Chapter 2 on book.html, and the parts themselves are gone. A bare old URL lands on
 # the first chapter of its old part, and one with an anchor
 # (2.html#42-gradient-based-optimization) keeps it, since the anchors carried over.
+# The book itself was 1.html (src/1.md) before it became book.html; its anchors
+# carry over too.
 [output.html.redirect]
-"/2.html" = "1.html#3-self-supervised-sequence-modeling-with-deep-networks"
-"/3.html" = "1.html#5-scaling-parrots-to-assistants-reasoners-and-agents"
+"/1.html" = "book.html"
+"/2.html" = "book.html#3-self-supervised-sequence-modeling-with-deep-networks"
+"/3.html" = "book.html#5-scaling-parrots-to-assistants-reasoners-and-agents"
 
 # Embeds committed, already-executed Jupyter notebooks as static In[]/Out[]
 # cells via `{{#nb file.ipynb}}` / `{{#nb file.ipynb:tag}}`. Replaced the old

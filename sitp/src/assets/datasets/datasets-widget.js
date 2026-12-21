@@ -1,4 +1,4 @@
-// Interactive Figure 1.2.2 (src/1.md): the pretraining data itself. Three open
+// Interactive Figure 1.2.2 (src/book.md): the pretraining data itself. Three open
 // corpora — The Pile (EleutherAI, 2020), FineWeb (Hugging Face, 2024–25) and
 // NVIDIA's Nemotron pretraining data (2025) — each drawn as the mix its
 // publisher reports, beside a real document from whichever part the reader
