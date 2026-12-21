@@ -2435,11 +2435,70 @@ html[data-colorkey="off"] {
   color: var(--okabe-purple);
 }
 
+/* Circles drawn around symbols in math to point at them, in the color key's
+   hues: \htmlClass{circle-blue}{\R^{d}}, circle-orange, and circle-split, whose
+   left half is blue and right half orange (a function, between its blue domain
+   and orange codomain). KaTeX has no \enclose{circle} (that's MathJax), so a
+   circle is an absolutely positioned pseudo-element, which takes no room in
+   KaTeX's layout; the split one is two, each clipped to its half. On the
+   baseline the circled symbol gets a margin so its circle clears the arrows
+   beside it, and every circle there is as tall, so a domain and codomain read
+   as a pair. In an \xrightarrow{} label it gets none, since the arrow is as
+   long as KaTeX measured the label to be, and the ellipse is fitted into the
+   tight space above the shaft instead; the label is set at 0.7 size, so its
+   border is 1/0.7 as many ems to look as thick. With the color key off, the
+   colors are unset and the borders fall back to the text color, which is why
+   the color is set apart from the `border` shorthand: a var() that fails to
+   resolve there would void the whole shorthand, style included. */
+:is(.circle-blue, .circle-orange, .circle-split) {
+  --circle-inset: -0.28em -0.15em 0.06em;
+  --circle-border: 0.085em;
+  display: inline-block;
+  position: relative;
+  margin-inline: 0.28em;
+}
+
+.x-arrow-pad :is(.circle-blue, .circle-orange, .circle-split) {
+  --circle-inset: -0.26em -0.36em -0.1em;
+  --circle-border: 0.12em;
+  margin-inline: 0;
+}
+
+.circle-blue {
+  --circle-color: var(--okabe-blue);
+}
+
+.circle-orange {
+  --circle-color: var(--okabe-orange);
+}
+
+:is(.circle-blue, .circle-orange, .circle-split)::before,
+.circle-split::after {
+  content: "";
+  position: absolute;
+  inset: var(--circle-inset);
+  border: var(--circle-border) solid;
+  border-color: var(--circle-color);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.circle-split::before {
+  border-color: var(--okabe-blue);
+  clip-path: inset(0 50% 0 0);
+}
+
+.circle-split::after {
+  border-color: var(--okabe-orange);
+  clip-path: inset(0 0 0 50%);
+}
+
 /* Right/wrong marks in math (\htmlClass{mark-good}{\checkmark}). Not part of
    the color key, so the droplet toggle above leaves them colored. */
 :root {
   --mark-bad: #c62828;
   --mark-good: #008662;
+  --mark-pending: #b87f00;
 }
 
 html.coal,
@@ -2447,6 +2506,7 @@ html.navy,
 html.ayu {
   --mark-bad: #ff6b6b;
   --mark-good: #35c79a;
+  --mark-pending: #e69f00;
 }
 
 .mark-bad {
@@ -2454,6 +2514,57 @@ html.ayu {
 }
 
 .mark-good {
+  color: var(--mark-good);
+}
+
+/* Task lists (`- [x]` done, `- [ ]` still to come), which mdBook renders as
+   <li><input disabled type="checkbox"> with no class on the list. The native
+   box is replaced by one in the mark colors: a green ✓ when checked, an orange
+   ? when not. Scoped to a disabled checkbox that opens its <li>, so the
+   image-zoom checkboxes (.checkbox-img, inside a <label>) are untouched. The
+   box hangs in the list's left padding like a bullet, so wrapped lines align
+   with the text rather than running under the box. */
+.content ul:has(> li > input[type="checkbox"][disabled]:first-child) {
+  list-style: none;
+  padding-inline-start: 1.75em;
+}
+
+.content li:has(> input[type="checkbox"][disabled]:first-child) {
+  position: relative;
+}
+
+.content li > input[type="checkbox"][disabled]:first-child {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  position: absolute;
+  inset-inline-start: -1.75em;
+  top: calc((1lh - 1.1em) / 2);
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0;
+  border: 0.1em solid var(--mark-pending);
+  border-radius: 0.2em;
+  font: inherit;
+  opacity: 1;
+  cursor: default;
+}
+
+.content li > input[type="checkbox"][disabled]:first-child::before {
+  content: "?";
+  color: var(--mark-pending);
+  font-size: 0.8em;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.content li > input[type="checkbox"][disabled]:first-child:checked {
+  border-color: var(--mark-good);
+}
+
+.content li > input[type="checkbox"][disabled]:first-child:checked::before {
+  content: "\2713";
   color: var(--mark-good);
 }
 

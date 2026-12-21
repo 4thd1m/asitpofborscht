@@ -1518,7 +1518,7 @@ which we turn to on each introduction of a new model architecture:
 
 $$
 \begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\theta)}^{\text{step two}} \circ \underbrace{f_{\theta}(x)}_{\text{step one}} \\
+&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \underbrace{f_{\theta}(x)}_{\text{step one}} \\
 \underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
 \end{aligned}
 $$
@@ -1526,7 +1526,7 @@ $$
 <div>
 
 1. *parameterize* the architecture with $f_{\theta}$
-2. *score* parameters with $\ell(\theta)$
+2. *score* parameters with $\ell(\hat{y}, y)$
 3. *optimize* the score with $\argmin \mathscr{L}(\theta)$
 
 </div>
@@ -1799,6 +1799,22 @@ $$
 
 Before proving
 
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
+
+length(norm) = sqrt[angle(inner/dot product)]
+
+[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
+
+[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
+
+<div class="full-bleed">
+<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
+
 
 
 
@@ -1807,7 +1823,7 @@ Before proving
 
 where the final Perceptron model looks like
 
-$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \R^{d} \xrightarrow{g} \mathbb{R} \xrightarrow{h} V$$
+$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
 
 where
 
@@ -1835,11 +1851,37 @@ Let us understand the duality of the dot product.
 
 <div class="dropcap">
 
-Perceptrons, which consist of parameters weights and biases are the foundational unit of the neural network.
-They are weighted sums, more specifically dot products, which evalaute the similarity of the input vector with a weight vector.
-The similarity score also has a geometric definition. We are ready to move on to step two and three of Design Recipe 2.0,
-namely, scoring and optimizing the Perceptron's parameters.
-Recall the Design Recipe 2.0:
+Perceptrons, which consist of parameters called weights and biases are the foundational unit of the neural network.
+Used as discriminant functions that directly classify the input into the output space without any regard for uncertainity, perceptrons evaluate the similarity with the dot product — algebraically, as a weighted sum. geometrically, as the product of length and angle — of a given input vector with a weight vector and then separate the space into decision regions with a decision boundary with an Iverson bracket.
+Although we now understand *what* the *goal* is —
+to find a weight vector $w$ that discriminates, differentiates, or separates the space $\R^{|V|}$ into $|V|$ decision regions with an implicit decision boundary based on similarity scores, *how* do we accomplish that goal?
+We have completed step one by parameterizing next-token prediction with similarity via the Perceptron's dot product, in which we maintain the algebraic formulation. That is,
+
+<div class="dual">
+
+$$
+\begin{aligned}
+g_{\theta}: \R^{d} &\to \R \\
+   \mathbf{x} &\mapsto \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}
+\end{aligned}
+$$
+
+{{#nb 1.3_perceptron_borscht.ipynb:perceptron}}
+
+</div>
+
+where $\theta:=\{\mathbf{w}\}$.
+But currently our Perceptron produces random outputs.
+We *could* manually set the weight vector parameter to $(1,1)^{\top}$ based off visual inspection, however, this is clearly intractable in higher dimensional spaces in which we cannot easily see.
+For this, we need to move on to step two of Design Recipe 2.0, namely, scoring the quality or goodness of the Perceptron's weight vector $\cparam{\mathbf{w}}$.
+However, recall that the entire classifier from input space to output space $f: V^{*} \to V$
+had the following form:
+
+
+$$f: V \cin{\xrightarrow{I}} \mathbb{N} \cin{\xrightarrow{E}} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \cout{\xrightarrow{h}} \N \cout{\xrightarrow{I^{-1}}} V $$
+
+we note that *because* $g$ is the only function with a *parameter*, that is, a Perceptron which evaluates the similarity of the input one-hot vector with the parameterized weight vector via dot product (i.e $g_{\theta}(\mathbf{x}) = \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}$), is it **only** and **solely** the function $g_{\theta}$ into which we apply the Design Recipe 2.0 *to*. With color-coding on, we see how $g_{\theta}$ is the primary mechanism in which the classifier discriminates an input into an output category, while the other functions take care of encoding and decoding the representation.
+So, with that said, we now apply the Design Recipe 2.0 to $g_{\theta}$. That is,
 
 </div>
 
@@ -1847,36 +1889,56 @@ Recall the Design Recipe 2.0:
 
 $$
 \begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\theta)}^{\text{step two}} \circ \underbrace{f_{\theta}(x)}_{\text{step one}} \\
+&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \underbrace{g_{\theta}(x)}_{\text{step one}} \\
 \underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
 \end{aligned}
 $$
 
 <div>
 
-1. *parameterize* the architecture with $f_{\theta}$
-2. *score* parameters with $\ell(\theta)$
-3. *optimize* the score with $\argmin \mathscr{L}(\theta)$
+- [x] *parameterize* the architecture with $g_{\theta}$
+- [ ] *score* parameters with $\ell(\hat{y}, y)$
+- [ ] *optimize* the score with $\argmin \mathscr{L}(\theta)$
 
 </div>
 
 </div>
 
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
+The score $\ell(y, \hat{y})$ is a function that maps the expected output and the actual output to a real number. And, since we have chosen to parameterize the architecture with a Perceptron, we have that $\hat{y}:=g_{\theta}(\mathbf{x})$.
 
-length(norm) = sqrt[angle(inner/dot product)]
+it is *only* the function $g$ that needs to be scored, and optimized.
 
-[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
+That is,
 
-[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
+$$
+\begin{aligned}
+\ell: \mathcal{Y} \times \mathcal{Y} &\to \R \\
+      (\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \square
+\end{aligned}
+$$
 
-<div class="full-bleed">
-<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
+where $\hat{y}:= g_{\theta}(\mathbf{x}) = \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}$.
+Moreover, we denote the *specific* input-output pair we are dealing with from the dataset
+$d:=\{(\cin{x^{(i)}},\cout{y^{(i)}})\}_{i=1}^{n}$. Of course, with language modeling via next-token prediction, the input and ouput spaces will be string representations
+in $V^{*}$ and $V$ respectively. However, recall that the overall end to end Perceptron will map the input from strings, to indices, to one-hot vectors.
+So, what should the scorign funtion $\ell$ map the expected output with the actual output to?
 
-[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
+$$
+\begin{aligned}
+\ell: \mathcal{Y} \times \mathcal{Y} &\to \R \\
+      (\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \square
+\end{aligned}
+$$
+
+and for the Perceptron, since the only parameter $\theta$, is the weight vector $w$,
+then the domain of the score is $\R^{|V|}$, so
+
+$$
+\begin{aligned}
+\ell: \R^|V| &\to \R \\
+      \cparam{\mathbf{w}} &\mapsto ??
+\end{aligned}
+$$
 
 #### 1.3.4 The Optimization of Scores in Software 2.0
 
@@ -1892,7 +1954,7 @@ Now that we've parameterized our architecture with the Perceptron, let us now fi
 
 $$
 \begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\theta)}^{\text{step two}} \circ \underbrace{f_{\theta}(x)}_{\text{step one}} \\
+&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \underbrace{f_{\theta}(x)}_{\text{step one}} \\
 \underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
 \end{aligned}
 $$
@@ -1936,13 +1998,13 @@ such that $\theta:=\{w, b\}$.
 
 *Figure 1.1.3.1*
 
-So, after the model *family or class* has been *specified* via parameterization, a *specific* model is *implemented* or *instantiated* by continuing to [*score*](#score) the quality of the output with the [*likelihood*](#likelihood) (TODO) but rather as a function of parameters and moreover, **optimizing**<span class="defnote">**optimization**</span> said scoring function $\ell(\theta)$ and denoted by $\argmin$. This process is referred to as **parameter estimation**<span class="defnote">**parameter estimation**</span>, or more specifically, **maximum likelihood estimation**<span class="defnote">**maximum likelihood estimation (MLE)**</span>
+So, after the model *family or class* has been *specified* via parameterization, a *specific* model is *implemented* or *instantiated* by continuing to [*score*](#score) the quality of the output with the [*likelihood*](#likelihood) (TODO) but rather as a function of parameters and moreover, **optimizing**<span class="defnote">**optimization**</span> said scoring function $\ell(\hat{y}, y)$ and denoted by $\argmin$. This process is referred to as **parameter estimation**<span class="defnote">**parameter estimation**</span>, or more specifically, **maximum likelihood estimation**<span class="defnote">**maximum likelihood estimation (MLE)**</span>
 
 <div class="dual">
 
 $$
 \begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\theta)}^{\text{step two}} \circ f_{\theta}(x) \\
+&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ f_{\theta}(x) \\
 \underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
 \end{aligned}
 $$
@@ -4073,7 +4135,7 @@ and whose gradients are automatically evaluated with an **automatic differentati
 
 $$
 \begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\theta)}^{\text{step two}} \circ \overbrace{f_{\theta}(x)}^{\text{step one}} \\
+&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \overbrace{f_{\theta}(x)}^{\text{step one}} \\
 \overbrace{ \underset{\theta} \argmin}^{\text{step three}} \, &\mathscr{L}(\theta)
 \end{aligned}
 $$
