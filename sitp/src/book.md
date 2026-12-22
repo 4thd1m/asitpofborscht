@@ -123,12 +123,12 @@ Down the rabbit hole we go.<br>
     - [1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
     - [1.1.3 The Joint and Marginal with Tensor Broadcasting](#113-the-joint-and-marginal-with-tensor-broadcasting)
     - [1.1.4 The Conditional, Chain Rule, Independance, and Inference](#114-the-conditional-chain-rule-independance-and-inference)
-    - [1.1.5 Summary and Further Reading](#115-summary-and-further-reading)
+    - [1.1.5 History, Summary, and Further Reading](#115-history-summary-and-further-reading)
   - [1.2 Next Token Prediction is Classification and Compression](#12-next-token-prediction-is-classification-and-compression)
     - [1.2.1 The Estimation of Software 2.0](#121-the-estimation-of-software-20)
     - [1.2.2 Estimating the Counts of Markov Biased Conditionals](#122-estimating-the-counts-of-markov-biased-conditionals)
     - [1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20)
-    - [1.2.4 Summary and Further Reading](#124-summary-and-further-reading)
+    - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
   - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
     - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
     - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
@@ -136,7 +136,7 @@ Down the rabbit hole we go.<br>
     - [1.3.4 The Optimization of Scores in Software 2.0](#134-the-optimization-of-scores-in-software-20)
     - [1.3.5 Accelerating Linear System Solving]()
     - [1.3.6 Evaluation with Bias Variance Tradeoff]()
-    - [1.3.7 Summary and Further Reading]()
+    - [1.3.7 History, Summary, and Further Reading]()
   - [1.4 Perceptron Redux](#14-perceptron-redux)
     - [1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models)
     - [1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models)
@@ -166,63 +166,63 @@ Down the rabbit hole we go.<br>
     - [2.2.6 From Python to Rust](#226-from-python-to-rust)
     - [2.2.7 From Virtual RAM to Physical Machine Memory Hierarchies](#227-from-virtual-ram-to-physical-machine-memory-hierarchies)
   - [2.3 From Performance Primitives to Linear Solvers](#23-from-performance-primitives-to-linear-solvers)
-- [3. Self-Supervised Sequence Modeling with Deep Networks](#3-self-supervised-sequence-modeling-with-deep-networks)
-  - [3.1 Learning Static Representations with Feedforward](#31-learning-static-representations-with-feedforward)
-    - [3.1.1 From Feature Engineering to Representation Learning]()
-    - [3.1.2 From Universal Computation to Universal Approximation]()
-    - [3.1.3 From Direct to Iterative Optimization](#313-from-direct-to-iterative-optimization) <!-- tangents, gradients, and jacobians (jvp, vjp?) -->
-    - [3.1.4 First Order Optimization]() <!-- steepest descent, gradient descent -->
-    - [3.1.5 Second Order Optimization]() <!-- Newton's Method, gauss newton method -->
-    - [3.1.6 Momentum]()
-    - [3.1.7 Weight Decay]()
-    - [3.1.8 Initialization]()
-  - [3.2 Learning Long Sequences and Dependencies with Recurrence and Convolutions](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions)
-  - [3.3 Learning Dynamic Representations with Attention](#33-learning-dynamic-representations-with-attention)
-    - [3.5.1 Transformers Architecture Overview]()
-    - [3.5.2 Embedding $W_{E}$ and Unembedding $W_{U}$]()
-    - [3.5.3 Attention: Keys $W_{K}$, Queries $W_{Q}$, and Values $W_{V}$]()
-    - [3.5.4 FFN: Up and Down Projections]()
-    - [3.5.4 Final Output]()
-    - [3.5.5 Loss Function with Cross Entropy]()
-    - [3.5.6 Optimization with Stochastic Gradient Descent]()
-    - [3.6 Double Descent]()
-- [Intermezzo Two: The Language of Tensor Programs]()
-- [4. The Engine of Automatic Differentiation](#4-the-engine-of-automatic-differentiation)
-  - [4.1 Automatic Differentiation with Backpropagation](#41-automatic-differentiation-with-backpropagation)
-    - [4.1.1 Forward Mode with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.forward()`]()
-    - [4.1.2 Backward Mode with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.backward()`]()
-    - [4.1.3 Stochastic Gradient Descent with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.optim.sgd()`]()
-    - [4.1.4 Adam with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.optim.adamw()`]()
-  - [4.2 Gradient-Based Optimization](#42-gradient-based-optimization)
-    - [4.2.1 Representing Models with `Graph<`<img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor>`]()
-    - [4.2.2 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Embedding()`]()
-    - [4.2.3 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Linear()`]()
-    - [4.2.4 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Tanh()`]()
-  - [4.3 From Multi Core CPU to Many Core GPU]()
-- [5. Scaling Parrots to Assistants, Reasoners, and Agents](#5-scaling-parrots-to-assistants-reasoners-and-agents)
-  - [5.1 Pre-training Parrots with Large Language Models](#51-pre-training-parrots-with-large-language-models)
-    - [5.1.1 Scaling Laws](#511-scaling-laws)
-    - [5.1.2 Architecture with Mixture of Experts](#512-architecture-with-mixture-of-experts)
-    - [5.1.3 Optimizer with Muon](#513-optimizer-with-muon)
-    - [5.1.4 Hyperparameters with $μ$P](#514-hyperparameters-with-up)
-  - [5.2 Mid-training Assistants with Reinforcement Learning with Human Feedback]()
-  - [5.3 Post-training Reasoners with Reinforcement Learning with Verifiable Rewards]()
-  - [5.4 LLM Zoo]()
-    - [5.4.1 Llama]()
-    - [5.4.2 Whale]()
-    - [5.4.3 Nemo]()
-    - [5.4.4 Marin]()
-- [6. Tensor Kernels, Compilers, and Runtimes]()
-  - [6.1 From CUDA Rust to CuteDSL]()
-  - [6.2 Accelerating Attention]()
-  - [6.3 From `sm80` (Ampere) to `sm90` (Hopper)]()
-    - [6.3.1 Matrix Multiplication]()
-    - [6.3.2 Attention]()
-  - [6.4 From `sm90` (Hopper) to `sm100` Blackwell]()
-    - [6.4.1 Matrix Multiplication]()
-    - [6.4.2 Attention]()
-  - [6.3 Tensor Compiler]()
-  - [6.4 Tensor Runtime]()
+- <a>3. Self-Supervised Sequence Modeling with Deep Networks</a>
+  - <a>3.1 Learning Static Representations with Feedforward</a>
+    - <a>3.1.1 From Feature Engineering to Representation Learning</a>
+    - <a>3.1.2 From Universal Computation to Universal Approximation</a>
+    - <a>3.1.3 From Direct to Iterative Optimization</a> <!-- tangents, gradients, and jacobians (jvp, vjp?) -->
+    - <a>3.1.4 First Order Optimization</a> <!-- steepest descent, gradient descent -->
+    - <a>3.1.5 Second Order Optimization</a> <!-- Newton's Method, gauss newton method -->
+    - <a>3.1.6 Momentum</a>
+    - <a>3.1.7 Weight Decay</a>
+    - <a>3.1.8 Initialization</a>
+  - <a>3.2 Learning Long Sequences and Dependencies with Recurrence and Convolutions</a>
+  - <a>3.3 Learning Dynamic Representations with Attention</a>
+    - <a>3.5.1 Transformers Architecture Overview</a>
+    - <a>3.5.2 Embedding $W_{E}$ and Unembedding $W_{U}$</a>
+    - <a>3.5.3 Attention: Keys $W_{K}$, Queries $W_{Q}$, and Values $W_{V}$</a>
+    - <a>3.5.4 FFN: Up and Down Projections</a>
+    - <a>3.5.4 Final Output</a>
+    - <a>3.5.5 Loss Function with Cross Entropy</a>
+    - <a>3.5.6 Optimization with Stochastic Gradient Descent</a>
+    - <a>3.6 Double Descent</a>
+- <a>Intermezzo Two: The Language of Tensor Programs</a>
+- <a>4. The Engine of Automatic Differentiation</a>
+  - <a>4.1 Automatic Differentiation with Backpropagation</a>
+    - <a>4.1.1 Forward Mode with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.forward()`</a>
+    - <a>4.1.2 Backward Mode with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.backward()`</a>
+    - <a>4.1.3 Stochastic Gradient Descent with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.optim.sgd()`</a>
+    - <a>4.1.4 Adam with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.optim.adamw()`</a>
+  - <a>4.2 Gradient-Based Optimization</a>
+    - <a>4.2.1 Representing Models with `Graph<`<img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor>`</a>
+    - <a>4.2.2 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Embedding()`</a>
+    - <a>4.2.3 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Linear()`</a>
+    - <a>4.2.4 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Tanh()`</a>
+  - <a>4.3 From Multi Core CPU to Many Core GPU</a>
+- <a>5. Scaling Parrots to Assistants, Reasoners, and Agents</a>
+  - <a>5.1 Pre-training Parrots with Large Language Models</a>
+    - <a>5.1.1 Scaling Laws</a>
+    - <a>5.1.2 Architecture with Mixture of Experts</a>
+    - <a>5.1.3 Optimizer with Muon</a>
+    - <a>5.1.4 Hyperparameters with $μ$P</a>
+  - <a>5.2 Mid-training Assistants with Reinforcement Learning with Human Feedback</a>
+  - <a>5.3 Post-training Reasoners with Reinforcement Learning with Verifiable Rewards</a>
+  - <a>5.4 LLM Zoo</a>
+    - <a>5.4.1 Llama</a>
+    - <a>5.4.2 Whale</a>
+    - <a>5.4.3 Nemo</a>
+    - <a>5.4.4 Marin</a>
+- <a>6. Tensor Kernels, Compilers, and Runtimes</a>
+  - <a>6.1 From CUDA Rust to CuteDSL</a>
+  - <a>6.2 Accelerating Attention</a>
+  - <a>6.3 From `sm80` (Ampere) to `sm90` (Hopper)</a>
+    - <a>6.3.1 Matrix Multiplication</a>
+    - <a>6.3.2 Attention</a>
+  - <a>6.4 From `sm90` (Hopper) to `sm100` Blackwell</a>
+    - <a>6.4.1 Matrix Multiplication</a>
+    - <a>6.4.2 Attention</a>
+  - <a>6.3 Tensor Compiler</a>
+  - <a>6.4 Tensor Runtime</a>
 
 </div>
 
@@ -347,7 +347,7 @@ Put shortly, software 2.0 is built by programming continuous mathematics on high
   - [1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
   - [1.1.3 The Joint and Marginal with Tensor Broadcasting](#113-the-joint-and-marginal-with-tensor-broadcasting)
   - [1.1.4 The Inference of Conditional with Chain Rule and Independance](#114-the-inference-of-conditional-with-chain-rule-and-independance)
-  - [1.1.5 Summary and Further Reading](#115-summary-and-further-reading)
+  - [1.1.5 History, Summary, and Further Reading](#115-history-summary-and-further-reading)
 
 </div>
 
@@ -762,7 +762,7 @@ Transliterating this to <img class="icon" src="./assets/borscht.webp" alt="" sty
 
 #### 1.1.4 The Inference of Conditional with Chain Rule and Independance
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.1.5 $\rightarrow$](#115-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.1.5 $\rightarrow$](#115-history-summary-and-further-reading)</small>
 
 After generalizing the notion of a distribution into a joint distribution, and recovering marginals from said joint, we are now finally ready to backtrack to refining the notion of the conditional.
 $p_{\cin{W_1}, \cout{W_2}}(\cin{\text{to}}, \cout{\text{meet}})=\frac{0.16}{0.2}=0.8$.
@@ -807,7 +807,7 @@ More generally,
 
 {{#nb 1.2_bigram_borscht.ipynb:12}}
 
-#### 1.1.5 Summary and Further Reading
+#### 1.1.5 History, Summary, and Further Reading
 
 <small class="secnav">[$\leftarrow$ Chapter 1.1.4](#114-the-inference-of-conditional-with-chain-rule-and-independance) [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
 
@@ -848,7 +848,7 @@ understand how intelligence is both prediction and compression using two sides o
   - [1.2.1 The Estimation of Software 2.0](#121-the-estimation-of-software-20)
   - [1.2.2 Estimating the Counts of Markov Biased Conditionals](#122-estimating-the-counts-of-markov-biased-conditionals)
   - [1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20)
-  - [1.2.4 Summary and Further Reading](#124-summary-and-further-reading)
+  - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
 
 </div>
 
@@ -1128,7 +1128,7 @@ $$
 </div>
 
 #### 1.2.3 The Scoring of Software 2.0
-<small class="secnav">[$\leftarrow$ Chapter 1.2.2](#122-estimating-the-counts-of-markov-biased-conditionals) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [Chapter 1.2.4 $\rightarrow$](#124-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.2.2](#122-estimating-the-counts-of-markov-biased-conditionals) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [Chapter 1.2.4 $\rightarrow$](#124-history-summary-and-further-reading)</small>
 
 <div class="dropcap">
 
@@ -1289,7 +1289,7 @@ Previously we've mentioned that throughout our journey, we will incrementally ex
 Now we know precisely what we mean by "better" — **minimizing surprise, which is the measure of compression!**
 
 
-#### 1.2.4 Summary and Further Reading
+#### 1.2.4 History, Summary, and Further Reading
 
 <small class="secnav">[$\leftarrow$ Chapter 1.2.3](#123-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [Chapter 1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
 
@@ -1337,9 +1337,9 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
   - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
   - [1.3.3 The Scoring of Software 2.0](#133-the-scoring-of-software-20)
   - [1.3.4 The Optimization of Scores in Software 2.0](#134-the-optimization-of-scores-in-software-20)
-  - [1.3.5 Accelerating Linear System Solving]()
+  - [1.3.5 Accelerating Linear System Solving](#135-accelerating-linear-system-solving)
   - [1.3.6 Evaluation with Bias Variance Tradeoff]()
-  - [1.3.7 Summary and Further Reading]()
+  - [1.3.7 History, Summary, and Further Reading](#137-history-summary-and-further-reading)
 
 </div>
 
@@ -1941,7 +1941,7 @@ where $\hat{y}:= g_{\theta}(\mathbf{x}) = \cparam{\mathbf{w}}^{\top}\cin{\mathbf
 Moreover, we denote the *specific* input-output pair we are dealing with from the dataset
 $d:=\{(\cin{x^{(i)}},\cout{y^{(i)}})\}_{i=1}^{n}$.
 So, what should the per-example score $\ell$ map the expected output with the actual output to?
-In short, it's squared error or distance, and thus the overall-dataset score is **sum of squared errors**<span class="defnote">**sum of squared errors**</span>, which trivially transliterates to <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`. That is,
+In short, it's squared error or distance, and thus the overall-dataset score is **mean squared errors**<span class="defnote">**mean squared errors**</span>, which trivially transliterates to <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`. That is,
 
 <div class="dual">
 
@@ -1971,6 +1971,8 @@ $$
 
 </div>
 
+<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
+
 To understand *why*, let us follow a derivation from a set of probabilistic *assumptions*.
 Recall the *scoring* of the Ngram model in [Chapter 1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), namely, by it's ability to *minimize* the *perplexity*
 which was a function of *entropy* or the average *information*.
@@ -1999,6 +2001,8 @@ $$
 \end{alignedat}
 $$
 
+<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Modeling the Perceptron's noise as a random variable distributed according to a Gaussian is uniquely determined by the Central Limit Theorem!** <br style="clear: both;">
+
 Then, the log likelihood is:
 
 $$
@@ -2010,7 +2014,9 @@ $$
 \end{aligned}
 $$
 
-which turns out to be the sum of squared errors.
+which turns out to be the mean squared errors.
+
+<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The likelihood of the Perceptron with Gaussian-distributed noise *is* the mean squared error!** <br style="clear: both;">
 
 We have completed step one and two of the Design Recipe 2.0. That is, parameterizing the architecture and scoring the parameters.
 What is now left for us is to optimize the score
@@ -2050,110 +2056,32 @@ We are now ready for the final step <span class="okabe-red recipe-step">③</spa
 
 </div>
 
-$$
-\begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \underbrace{f_{\theta}(x)}_{\text{step one}} \\
-\underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
-\end{aligned}
-$$
-
-where
-$$
-\begin{aligned}
-f_{}: \R^d &\to \R \\
-   \cin{\mathbf{x}} &\mapsto \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}
-\end{aligned}
-$$
-
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | Continuous Random Variables | Lecture 9](https://www.youtube.com/watch?v=OFgBn4rQkqc&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=9&t=2528)*</span>
-
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | Normal Distribution | Lecture 10](https://www.youtube.com/watch?v=rpB_NNXiWlM&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=12)*</span>
-
-maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
-
-First, the distribution of $p(y|x^{(1)}, \dots, x^{(t)})$ must first be *specified* as a family of distributions $\mathcal{P}$ parameterized by a set of parameters $p$, followed by modeling $p$ itself as some parameterized function class $f_{\theta}(x)$
-
-$$
-\begin{aligned}
-p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})&=\overbrace{\mathcal{P}(p)}^{\text{step zero}} \\
-            &=\underbrace{\mathcal{P}(f_{\theta}(x))}_{\text{step one}}
-\end{aligned}
-$$
-
-
-Our choice for $\mathcal{P}$ is the
-**Gaussian**<span class="defnote">**gaussian**</span> distribution with a **mean**<span class="defnote">**mean**</span> $\mu$ and **variance**<span class="defnote">**variance**</span> $\sigma$ where $\mathcal{P}(p) := \operatorname{Nor}(\mu, \sigma)$.
-That is, we are *assuming* that the output words $y\in V$ are normally distributed conditioned on the input sentences $x \in V^{*}$.
-
-With **classification**<span class="defnote" data-refine="classificationfoo">**classification**</span> and **regression**<span class="defnote" data-refine="regressionbar">**regression**</span>
-we model the conditional with the **Bernouilli**<span class="defnote">**bernouilli**</span> and **Gaussian**<span class="defnote">**gaussian**</span> distribution's respectively with $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})=\operatorname{Ber}(p)$<span class="sidenote-number"></span><span class="sidenote">*The $p$ denotes a parameter for a probability, not a probability $p(x)$ in of itself*</span> and $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})=\operatorname{Nor}(\mu, \sigma)$.
-Regardless of whether we're targeting qualitative or quantitative outputs,
-with deep learning, $f_{\theta}(x)$ is
-often a neural network parameterized by **weights**<span class="defnote">**weights**</span> and **biases**<span class="defnote">**biases**</span>
-such that $\theta:=\{w, b\}$.
-
-<img class="bernouilli_logreg" src="./assets/bernoulli_logreg.webp" alt="" style="display: block; margin: 0 auto;">
-
-*Figure 1.1.3.1*
-
-So, after the model *family or class* has been *specified* via parameterization, a *specific* model is *implemented* or *instantiated* by continuing to [*score*](#score) the quality of the output with the [*likelihood*](#likelihood) (TODO) but rather as a function of parameters and moreover, **optimizing**<span class="defnote">**optimization**</span> said scoring function $\ell(\hat{y}, y)$ and denoted by $\argmin$. This process is referred to as **parameter estimation**<span class="defnote">**parameter estimation**</span>, or more specifically, **maximum likelihood estimation**<span class="defnote">**maximum likelihood estimation (MLE)**</span>
-
 <div class="dual">
 
 $$
 \begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ f_{\theta}(x) \\
+&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \underbrace{g_{\theta}(x)}_{\text{step one}} \\
 \underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
 \end{aligned}
 $$
 
-<img class="losscurve" src="./assets/losscurve.webp" alt="" style="display: block; margin: 0 auto;">
+<div>
 
-*Figure 1.1.3.2*
+- [x] *parameterize* the architecture with $g_{\theta}$
+- [x] *score* parameters with $\ell(\hat{y}, y)$
+- [ ] *optimize* the score with $\argmin \mathscr{L}(\theta)$
 
 </div>
 
-we model $f_{\theta}$ and $\mathscr{L}(\theta)$ with linear regression
-in [1.3.2 The Parameterized Estimation of Software 2.0](#132-the-parameterized-estimation-of-software-20)
-and we implement $\argmin$ by solving a linear system of equations in [1.3.4 The Optimization of Scores in Software 2.0](#134-the-optimization-of-scores-in-software-20).
+</div>
 
-and in 1.4 $f_\theta(x):= \sigma(\mathbf{w}^{\top}{x})$.
-$$
-\begin{aligned}
-p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})&=\overbrace{\operatorname{Ber}(p)}^{\text{step zero}} \\
-            &=\operatorname{Ber}(\underbrace{f_{\theta}(x)}_{\text{step one}})
-\end{aligned}
-$$
-
-$$
-\argmin \mathscr{L}(\theta)
-$$
+First, batch to $X\mathbf{w}$=$\mathbf{y}$.
+Then, min $\|\mathbf{y}-X\mathbf{w}\|$
 
 baz
 - least squares lost per $x$ $\mathscr{L}(\mathbf{w}) := \sum\limits_{i=1}^{n}(y^{(i)} - \mathbf{w}^{\top}{\mathbf{x}}^{(i)})^2$
-  - when d=1, this is finding the line of best fit? (with bias)
-  - but then we use the line of best fit as a discriminator with $g$
-- is a linear system on $X\mathbf{w}$=$\mathbf{y}$
-- min $\|\mathbf{y}-X\mathbf{w}\|$
 
 maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
-
-**relative frequency estimate**<span class="defnote">**relative frequency estimate**</span>
-**maximum likelihood estimate**<span class="defnote">**maximum likelihood estimate**</span>
-**unbiased estimator**<span class="defnote">**unbiased estimator**</span>
-
-<div class="full-bleed">
-<div class="dual">
-
-<img class="neuron_linreg" src="./assets/neuron_linreg.webp" alt="" style="display: block; margin: 0 auto;">
-<img class="msebowl" src="./assets/msebowl.webp" alt="" style="display: block; margin: 0 auto;">
-
-</div>
-</div>
-
-<div class="full-bleed">
-<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/q7seckj1hwM?si=2GgI98teybAa9C2W" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
 
 
 #### 1.3.5 Accelerating Linear System Solving
@@ -2162,7 +2090,7 @@ maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xm
 
 
 #### 1.3.6 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ Chapter 1.3.5](#135-accelerating-linear-system-solving) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.7 $\rightarrow$](#137-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.5](#135-accelerating-linear-system-solving) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
 
 <!-- <div class="video-row">
 
@@ -2198,7 +2126,7 @@ maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xm
 </div> -->
 
 
-#### 1.3.7 Summary and Further Reading
+#### 1.3.7 History, Summary, and Further Reading
 
 <small class="secnav">[$\leftarrow$ Chapter 1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.4 $\rightarrow$](#14-perceptron-redux)</small>
 
