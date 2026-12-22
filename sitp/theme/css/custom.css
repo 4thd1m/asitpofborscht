@@ -2390,12 +2390,15 @@ html.ayu img.venn_disjoint {
    though, only the blue is legible as text — the palette is tuned for fills,
    and orange/green/purple land at 2.3:1, 3.4:1 and 3.1:1 — so the light values
    are those three darkened (0.8x, 0.85x, 0.8x) to a uniform ~4.3:1. KaTeX
-   inherits `color`, so inline math is keyed along with the prose around it. */
+   inherits `color`, so inline math is keyed along with the prose around it.
+   Vermillion (red) keys the design recipe's step numbers rather than a figure;
+   at 3.9:1 on white it's darkened (0.9x) the same way. */
 :root {
   --okabe-orange: #b87f00;
   --okabe-blue: #0072b2;
   --okabe-green: #008662;
   --okabe-purple: #a36186;
+  --okabe-red: #c05500;
 }
 
 html.coal,
@@ -2405,6 +2408,7 @@ html.ayu {
   --okabe-blue: #56b4e9;
   --okabe-green: #35c79a;
   --okabe-purple: #e4a0c8;
+  --okabe-red: #d55e00;
 }
 
 /* Color key off (the menu-bar droplet, wired in custom.js): remapping the
@@ -2417,6 +2421,7 @@ html[data-colorkey="off"] {
   --okabe-blue: inherit;
   --okabe-green: inherit;
   --okabe-purple: inherit;
+  --okabe-red: inherit;
 }
 
 .okabe-orange {
@@ -2433,6 +2438,19 @@ html[data-colorkey="off"] {
 
 .okabe-purple {
   color: var(--okabe-purple);
+}
+
+.okabe-red {
+  color: var(--okabe-red);
+}
+
+/* The design recipe's circled step numbers (①②③). New Computer Modern draws
+   the circle around a digit-width box: the glyph advances 0.5em, but its ink
+   runs from -0.264em to 0.78em, overhanging 0.26em on the left and 0.28em on
+   the right — nearly all of a 0.333em word space on each side, so "Step ① of"
+   set as "Step①of". The margin gives the overhang back. */
+.recipe-step {
+  margin-inline: 0.28em;
 }
 
 /* Circles drawn around symbols in math to point at them, in the color key's

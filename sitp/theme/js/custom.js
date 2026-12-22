@@ -1099,8 +1099,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // A paragraph that is nothing but one link is navigation, not prose: every
     // section heading in this book is followed by a "↩ Table of Contents" line,
-    // and quoting that back at the reader says nothing about the section.
+    // and quoting that back at the reader says nothing about the section. The
+    // same goes for a paragraph that is nothing but a `small.secnav` (the
+    // "← prev ↑ Table of Contents next →" line), which carries three links.
     function isNav(n) {
+      var only = n.children.length === 1 ? n.firstElementChild : null;
+      if (only && only.matches("small.secnav") && text(n) === text(only)) return true;
       var links = n.querySelectorAll("a");
       return links.length === 1 && text(n) === text(links[0]);
     }
@@ -1261,11 +1265,11 @@ document.addEventListener("DOMContentLoaded", function () {
           // two things opening under one pointer is one too many.
           var cli = a.closest(".toc li");
           if (cli && panelled(cli)) return;
-          // The "↩ Table of Contents" line under every heading is a step the
+          // The nav line under every heading ("← prev ↑ Table of Contents
+          // next →", or an older lone "↩ Table of Contents") is a step the
           // reader is already taking — whether it goes to the contents list
           // itself (where the card would quote a list of links back at them) or
-          // up to the section's own heading. A paragraph that is nothing but one
-          // link is that back-link and, in this book, only ever that.
+          // to a neighbouring section's heading. `isNav` recognizes both.
           var p = a.closest("p");
           if (p && isNav(p)) return;
           var t = w.id && !w.cross ? document.getElementById(w.id) : null;
