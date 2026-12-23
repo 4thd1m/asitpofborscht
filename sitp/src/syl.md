@@ -32,7 +32,7 @@ In week 1, you will be gently introduced to language modeling with the bigram mo
 using the stochastic and infinitely continuous software 2.0 programming language <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;"> `borscht.Tensor`. You will need to watch one lecture, read two chapters, and write one lab.
 
 - Watch [▶️ Lecture 1: Hello Tensor]()
-- Read [📖 Chapter 1.1 From Certain to Uncertain Knowledge](./book.md#11-from-certain-to-uncertain-knowledge)
+- Read [📖 Chapter 1.1 From Deterministic to Stochastic Logic](./book.md#11-from-deterministic-to-stochastic-logic)
 - Read [📖 Chapter 1.2 Next Token Prediction is Classification and Compression](./book.md#12-next-token-prediction-is-classification-and-compression)
 - Write [✍️ Lab 1. Elements of Tensors]()
 

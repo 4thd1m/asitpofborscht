@@ -118,7 +118,7 @@ Down the rabbit hole we go.<br>
 
 - [0. From Software 1.0 to Software 2.0](#0-from-software-10-to-software-20)
 - [1. Sequence Learning with Single-Layer Networks](#1-sequence-learning-with-single-layer-networks)
-  - [1.1 From Certain to Uncertain Knowledge](#11-from-certain-to-uncertain-knowledge)
+  - [1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic)
     - [1.1.1 From Variables to Random Variables](#111-from-variables-to-random-variables)
     - [1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
     - [1.1.3 The Joint and Marginal with Tensor Broadcasting](#113-the-joint-and-marginal-with-tensor-broadcasting)
@@ -132,12 +132,13 @@ Down the rabbit hole we go.<br>
   - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
     - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
     - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
-    - [1.3.3 The Scoring of Software 2.0](#133-the-scoring-of-software-20)
-    - [1.3.4 The Optimization of Scores in Software 2.0](#134-the-optimization-of-scores-in-software-20)
-    - [1.3.5 Accelerating Linear System Solving]()
-    - [1.3.6 Evaluation with Bias Variance Tradeoff]()
-    - [1.3.7 History, Summary, and Further Reading]()
-  - [1.4 Perceptron Redux](#14-perceptron-redux)
+    - [1.3.3 Linear Algebra as Array Programming](#133-linear-algebra-as-array-programming)
+    - [1.3.4 The Scoring of Software 2.0](#134-the-scoring-of-software-20)
+    - [1.3.5 The Optimization of Scores in Software 2.0](#135-the-optimization-of-scores-in-software-20)
+    - [1.3.6 Accelerating Linear System Solving]()
+    - [1.3.7 Evaluation with Bias Variance Tradeoff]()
+    - [1.3.8 History, Summary, and Further Reading]()
+  - [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
     - [1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models)
     - [1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models)
 - [Intermezzo One: The Language of Continuous  Mathematics](#intermezzo-one-the-language-of-dimension-and-stochasticity)
@@ -335,14 +336,14 @@ Put shortly, software 2.0 is built by programming continuous mathematics on high
 
 > In which we transition from the deterministic and discretely finite software 1.0 of the symbolists to the stochastic and infinitely continuous software 2.0 of the connectionists, effectively rediscovering the pre-history of deep learning spanning from 1948 to 2003. We train our first language models using the deep learning framework <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`. In [Chapter 2](#2-the-parallelized-multidimensional-array), we will implement <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` itself. 
 
-### 1.1 From Certain to Uncertain Knowledge
+### 1.1 From Deterministic to Stochastic Logic
 <small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
 
 > <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we have our first encounter with language modeling via <span class="smallcaps">GPT-2</span>'s next-token prediction, and the primary elements of probability theory used — random variables, their distributions which are represented with their computational counterpart of the multidimensional array — define the conditional as the joint over the marginal using <span class="mod">Tensor</span> reductions and broadcasting, followed by deriving the chain rule. <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`. <br style="clear: both;">
 
 <div class="toc">
 
-- [1.1 From Certain to Uncertain Knowledge](#11-from-certain-to-uncertain-knowledge)
+- [1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic)
   - [1.1.1 From Variables to Random Variables](#111-from-variables-to-random-variables)
   - [1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
   - [1.1.3 The Joint and Marginal with Tensor Broadcasting](#113-the-joint-and-marginal-with-tensor-broadcasting)
@@ -353,7 +354,7 @@ Put shortly, software 2.0 is built by programming continuous mathematics on high
 
 #### 1.1.1 From Variables to Random Variables
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.1.2 $\rightarrow$](#112-probability-as-array-programming)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.2 $\rightarrow$](#112-probability-as-array-programming)</small>
 
 <div class="gpt2-widget" style="
   font-family: var(--mono-font, 'Source Code Pro', monospace);
@@ -494,7 +495,7 @@ as opposed to a **continuous random variable** with a **probability density func
 
 #### 1.1.2 Probability as Array Programming
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.1](#111-from-variables-to-random-variables) [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.1.3 $\rightarrow$](#113-the-joint-and-marginal-with-tensor-broadcasting)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.1.1](#111-from-variables-to-random-variables) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.3 $\rightarrow$](#113-the-joint-and-marginal-with-tensor-broadcasting)</small>
 
 <div  class="dropcap">
 
@@ -621,7 +622,7 @@ In some sense that's all there is to large language models.
 
 #### 1.1.3 The Joint and Marginal with Tensor Broadcasting
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.2](#112-probability-as-array-programming) [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.1.4 $\rightarrow$](#114-the-inference-of-conditional-with-chain-rule-and-independance)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.1.2](#112-probability-as-array-programming) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.4 $\rightarrow$](#114-the-inference-of-conditional-with-chain-rule-and-independance)</small>
 
 <div class="dropcap">
 
@@ -762,7 +763,7 @@ Transliterating this to <img class="icon" src="./assets/borscht.webp" alt="" sty
 
 #### 1.1.4 The Inference of Conditional with Chain Rule and Independance
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.1.5 $\rightarrow$](#115-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.5 $\rightarrow$](#115-history-summary-and-further-reading)</small>
 
 After generalizing the notion of a distribution into a joint distribution, and recovering marginals from said joint, we are now finally ready to backtrack to refining the notion of the conditional.
 $p_{\cin{W_1}, \cout{W_2}}(\cin{\text{to}}, \cout{\text{meet}})=\frac{0.16}{0.2}=0.8$.
@@ -809,7 +810,7 @@ More generally,
 
 #### 1.1.5 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.4](#114-the-inference-of-conditional-with-chain-rule-and-independance) [$\uparrow$ Table of Contents](#11-from-certain-to-uncertain-knowledge) [Chapter 1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.1.4](#114-the-inference-of-conditional-with-chain-rule-and-independance) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
 
 In summary,
 
@@ -834,7 +835,7 @@ We are now ready to transition from *evaluating* distributions with probability 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
 ### 1.2 Next Token Prediction is Classification and Compression
-<small class="secnav">[$\leftarrow$ Chapter 1.1](#11-from-certain-to-uncertain-knowledge) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.1](#11-from-deterministic-to-stochastic-logic) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
 
 > <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;">  In which we shift our perspective from coding deterministic variables with software 1.0 to recovering, inferring, or estimating random variables (and thus their distributions) with software 2.0; settle for good rather than perfect by implementing our first language model by counting [Ngram](https://en.wikipedia.org/wiki/Word_n-gram_language_model) conditionals with Markovian bias following Markov in 1913 and Shannon in 1948; evaluate such language model based on it's ability to compress;
 understand how intelligence is both prediction and compression using two sides of the same coin — probability theory and information theory; which all prepares us for [Chapter 1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data) where we modify both the method and architecture from counting ngrams to estimating the parameters of a perceptron, following McCullough and Pitts in 1943, and Rosenblatt in 1958. <br style="clear: both;">
@@ -879,7 +880,7 @@ are given data (in statistical jargon, observe samples) like the internet and wo
 namely a $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})$ like <span class="smallcaps">GPT-2</span>.
 Because distributions are functions, statistical estimation is also known as **function approximation**<span class="defnote">**function approximation**</span>.
 For large language models like <span class="smallcaps">GPT-2</span>, such a conditional is the probability of the next word given those that have already occured, provided by the user's prompt.
-In [Chapter 1.1 From Certain to Uncertain Knowledge](#11-from-certain-to-uncertain-knowledge),
+In [Chapter 1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic),
 we saw that with the input text `"Hello world, nice to meet"` as the history $\mathbf{x}$,
 <span class="smallcaps">GPT-2</span> produces a conditional distribution with a <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor` of `.shape` `(V,)` which corresponds to a vector with support in $\reals^{|V|}$
 — since we are only taking the top 10 most likely words though, `.shape` is `(10,)` with support in $\reals^{10}$.
@@ -1326,7 +1327,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
 ### 1.3 From Discrete to Dimensional Data
-<small class="secnav">[$\leftarrow$ Chapter 1.2](#12-next-token-prediction-is-classification-and-compression) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.4 $\rightarrow$](#14-perceptron-redux)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.2](#12-next-token-prediction-is-classification-and-compression) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
 > <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 140px; margin: 0 0 -6px 0;"> In which we transition from counting non-parametric histograms to optimizing biologically inspired parametric perceptrons (corresponding to a single layer network of weights and biases) following [McCullough and Pitts in 1943](https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity), and implemented on am IBM 704 by [Rosenblatt in 1958](https://en.wikipedia.org/wiki/Perceptron) by maximizing the likelihood of Gaussian-distributed data which provides the mean squared error loss; expand our notion of the <span class="mod">Vector</span> (that is a <span class="mod">Tensor</span><sup>1</sup>) from the computer science perspective as a list of numbers to the geometric perspective as a point or coordinate in some basis; batch the evaluation of the perceptron over the entire data set with a <span class="mod">Matrix</span> <span class="mod">Vector</span> multiplication where the matrix is viewed as a matrix of data rather than a matrix applying a linear transform; and overall understanding the three step differentiable programming process of specifying a parameterized architecture; scoring it's parameters with a loss function, and optimizing such loss will carry us throughout the book;
 
@@ -1335,11 +1336,12 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
   - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
   - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
-  - [1.3.3 The Scoring of Software 2.0](#133-the-scoring-of-software-20)
-  - [1.3.4 The Optimization of Scores in Software 2.0](#134-the-optimization-of-scores-in-software-20)
-  - [1.3.5 Accelerating Linear System Solving](#135-accelerating-linear-system-solving)
-  - [1.3.6 Evaluation with Bias Variance Tradeoff]()
-  - [1.3.7 History, Summary, and Further Reading](#137-history-summary-and-further-reading)
+  - [1.3.3 Linear Algebra as Array Programming](#133-linear-algebra-as-array-programming)
+  - [1.3.4 The Scoring of Software 2.0](#134-the-scoring-of-software-20)
+  - [1.3.5 The Optimization of Scores in Software 2.0](#135-the-optimization-of-scores-in-software-20)
+  - [1.3.6 Accelerating Linear System Solving](#136-accelerating-linear-system-solving)
+  - [1.3.7 Evaluation with Bias Variance Tradeoff]()
+  - [1.3.8 History, Summary, and Further Reading](#138-history-summary-and-further-reading)
 
 </div>
 
@@ -1548,7 +1550,7 @@ finding better and better approximations of the function for the phenomena of in
 That is, artificial intelligence is closer to the aspiration of a science by requiring many **experiments**<span class="defnote">**experimental science**</span> and **theory**<span class="defnote">**theoretical science**</span> building.
 
 #### 1.3.2 Analytic Geometry as Array Programming
-<small class="secnav">[$\leftarrow$ Chapter 1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.3 $\rightarrow$](#133-the-scoring-of-software-20)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.3 $\rightarrow$](#133-linear-algebra-as-array-programming)</small>
 
 <div class="dropcap">
 
@@ -1806,21 +1808,7 @@ $$
 
 Before proving
 
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
-
 length(norm) = sqrt[angle(inner/dot product)]
-
-[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
-
-[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
-
-<div class="full-bleed">
-<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
 
 
 
@@ -1852,9 +1840,36 @@ we are ready to *find* a good weight vector.
 However, we are not done just yet.
 Let us understand the duality of the dot product.
 
-#### 1.3.3 The Scoring of Software 2.0
+#### 1.3.3 Linear Algebra as Array Programming
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.2](#132-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.4 $\rightarrow$](#134-the-optimization-of-scores-in-software-20)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.2](#132-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.4 $\rightarrow$](#134-the-scoring-of-software-20)</small>
+
+('26 dec 23 wed)
+- DEFINE ch 1.3.3 linear algebra as array programming
+  - will definite linear algebra 101
+  - duality of dot product.
+  - as a linear transformation (matrix vector multiplication)
+  - in order to introduce vocabulary necessary for solving linear system of equations (approximately minimizing lst squares reducing to exact solution normal equations) in 1.3.5
+  - column space. rank of a matrix. etc.
+
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
+
+[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
+
+[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
+
+<div class="full-bleed">
+<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
+
+
+#### 1.3.4 The Scoring of Software 2.0
+
+<small class="secnav">[$\leftarrow$ Chapter 1.3.3](#133-linear-algebra-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.5 $\rightarrow$](#135-the-optimization-of-scores-in-software-20)</small>
 
 <div class="dropcap">
 
@@ -2018,7 +2033,10 @@ which turns out to be the mean squared errors.
 
 <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The likelihood of the Perceptron with Gaussian-distributed noise *is* the mean squared error!** <br style="clear: both;">
 
-We have completed step one and two of the Design Recipe 2.0. That is, parameterizing the architecture and scoring the parameters.
+Also notice how these algebraic derivations do not have a corresponding numerical computations.
+We *could* use a symbolic computation system to verify our derivation,
+but this derivation was made for us to understand *why* we use the mean sqaured error loss.
+Now that we know why of step two, we can proceed to step three of the Design Recipe 2.0.
 What is now left for us is to optimize the score
 
 <div class="dual">
@@ -2040,9 +2058,9 @@ $$
 
 </div>
 
-#### 1.3.4 The Optimization of Scores in Software 2.0
+#### 1.3.5 The Optimization of Scores in Software 2.0
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.3](#133-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.5 $\rightarrow$](#135-accelerating-linear-system-solving)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.4](#134-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.6 $\rightarrow$](#136-accelerating-linear-system-solving)</small>
 
 <div class="dropcap">
 
@@ -2075,22 +2093,24 @@ $$
 
 </div>
 
-First, batch to $X\mathbf{w}$=$\mathbf{y}$.
-Then, min $\|\mathbf{y}-X\mathbf{w}\|$
-
-baz
-- least squares lost per $x$ $\mathscr{L}(\mathbf{w}) := \sum\limits_{i=1}^{n}(y^{(i)} - \mathbf{w}^{\top}{\mathbf{x}}^{(i)})^2$
+('26 dec 23 wed)
+- USE ch 1.3.5 optimization of scores in sw2.0
+  - so then we can use those notions in solving lienar system
+  - First, batch to $X\mathbf{w}$=$\mathbf{y}$.
+  - Then, min $\|\mathbf{y}-X\mathbf{w}\|$
+  - are the y's indices or similarity scores?
+  - least squares lost per $x$ $\mathscr{L}(\mathbf{w}) := \sum\limits_{i=1}^{n}(y^{(i)} - \mathbf{w}^{\top}{\mathbf{x}}^{(i)})^2$
 
 maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
 
 
-#### 1.3.5 Accelerating Linear System Solving
+#### 1.3.6 Accelerating Linear System Solving
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.4](#134-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.6 $\rightarrow$](#136-evaluation-with-bias-variance-tradeoff)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.5](#135-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.7 $\rightarrow$](#137-evaluation-with-bias-variance-tradeoff)</small>
 
 
-#### 1.3.6 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ Chapter 1.3.5](#135-accelerating-linear-system-solving) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
+#### 1.3.7 Evaluation with Bias Variance Tradeoff
+<small class="secnav">[$\leftarrow$ Chapter 1.3.6](#136-accelerating-linear-system-solving) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.8 $\rightarrow$](#138-history-summary-and-further-reading)</small>
 
 <!-- <div class="video-row">
 
@@ -2126,9 +2146,9 @@ maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xm
 </div> -->
 
 
-#### 1.3.7 History, Summary, and Further Reading
+#### 1.3.8 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.4 $\rightarrow$](#14-perceptron-redux)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.7](#137-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
 For more on the **discriminative perceptron** corresponding to **single layer networks**,
 see [Elements of Statistical Learning (Hastie et al. 2009)](https://hastie.su.domains/ElemStatLearn/) Chapter 3. Linear Methods for Regression, [Deep Learning (Goodfellow et al. 2016)]() Chapter 5. Machine Learning Basics, and [Deep Learning (Bishop 2023)]() Chapter 4. Single Layer Networks: Regression. For more of a reference-type of reading, see [Probabilistic Machine Learning (Murphy 2022)](https://probml.github.io/pml-book/book1.html) Chapter 11. Linear Regression, and [Mathematics for Machine Learning (Deisenroth et al., 2020)]() Chapter 9. Linear Regression.
@@ -2147,12 +2167,12 @@ we can jump to and [Intermezzo I.4 Probability Spaces and Distributions]().
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
-### 1.4 Perceptron Redux
+### 1.4 From Exact to Approximate Solutions
 <small class="secnav">[$\leftarrow$ Chapter 1.3](#13-from-discrete-to-dimensional-data) [$\uparrow$ Table of Contents](#table-of-contents) [Intermezzo One $\rightarrow$](#intermezzo-one-the-language-of-continuous-mathematics)</small>
 
 <div class="toc">
 
-- [1.4 Perceptron Redux](#14-perceptron-redux)
+- [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
   - [1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models)
   - [1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models)
 
@@ -2160,11 +2180,11 @@ we can jump to and [Intermezzo I.4 Probability Spaces and Distributions]().
 
 #### 1.4.1 Perceptron Redux with Discriminative Probabilistic Models
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#14-perceptron-redux) [Chapter 1.4.2 $\rightarrow$](#142-perceptron-redux-two-with-generative-probabilistic-models)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#14-from-exact-to-approximate-solutions) [Chapter 1.4.2 $\rightarrow$](#142-perceptron-redux-two-with-generative-probabilistic-models)</small>
 
 #### 1.4.2 Perceptron Redux Two with Generative Probabilistic Models
 
-<small class="secnav">[$\leftarrow$ Chapter 1.4.1](#141-perceptron-redux-with-discriminative-probabilistic-models) [$\uparrow$ Table of Contents](#14-perceptron-redux) <span></span></small>
+<small class="secnav">[$\leftarrow$ Chapter 1.4.1](#141-perceptron-redux-with-discriminative-probabilistic-models) [$\uparrow$ Table of Contents](#14-from-exact-to-approximate-solutions) <span></span></small>
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -2739,7 +2759,7 @@ by mapping events to the [0,1] number line (displayed in [Figure I.1]()), we cre
 So, starting with a sample space, we have to map outcomes to their state space with a random variable
 *before* we can evaluate their probabilities with a probability mass function, rather than evaluate them directly with a probability law.
 In other words, **the two types are not equivalent $p_X(x):\reals \to [0,1] \neq \mathbb{P}: \mathcal{F} \to [0,1]$**.
-For example, recall from [Chapter 1.1 From Certain to Uncertain Knowledge](#11-from-certain-to-uncertain-knowledge)
+For example, recall from [Chapter 1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic)
 <span class="smallcaps">GPT-2</span>'s <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.Tensor`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) output `probs` when passed the input string `"Hello world, nice to"`:
 
 ```python
@@ -4750,7 +4770,7 @@ First, we understand that language models such as [`nanogpt`](https://github.com
 are *evaluated* as next-token predictors $f: V^{*} \to V$ which although *decide* on a final classifying token $\mathbf{y} \in V$ for the given context $(\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_t)\in V^{*}$ (todo $V^{t}$?), have a step of *inference* by modeling language *stochastically* with a conditional random variable $Y|X_1,X_2,\dots,X_N$ endowed with a probability distribution $p_{Y|X_1,X_2,\dots,X_N}(\mathbf{y}|\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_t)$ where such distribution corresponds to an array $\mathbf{y} \in \reals^{V}$
 which can be represented by a <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.Tensor`](https://github.com/j4orz/borscht) with `.shape` of `(V)`.
 This was the first step in our transition from classical software 1.0 to the jazz of software 2.0,
-namely, by transitioning from *variables* to *random variables* in [Chapter 1.1 From Certain to Uncertain Knowledge](#11-from-certain-to-uncertain-knowledge).
+namely, by transitioning from *variables* to *random variables* in [Chapter 1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic).
 
 Second, we understanding that such language models probabilistically specified as autoregressive next-token predictors $f$ are *implemented* by estimating the parameterization of their functions with weights $\mathbf{w}$ and bias $b$ so that $f_{\theta}$ where $\theta:= \{\mathbf{w}, b\}$ is a function that takes in a one-hot vector $\mathbf{x}$ as input (expand, context?), evaluates the weighted sum with $\mathbf{w}$ which is the standard inner product of the dot product, and then either uses the dot product directly in the case of linear regression with [Chapter 1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
 or further composes the output with a squashing function $\sigma(\cdot)$
