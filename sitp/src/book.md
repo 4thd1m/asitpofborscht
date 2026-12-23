@@ -1846,11 +1846,12 @@ Let us understand the duality of the dot product.
 
 ('26 dec 23 wed)
 - DEFINE ch 1.3.3 linear algebra as array programming
+  - (also more geometry above?): length, distance, angle?
   - will definite linear algebra 101
   - duality of dot product.
   - as a linear transformation (matrix vector multiplication)
   - in order to introduce vocabulary necessary for solving linear system of equations (approximately minimizing lst squares reducing to exact solution normal equations) in 1.3.5
-  - column space. rank of a matrix. etc.
+  - column space. rank of a matrix. norm, etc.
 
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
@@ -1898,7 +1899,7 @@ $$
 
 where $\theta:=\{\mathbf{w}\}$.
 But currently our Perceptron produces random outputs.
-We *could* manually set the weight vector parameter to $(1,1)^{\top}$ based off visual inspection, however, this is clearly intractable in higher dimensional spaces in which we cannot easily see.
+We *could* manually set the weight vector parameter to $(1,-1)^{\top}$ based off visual inspection, however, this is clearly intractable in higher dimensional spaces in which we cannot easily see.
 For this, we need to move on to step two of Design Recipe 2.0, namely, scoring the quality or goodness of the Perceptron's weight vector $\cparam{\mathbf{w}}$.
 However, recall that the entire classifier from input space to output space $f: V^{*} \to V$
 had the following form:
@@ -1932,20 +1933,21 @@ $$
 </div>
 
 where the per-example score $\ell(y, \hat{y})$ is a function that maps the expected output and the actual output to a real number, and the overall-dataset score $\mathscr{L}$ is the function that maps the singular parameter $\theta$ to a real number, which we take to be the *average of the per-example score*.
-Since we have chosen to parameterize the architecture with a Perceptron, we have that $\hat{y}:=g_{\theta}(\mathbf{x})$ and so
+Since we have chosen to parameterize the architecture with a Perceptron with step one of the Design Recipe, we have
+that
 
 <div class="dual">
 
 $$
 \begin{aligned}
-\ell: \mathcal{Y} \times \mathcal{Y} &\to \R \\
+\ell: \overbrace{\R \times \R}^{\mathcal{Y} \times \mathcal{Y}} &\to \R \\
       (\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \square
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\mathscr{L}: \Theta &\to \R \\
+\mathscr{L}: \overbrace{\R^{d}}^{\Theta} &\to \R \\
       \cparam{\mathbf{w}} &\mapsto \frac{1}{n}\sum_{i=1}^{n} \ell\big(\cout{y^{(i)}}, \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)
 \end{aligned}
 $$
@@ -1958,27 +1960,15 @@ $d:=\{(\cin{x^{(i)}},\cout{y^{(i)}})\}_{i=1}^{n}$.
 So, what should the per-example score $\ell$ map the expected output with the actual output to?
 In short, it's squared error or distance, and thus the overall-dataset score is **mean squared errors**<span class="defnote">**mean squared errors**</span>, which trivially transliterates to <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`. That is,
 
-<div class="dual">
+<div class="dual dual-gutter">
 
 $$
 \begin{aligned}
-\ell: \mathcal{Y} \times \mathcal{Y} &\to \R \\
-(\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2 \\
-\end{aligned}
-$$
-
-{{#nb 1.3_perceptron_borscht.ipynb:ell}}
-
-</div>
-
-<div class="dual">
-
-$$
-\begin{aligned}
-
-\mathscr{L}: \Theta &\to \R \\
-      \cparam{\mathbf{w}} &\mapsto \frac{1}{n}\sum_{i=1}^{n} \ell\big(\cout{y^{(i)}}, \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big) \\
-                          &\mapsto \frac{1}{n}\sum_{i=1}^{n} \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2
+\ell: \R \times \R &\to \R \\
+(\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2 \\[1.5em]
+\mathscr{L}: \R^{d} &\to \R \\
+\cparam{\mathbf{w}} &\mapsto \frac{1}{n}\sum_{i=1}^{n} \ell\big(\cout{y^{(i)}}, \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big) \\
+&\mapsto \frac{1}{n}\sum_{i=1}^{n} \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2
 \end{aligned}
 $$
 
@@ -1986,9 +1976,86 @@ $$
 
 </div>
 
+Before we understand *why* per-exmaple squared error and thus mean squared error for the entire data,
+let us first understand *what* step two of the Design Recipe is even doing in the first place.
+Consider Interactive Figure 1.3.4.1:
+
+<div class="gdot" data-h1="york" data-h2="york">
+<div class="gdot-grid">
+<div class="gdot-main">
+
+$$f: V \cin{\xrightarrow{I}} \mathbb{N} \cin{\xrightarrow{E}} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \cout{\xrightarrow{h}} \N \cout{\xrightarrow{I^{-1}}} V $$
+
+<div class="gdot-inside">
+
+$$
+\begin{aligned}
+\htmlClass{gdot-row1}{g_{\theta}(\cin{\mathbf{x}^{(1)}})}
+&\htmlClass{gdot-row1}{{}= \htmlClass{gdot-ex1}{\cin{\underbrace{\begin{bmatrix} 1 \\ 0 \end{bmatrix}}_{\texttt{new}}}} \cfun{\cdot}
+\cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}}
+= \cout{\htmlClass{gdot-z1}{1.00}} \cout{\xrightarrow{h}}
+\htmlClass{gdot-ey1}{\cout{\htmlClass{gdot-h1y}{\underbrace{1}_{\texttt{york}}}\htmlClass{gdot-h1n}{\underbrace{0}_{\texttt{new}}}}} \;
+\htmlClass{gdot-ok1}{\htmlClass{mark-good}{\checkmark}}\htmlClass{gdot-bad1}{\htmlClass{mark-bad}{\boldsymbol{\times}}}
+\htmlClass{gdot-fix1}{\;\cout{(\underbrace{1}_{\texttt{york}})}}} \\[1em]
+\htmlClass{gdot-row2}{g_{\theta}(\cin{\mathbf{x}^{(2)}})}
+&\htmlClass{gdot-row2}{{}= \htmlClass{gdot-ex2}{\cin{\underbrace{\begin{bmatrix} 0 \\ 1 \end{bmatrix}}_{\texttt{york}}}} \cfun{\cdot}
+\cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}}
+= \cout{\htmlClass{gdot-z2}{1.00}} \cout{\xrightarrow{h}}
+\htmlClass{gdot-ey2}{\cout{\htmlClass{gdot-h2y}{\underbrace{1}_{\texttt{york}}}\htmlClass{gdot-h2n}{\underbrace{0}_{\texttt{new}}}}} \;
+\htmlClass{gdot-ok2}{\htmlClass{mark-good}{\checkmark}}\htmlClass{gdot-bad2}{\htmlClass{mark-bad}{\boldsymbol{\times}}}
+\htmlClass{gdot-fix2}{\;\cout{(\underbrace{0}_{\texttt{new}})}}}
+\end{aligned}
+$$
+
+</div>
+</div>
+<div class="gdot-fig gdot-xfig"><noscript><img class="discriminant_weight_bad" src="./assets/discriminant_weight_bad.webp" alt="" style="height: 256px;"></noscript></div>
+<div class="gdot-ctl"></div>
+<div class="gdot-data">
+
+$$
+d = \Bigl\{ \htmlClass{gdot-d1}{\bigl(\htmlClass{gdot-dx1}{\cin{\underbrace{(1, 0)^{\top}}_{\mathstrut\texttt{new}}}},\, \htmlClass{gdot-dy1}{\cout{\underbrace{\mathstrut {+1}}_{\mathstrut\texttt{york}}}}\bigr)},\;
+\htmlClass{gdot-d2}{\bigl(\htmlClass{gdot-dx2}{\cin{\underbrace{(0, 1)^{\top}}_{\mathstrut\texttt{york}}}},\, \htmlClass{gdot-dy2}{\cout{\underbrace{\mathstrut {-1}}_{\mathstrut\texttt{new}}}}\bigr)} \Bigr\}
+$$
+
+</div>
+<div class="gdot-note">
+
+From the first step of the Design Recipe we know parameterizing the architecture with a Perceptron evaluates the similarity between the ont-hot input vectors and the parameter weight vector with the dot product. Because the input and output pair $(\cin{x^{(i)}},\cout{y^{(i)}})$ is *fixed*, the only value that *varies* is the *parameter* $\cparam{\mathbf{w}}$ — this is also why the loss is only a function of the parameters, *not* the data.
+
+With the second step of the Design recipe which measures the quality of the parameters with a scoring function, a loss space *on* the parameter space is constructed. Notice how varying $\cparam{\mathbf{w}}$ also changes the *loss*.
+
+</div>
+<div class="gdot-lossbox">
+
+$$
+\begin{aligned}
+\mathscr{L}(\cparam{\mathbf{w}})
+&= \tfrac{1}{2}\Bigl[\htmlClass{gdot-t1}{\bigl(\htmlClass{gdot-ly1}{\cout{y^{(1)}}} - \cparam{\mathbf{w}}^{\top}\htmlClass{gdot-lx1}{\cin{\mathbf{x}^{(1)}}}\bigr)^2} + \htmlClass{gdot-t2}{\bigl(\htmlClass{gdot-ly2}{\cout{y^{(2)}}} - \cparam{\mathbf{w}}^{\top}\htmlClass{gdot-lx2}{\cin{\mathbf{x}^{(2)}}}\bigr)^2}\Bigr] \\
+&= \tfrac{1}{2}\Bigl[\htmlClass{gdot-t1}{\bigl(\cout{1} - \cparam{w_1}\bigr)^2} + \htmlClass{gdot-t2}{\bigl(\cout{-1} - \cparam{w_2}\bigr)^2}\Bigr] \\
+&= \tfrac{1}{2}\Bigl[\htmlClass{gdot-t1}{\bigl(\cout{1} - \cparam{\htmlClass{gdot-lw1}{1.00}}\bigr)^2} + \htmlClass{gdot-t2}{\bigl(\cout{-1} - \cparam{\htmlClass{gdot-lw2}{1.00}}\bigr)^2}\Bigr] \\
+&= \tfrac{1}{2}\bigl[\htmlClass{gdot-t1}{\htmlClass{gdot-l1}{0.00}} + \htmlClass{gdot-t2}{\htmlClass{gdot-l2}{4.00}}\bigr] = \cfun{\htmlClass{gdot-ltot}{2.00}}
+\end{aligned}
+$$
+
+</div>
+<div class="gdot-fig gdot-lfig"></div>
+</div>
+</div>
+<script type="module" src="assets/gdot/gdot-widget.js"></script>
+<small>Interactive Figure 1.3.4.1</small>
+
 <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
 
-To understand *why*, let us follow a derivation from a set of probabilistic *assumptions*.
+Moreover, the loss is minimized when the input's are successfully linearly separated.
+Said once again, we are able to find a suitable parameter based on visual inspection because the input space and parameter space are $\R^2$, but this becomes more difficult with $\R^3$, and intractable in higher dimensional spaces $\R^d$.
+For a systematic procedure, we will need to proceed to step three of the Design recipe.
+
+<img class="nabla" src="./assets/nabla.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The loss is minimized when the input's are succesffully linearly separated!** <br style="clear: both;">
+
+While we could go right on ahead to step three,
+before that, let us understand *why* we specifically use the mean squared error to score the parameter $\mathbf{w}$.
+We will follow a derivation from a set of probabilistic *assumptions*.
 Recall the *scoring* of the Ngram model in [Chapter 1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), namely, by it's ability to *minimize* the *perplexity*
 which was a function of *entropy* or the average *information*.
 To score the Perceptron as a discriminant function, we'd like to do something similar
@@ -2068,9 +2135,9 @@ Perceptrons, which consist of parameters *weights* and *biases* are the foundati
 Step <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
 We completed step one by selecting a Perceptron, producing a *similarity* score of one input vectors with parameterized weight vectors via *dot product*, and discriminating the output space with an Iverson bracket.
 Step <span class="okabe-red recipe-step">②</span> of the Design Recipe is to score the parameters.
-We completed stee two by using the *least squared loss*, which we derived from the *likelihood* of data
+We completed stee two by using the *mean squared loss*, which we derived from the *likelihood* of data
 by reintroducing stochasticity into the model with an *error* or *noise* term that was randomly distributed according to a *Gaussian* distribution.
-We are now ready for the final step <span class="okabe-red recipe-step">③</span> of the Design Recipe. That is, to *optimize* the score.
+We are now ready for the final step <span class="okabe-red recipe-step">③</span> of the Design Recipe. That is, to *optimize* the score. Since our score of the mean squared error is the negative log likelihood, finding the parameter that <span class="defnote">**minimization**</span>**minimizes** the score is equivalent to <span class="defnote">**maximum likelihood estimation**</span>**maximizing the likelihood**. We will <span class="defnote">**direct optimization**</span>**directly optimize** the loss by taking it's <span class="defnote">**derivative**</span>**derivative** which measures <span class="defnote">**sensitivity**</span>**sensitivity** or <span class="defnote">**rate of change**</span>**rate of change** and setting it to zero, and solving for $\mathbf{w}$.
 
 </div>
 

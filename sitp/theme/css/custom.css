@@ -4528,3 +4528,641 @@ html.ayu .dsx {
     display: none;
   }
 }
+/* --------------------------------------------------------------------------
+   g_θ pulled out of the Perceptron, and the loss of its w (Interactive
+   Figure 1.3.4.1, src/book.md), built by src/assets/gdot/gdot-widget.js into
+   a <div class="gdot">. Down the left: the pipeline's display math with,
+   below it, a panel of g's two evaluations; one set of controls for w; and
+   𝓛(w) worked through in a panel of its own. On the right, each plot beside
+   the math it draws, and the dataset between them, beside the controls: the
+   plane of Figure 1.3.2.3, redrawn live, beside g, and the loss over the (w₁, w₂) plane, banded light at the bottom of the
+   bowl to deep green up its sides (𝓛's color, as in its panel), its level sets dashed like those of the
+   book's 3D bowl, beside 𝓛. Where the math no longer fits beside a plot
+   (a container query, since the sidebar changes the width), it stacks into
+   one column, each plot under its own math.
+
+   The callout from g_θ's circle to the panel is in the color key like the
+   circle it grows out of (blue domain, orange codomain), so the droplet turns
+   both off together. The plots, like the PNG they replace and like `.dsx`,
+   declare their own hexes and keep their colors either way.
+   -------------------------------------------------------------------------- */
+.gdot {
+  --gdot-x: #0072b2;
+  --gdot-w: #cc79a7;
+  --gdot-w-ink: #a36186;
+  --gdot-y-ink: #8f6400;
+  --gdot-r1: #f6dfab;
+  --gdot-r2: #fcf6ea;
+  --gdot-ink: var(--fg);
+  --gdot-axis: color-mix(in srgb, var(--fg) 48%, transparent);
+  --gdot-lo: #f4fbf8;
+  --gdot-hi: #6cc8a8;
+  --gdot-level: color-mix(in srgb, #008662 75%, transparent);
+  --gdot-l-ink: #006b4f;
+  container-type: inline-size;
+  margin: 1.5rem 0 0.4rem;
+}
+
+html.coal .gdot,
+html.navy .gdot,
+html.ayu .gdot {
+  --gdot-x: #56b4e9;
+  --gdot-w: #e4a0c8;
+  --gdot-w-ink: #e4a0c8;
+  --gdot-y-ink: #e9b949;
+  --gdot-r1: #5a4416;
+  --gdot-r2: #2e2518;
+  --gdot-lo: #12201b;
+  --gdot-hi: #23866a;
+  --gdot-level: color-mix(in srgb, #35c79a 70%, transparent);
+  --gdot-l-ink: #6fdcb7;
+}
+
+/* Two columns, the plots in the right one; the controls sit between g and 𝓛,
+   and the dataset beside them, under the input plane, between the two things
+   it feeds (hovering an example links it to both), so each plot is centered on
+   its own math in its row. An optional .gdot-note, prose right under the
+   controls, spans both columns between the two halves. The math's column never goes below 𝓛's widest line (the sum
+   written out, about 40rem, plus its panel's padding); the plot gives way
+   instead, down to 26rem, below which the two stack. */
+.gdot-grid {
+  display: grid;
+  grid-template-columns: minmax(43rem, 1fr) minmax(0, 30rem);
+  grid-template-areas:
+    "g     xplot"
+    "ctl   data"
+    "note  note"
+    "loss  lplot";
+  gap: 0.8rem 2rem;
+  align-items: center;
+}
+
+.gdot-data {
+  grid-area: data;
+}
+
+.gdot-main {
+  grid-area: g;
+}
+
+.gdot-xfig {
+  grid-area: xplot;
+}
+
+.gdot-ctl {
+  grid-area: ctl;
+}
+
+.gdot-note {
+  grid-area: note;
+  position: relative; /* paints over the hover links that cross it */
+}
+
+.gdot-note > :first-child {
+  margin-top: 0;
+}
+
+.gdot-note > :last-child {
+  margin-bottom: 0;
+}
+
+.gdot-lossbox {
+  grid-area: loss;
+}
+
+.gdot-lfig {
+  grid-area: lplot;
+}
+
+.gdot-data > p {
+  margin: 0;
+}
+
+/* Beside the controls the dataset gets the plot's column, at most 30rem and
+   less as the figure narrows, where at full size (about 19em) it would not
+   fit: it shrinks to its cell's width instead, and is full size when stacked. */
+.gdot-data {
+  container-type: inline-size;
+}
+
+.gdot-data .katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: min(1em, 5.1cqi);
+}
+
+@container (width < 71rem) {
+  .gdot-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "g" "xplot" "ctl" "data" "note" "loss" "lplot";
+  }
+
+  .gdot-fig {
+    justify-self: center;
+    width: min(30rem, 100%);
+  }
+}
+
+/* The math is positioned so it paints over the callout, which is inserted as
+   the first child and spans the whole cell, and over the hover links that
+   follow it. */
+.gdot-main {
+  position: relative;
+  min-width: 0;
+}
+
+.gdot-main > :not(.gdot-callout, .gdot-links) {
+  position: relative;
+}
+
+.gdot-main > p:first-of-type .katex-display {
+  margin: 0.4em 0 0;
+}
+
+.gdot-callout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  /* the stops inherit this when the color key is off (see .gdot-stop-*) */
+  color: var(--fg);
+}
+
+.gdot-callout linearGradient {
+  stop-color: currentColor;
+}
+
+.gdot-stop-in {
+  stop-color: var(--okabe-blue);
+}
+
+.gdot-stop-out {
+  stop-color: var(--okabe-orange);
+}
+
+.gdot-callout-fill {
+  fill: var(--quote-bg);
+}
+
+.gdot-callout-edge {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* The lines from a hovered example in the dataset to its evaluation and to
+   its term of 𝓛 (see buildLinks), in the color key like the callout: blue from
+   x, orange from y, or the text color with the key off. Laid over the
+   callout's fill and under g's math, and free to leave .gdot-main for the
+   dataset and the loss. */
+.gdot-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--fg);
+  stroke: currentColor;
+  fill: currentColor;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.gdot-links.is-on {
+  opacity: 1;
+}
+
+.gdot-link {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+}
+
+.gdot-link-end {
+  stroke: none;
+}
+
+path.gdot-link-in {
+  stroke: var(--okabe-blue);
+}
+
+path.gdot-link-out {
+  stroke: var(--okabe-orange);
+}
+
+circle.gdot-link-in {
+  fill: var(--okabe-blue);
+}
+
+circle.gdot-link-out {
+  fill: var(--okabe-orange);
+}
+
+.gdot-inside {
+  margin-top: 2.6rem;
+  padding: 0.2rem 1.2rem 0.4rem;
+}
+
+.gdot-inside .katex-display {
+  margin: 0.6em 0 0.5em;
+  overflow-x: auto; /* a very narrow phone scrolls the sums, not the page */
+  overflow-y: hidden;
+}
+
+/* h's two possible outputs (the index [z > 0], 0 or 1, with its token
+   underbraced), and the ✓ or ✗ for each input, are both typeset; data-h1 / data-h2 (what h makes of new and of york) pick one. The target is
+   "new york new york": new should go to york, york to new. Without JS the
+   attributes stay as written in the markup, w = (1, 1). */
+.gdot[data-h1="york"] :is(.gdot-h1n, .gdot-bad1),
+.gdot[data-h1="new"] :is(.gdot-h1y, .gdot-ok1),
+.gdot[data-h2="york"] :is(.gdot-h2n, .gdot-ok2),
+.gdot[data-h2="new"] :is(.gdot-h2y, .gdot-bad2) {
+  display: none;
+}
+
+/* While an example is hovered (data-focus), the other dims, in the dataset,
+   in g's panel and in each line of 𝓛, and if h got the hovered one wrong its
+   correct label shows in parentheses. The label only
+   turns visible, never takes or gives up room, so the row does not shift
+   under the pointer. */
+.gdot :is(.gdot-d1, .gdot-d2, .gdot-row1, .gdot-row2, .gdot-t1, .gdot-t2) {
+  transition: opacity 0.15s;
+}
+
+.gdot[data-focus="1"] :is(.gdot-d2, .gdot-row2, .gdot-t2),
+.gdot[data-focus="2"] :is(.gdot-d1, .gdot-row1, .gdot-t1) {
+  opacity: 0.3;
+}
+
+.gdot :is(.gdot-fix1, .gdot-fix2) {
+  visibility: hidden;
+}
+
+.gdot[data-focus="1"][data-h1="new"] .gdot-fix1,
+.gdot[data-focus="2"][data-h2="york"] .gdot-fix2 {
+  visibility: visible;
+}
+
+.gdot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  font-size: 0.9em;
+}
+
+.gdot-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* A thin track in the text color and a w-colored thumb, in place of the
+   browser's own (heavy, and unthemed in the dark themes). */
+.gdot-slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12rem;
+  height: 1.6rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gdot-slider input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+}
+
+.gdot-slider input::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+}
+
+.gdot-slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gdot-w);
+}
+
+.gdot-slider input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gdot-w);
+}
+
+.gdot-slider input:focus-visible {
+  outline: 2px solid var(--gdot-w);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.gdot-wvar {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+  font-size: 1.15em;
+  color: var(--okabe-purple);
+}
+
+.gdot-wvar sub {
+  font-family: KaTeX_Main, serif;
+  font-style: normal;
+  font-size: 0.7em;
+}
+
+.gdot-wvar.gdot-bold {
+  font-weight: bold;
+}
+
+.gdot-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-basis: 100%;
+}
+
+.gdot-presets button {
+  font-family: KaTeX_Main, serif;
+  font-size: 1em;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 4px;
+  padding: 0.15rem 0.7rem;
+  cursor: pointer;
+}
+
+.gdot-presets button:hover {
+  border-color: var(--gdot-w);
+}
+
+.gdot-presets sup {
+  font-size: 0.7em;
+}
+
+.gdot-hint {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* The plot. Text is set in KaTeX's faces, which the page has already loaded
+   for its formulas, so the labels read as the matplotlib (usetex) original. */
+.gdot-fig {
+  min-width: 0;
+}
+
+.gdot-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.is-dragging :is(.gdot-plot, .gdot-handle) {
+  cursor: grabbing;
+}
+
+.gdot-r1 {
+  fill: var(--gdot-r1);
+}
+
+.gdot-r2 {
+  fill: var(--gdot-r2);
+}
+
+.gdot-axis line {
+  stroke: var(--gdot-axis);
+  stroke-width: 1.2;
+}
+
+.gdot-axis polygon {
+  fill: var(--gdot-axis);
+}
+
+.gdot-axlabel {
+  fill: var(--gdot-axis);
+  font-size: 14px;
+}
+
+.gdot-boundary {
+  stroke: var(--gdot-w);
+  stroke-width: 2.2;
+  stroke-dasharray: 7 5;
+}
+
+.gdot-point {
+  fill: var(--gdot-x);
+}
+
+.gdot-zlabel {
+  fill: var(--gdot-w-ink);
+  font-size: 12px;
+}
+
+.gdot-right {
+  fill: none;
+  stroke: var(--gdot-axis);
+  stroke-width: 1;
+}
+
+.gdot-ptlabel {
+  fill: var(--gdot-x);
+  font-size: 12px;
+}
+
+.gdot-region {
+  fill: var(--gdot-y-ink);
+  font-size: 12px;
+}
+
+.gdot-wshaft {
+  stroke: var(--gdot-w);
+  stroke-width: 2.4;
+}
+
+.gdot-whead {
+  fill: var(--gdot-w);
+}
+
+.gdot-wlabel {
+  fill: var(--gdot-w-ink);
+  font-size: 12px;
+}
+
+.gdot-handle {
+  fill: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.gdot-plot:hover .gdot-handle {
+  fill: color-mix(in srgb, var(--gdot-w) 14%, transparent);
+}
+
+.gdot-t-main {
+  font-family: KaTeX_Main, serif;
+}
+
+.gdot-t-math {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+}
+
+.gdot-t-bold {
+  font-family: KaTeX_Math, serif;
+  font-style: italic;
+  font-weight: bold;
+}
+
+.gdot-t-tt {
+  font-family: KaTeX_Typewriter, monospace;
+}
+
+.gdot-t-cal {
+  font-family: KaTeX_Caligraphic, serif;
+  font-size: 1.15em;
+}
+
+.gdot-t-sub {
+  font-family: KaTeX_Main, serif;
+  font-size: 0.7em;
+  baseline-shift: sub;
+}
+
+.gdot-t-sup {
+  font-family: KaTeX_Main, serif;
+  font-size: 0.7em;
+  baseline-shift: super;
+}
+
+/* 𝓛's panel: the same --quote-bg as g's, boxed by CSS since no callout
+   draws it. */
+.gdot-lossbox {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.2rem 1.2rem 1rem;
+  border-radius: 8px;
+  background: var(--quote-bg);
+}
+
+.gdot-lossbox .katex-display {
+  margin: 0.6em 0 0.5em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* The panels' widest lines (𝓛's sum written out, about 40rem at full size;
+   g's evaluations, about 35rem) are too wide for a phone, which sets them
+   smaller rather than scroll them, and on the narrowest the pipeline too. */
+@media (max-width: 520px) {
+  :is(.gdot-inside, .gdot-lossbox) .katex-display {
+    font-size: 0.8em;
+  }
+}
+
+@media (max-width: 380px) {
+  :is(.gdot-inside, .gdot-lossbox) .katex-display {
+    font-size: 0.72em;
+  }
+
+  .gdot-main > p:first-of-type .katex-display {
+    font-size: 0.9em;
+  }
+}
+
+/* A band's shade is set per element as --p, its depth up the bowl. */
+.gdot-band {
+  fill: color-mix(in oklab, var(--gdot-hi) var(--p), var(--gdot-lo));
+}
+
+.gdot-level {
+  fill: none;
+  stroke: var(--gdot-level);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+/* A ring's value sits on the ring, haloed in its band's shade so the dashes
+   stop short of it. */
+.gdot-level-label {
+  font-family: KaTeX_Main, serif;
+  font-size: 10px;
+  fill: var(--gdot-l-ink);
+  stroke: color-mix(in oklab, var(--gdot-hi) var(--p), var(--gdot-lo));
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+.gdot-waxis {
+  fill: var(--gdot-w-ink);
+}
+
+.gdot-what {
+  fill: var(--gdot-lo);
+  stroke: var(--gdot-w);
+  stroke-width: 1.6;
+}
+
+.gdot-whatlabel {
+  fill: var(--gdot-w-ink);
+  font-size: 13px;
+}
+
+.gdot-proj {
+  stroke: var(--gdot-w);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.gdot-lpoint {
+  fill: var(--gdot-w);
+}
+
+.gdot-readout {
+  fill: var(--fg);
+  font-size: 12px;
+}
+
+/* 𝓛's value, green like the bowl it is read off and like the final 𝓛 in the
+   panel (\cfun there, so that one follows the color key; this one, like the
+   rest of the plot, keeps its color). */
+.gdot-lval {
+  fill: var(--gdot-l-ink);
+}
+
+.gdot-t-scr {
+  font-family: KaTeX_Script, serif;
+}
+
+/* A circumflex set after its w and pulled back over it (KaTeX's \hat glyph
+   is drawn at accent height for a lowercase letter already). */
+.gdot-t-hat {
+  font-family: KaTeX_Main, serif;
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media print {
+  .gdot-controls {
+    display: none;
+  }
+}
