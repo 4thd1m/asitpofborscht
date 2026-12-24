@@ -40,7 +40,7 @@ in the sciences and humanities.
 Heeding OpenAI's call for AI to maximize human empowerment<span class="sidenote-number"></span><span class="sidenote">*See [(Altman and Brockman 2026)](https://openai.com/index/people-must-remain-in-control-of-the-future/?utm_source=chatgpt.com) and [(OpenAI 2026)](https://openai.com/index/human-oversight-of-ai-research/).*</span>,
 this textbook is a book with explanations, visualizations, and motivations hand-crafted for humans to stay in the loop, and understand the technology we call artificial intelligence.
 
-The sample efficiency and compression of human intelligence is still *better* than that of current artificial intelligence, and that this textbook will help you transition through this revolution better than using a large language model strictly by itself.
+The sample efficiency and compression of human intelligence is still *better*<span class="sidenote-number"></span><span class="sidenote">*For the sticklers, include evolution's pre-training in the comparison.*</span> than that of current artificial intelligence, and that this textbook will help you transition through this revolution better than using a large language model strictly by itself.
 The number of prompts you would have to figure out are worth asking and then digesting
 all of the textbook's content — which guides you from the mathematics of machine learning, to deep learning, and even deep learning systems — is, bluntly speaking, a lot.
 This is the textbook I wish I had just two years ago.
@@ -125,7 +125,7 @@ In other words, what is one possible pedagogical basis for the convex hull of ar
 <details>
 <summary>Click to read the behind the scenes cognitive science and education research driving the curriculum of the textbook. Otherwise, dive into the book!</summary>
 
-<div class="defnote defnote-embed"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I would fail this interview question</p>&mdash; difficultyang (@difficultyang) <a href="https://x.com/difficultyang/status/1978662834813694202?ref_src=twsrc%5Etfw">October 16, 2025</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
+<div class="defnote defnote-embed"><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I would fail this interview question</p>&mdash; difficultyang (@difficultyang) <a href="https://x.com/difficultyang/status/1978662834813694202?ref_src=twsrc%5Etfw">October 16, 2025</a></blockquote> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script> We would fail as well. Perhaps the person who can pass will use the semantic chasm presented in SITP as their basis.</div>
 
 <div class="dropcap">
 
@@ -166,6 +166,9 @@ Now that we understand *what* the goal of the textbook is, *how* do we achieve s
 1. Explicit Instruction
 2. Deep Structural Similarity
 3. Process for Performing Tasks
+
+- although it's impossible to completely orthogonalize the graph of concepts into a linear format, i've tried my best to topologically sort it.
+- one unifying thread of autoregressive language modeling intelligence -> energy toks/s flops/w
 
 **Evaluation**
 

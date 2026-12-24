@@ -135,22 +135,21 @@ Down the rabbit hole we go.<br>
     - [1.3.3 Linear Algebra as Array Programming](#133-linear-algebra-as-array-programming)
     - [1.3.4 The Scoring of Software 2.0](#134-the-scoring-of-software-20)
     - [1.3.5 The Optimization of Scores in Software 2.0](#135-the-optimization-of-scores-in-software-20)
-    - [1.3.6 Accelerating Linear System Solving]()
-    - [1.3.7 Evaluation with Bias Variance Tradeoff]()
-    - [1.3.8 History, Summary, and Further Reading]()
+    - [1.3.6 Evaluation with Bias Variance Tradeoff]()
+    - [1.3.7 History, Summary, and Further Reading]()
   - [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
     - [1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models)
     - [1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models)
 - [Intermezzo One: The Language of Continuous  Mathematics](#intermezzo-one-the-language-of-dimension-and-stochasticity)
-  - [I1.1 Real Functions and Approximations]()
+  - [I1.1 Real Functions and their Approximations]()
     - [I2.1 Sequences]()
     - [I2.2 Limits of Sequences]()
     - [I2.3 Derivatives as Limits and Operators]() <!-- limits of functions, linear operators -->
-  - [I1.2 Vector Spaces and Linear Transformations]()
+  - [I1.2 Vector Spaces and their Linear Transformations]()
     - [I1.2.1 Vector Spaces over Fields]()
     - [I1.2.2 Linear Combinations and Bases]()
     - [I1.2.3 Linear Maps and Matrices]()
-  - [I1.3 Probability Spaces and Distributions]()
+  - [I1.3 Probability Spaces and their Distributions]()
 - [2. The Parallelized Multidimensional Array](#2-the-parallelized-multidimensional-array)
   - [2.1 From Logical Shapes to Physical Storages](#21-from-logical-shapes-to-physical-storages)
     - [2.1.1 Naming Tensors](#211-naming-tensors)
@@ -158,7 +157,7 @@ Down the rabbit hole we go.<br>
     - [2.1.3 Reading Tensors](#213-reading-tensors)
     - [2.1.4 Updating Tensors](#214-updating-tensors)
     - [2.1.5 Testing Tensors](#215-testing-tensors)
-  - [2.2 Accelerating Matrix Multiplication on CPU](#22-accelerating-matrix-multiplication-on-cpu)
+  - [2.2 Accelerating Matrix Multiplication on Multi Core Processors](#22-accelerating-matrix-multiplication-on-multi-core-processors)
     - [2.2.1 From Stateless Substitution to Stateful Environments](#221-from-stateless-substitution-to-stateful-environments)
     - [2.2.2 From Analytically Analyzing Growth to Empirically Measuring Time](#222-from-analytically-analyzing-growth-to-empirically-measuring-time)
     - [2.2.3 From Virtual Machines to Physical Machines](#223-from-virtual-machines-to-physical-machines)
@@ -166,7 +165,7 @@ Down the rabbit hole we go.<br>
     - [2.2.5 From Native C to Native Rust (Rust FFI)](#225-from-native-c-to-native-rust-rust-ffi)
     - [2.2.6 From Python to Rust](#226-from-python-to-rust)
     - [2.2.7 From Virtual RAM to Physical Machine Memory Hierarchies](#227-from-virtual-ram-to-physical-machine-memory-hierarchies)
-  - [2.3 From Performance Primitives to Linear Solvers](#23-from-performance-primitives-to-linear-solvers)
+  - [2.3 From Multiplying to Decomposing Matrices](#23-from-multiplying-to-decomposing-matrices)
 - <a>3. Self-Supervised Sequence Modeling with Deep Networks</a>
   - <a>3.1 Learning Static Representations with Feedforward</a>
     - <a>3.1.1 From Feature Engineering to Representation Learning</a>
@@ -199,7 +198,7 @@ Down the rabbit hole we go.<br>
     - <a>4.2.2 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Embedding()`</a>
     - <a>4.2.3 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Linear()`</a>
     - <a>4.2.4 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Tanh()`</a>
-  - <a>4.3 From Multi Core CPU to Many Core GPU</a>
+  - <a>4.3 From Multi Core to Many Core Processors</a>
 - <a>5. Scaling Parrots to Assistants, Reasoners, and Agents</a>
   - <a>5.1 Pre-training Parrots with Large Language Models</a>
     - <a>5.1.1 Scaling Laws</a>
@@ -1329,7 +1328,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 ### 1.3 From Discrete to Dimensional Data
 <small class="secnav">[$\leftarrow$ Chapter 1.2](#12-next-token-prediction-is-classification-and-compression) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
-> <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 140px; margin: 0 0 -6px 0;"> In which we transition from counting non-parametric histograms to optimizing biologically inspired parametric perceptrons (corresponding to a single layer network of weights and biases) following [McCullough and Pitts in 1943](https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity), and implemented on am IBM 704 by [Rosenblatt in 1958](https://en.wikipedia.org/wiki/Perceptron) by maximizing the likelihood of Gaussian-distributed data which provides the mean squared error loss; expand our notion of the <span class="mod">Vector</span> (that is a <span class="mod">Tensor</span><sup>1</sup>) from the computer science perspective as a list of numbers to the geometric perspective as a point or coordinate in some basis; batch the evaluation of the perceptron over the entire data set with a <span class="mod">Matrix</span> <span class="mod">Vector</span> multiplication where the matrix is viewed as a matrix of data rather than a matrix applying a linear transform; and overall understanding the three step differentiable programming process of specifying a parameterized architecture; scoring it's parameters with a loss function, and optimizing such loss will carry us throughout the book;
+> <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 0 -6px 0;"> In which we transition from counting non-parametric histograms to optimizing biologically inspired parametric perceptrons (corresponding to a single layer network of weights and biases) following [McCullough and Pitts in 1943](https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity), and implemented on am IBM 704 by [Rosenblatt in 1958](https://en.wikipedia.org/wiki/Perceptron) by maximizing the likelihood of Gaussian-distributed data which provides the mean squared error loss; expand our notion of the <span class="mod">Vector</span> (that is a <span class="mod">Tensor</span><sup>1</sup>) from the computer science perspective as a list of numbers to the geometric perspective as a point or coordinate in some basis; batch the evaluation of the perceptron over the entire data set with a <span class="mod">Matrix</span> <span class="mod">Vector</span> multiplication where the matrix is viewed as a matrix of data rather than a matrix applying a linear transform; and overall understanding the three step differentiable programming process of specifying a parameterized architecture; scoring it's parameters with a loss function, and optimizing such loss will carry us throughout the book;
 
 <div class="toc">
 
@@ -1339,9 +1338,8 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
   - [1.3.3 Linear Algebra as Array Programming](#133-linear-algebra-as-array-programming)
   - [1.3.4 The Scoring of Software 2.0](#134-the-scoring-of-software-20)
   - [1.3.5 The Optimization of Scores in Software 2.0](#135-the-optimization-of-scores-in-software-20)
-  - [1.3.6 Accelerating Linear System Solving](#136-accelerating-linear-system-solving)
-  - [1.3.7 Evaluation with Bias Variance Tradeoff]()
-  - [1.3.8 History, Summary, and Further Reading](#138-history-summary-and-further-reading)
+  - [1.3.6 Evaluation with Bias Variance Tradeoff](#136-evaluation-with-bias-variance-tradeoff)
+  - [1.3.7 History, Summary, and Further Reading](#137-history-summary-and-further-reading)
 
 </div>
 
@@ -2045,7 +2043,7 @@ $$
 <script type="module" src="assets/gdot/gdot-widget.js"></script>
 <small>Interactive Figure 1.3.4.1</small>
 
-<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
+<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
 
 Moreover, the loss is minimized when the input's are successfully linearly separated.
 Said once again, we are able to find a suitable parameter based on visual inspection because the input space and parameter space are $\R^2$, but this becomes more difficult with $\R^3$, and intractable in higher dimensional spaces $\R^d$.
@@ -2083,7 +2081,7 @@ $$
 \end{alignedat}
 $$
 
-<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Modeling the Perceptron's noise as a random variable distributed according to a Gaussian is uniquely determined by the Central Limit Theorem!** <br style="clear: both;">
+<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **Modeling the Perceptron's noise as a random variable distributed according to a Gaussian is uniquely determined by the Central Limit Theorem!** <br style="clear: both;">
 
 Then, the log likelihood is:
 
@@ -2098,7 +2096,7 @@ $$
 
 which turns out to be the mean squared errors.
 
-<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The likelihood of the Perceptron with Gaussian-distributed noise *is* the mean squared error!** <br style="clear: both;">
+<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **The likelihood of the Perceptron with Gaussian-distributed noise *is* the mean squared error!** <br style="clear: both;">
 
 Also notice how these algebraic derivations do not have a corresponding numerical computations.
 We *could* use a symbolic computation system to verify our derivation,
@@ -2127,7 +2125,7 @@ $$
 
 #### 1.3.5 The Optimization of Scores in Software 2.0
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.4](#134-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.6 $\rightarrow$](#136-accelerating-linear-system-solving)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.4](#134-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.6 $\rightarrow$](#136-evaluation-with-bias-variance-tradeoff)</small>
 
 <div class="dropcap">
 
@@ -2171,13 +2169,8 @@ $$
 maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
 
 
-#### 1.3.6 Accelerating Linear System Solving
-
-<small class="secnav">[$\leftarrow$ Chapter 1.3.5](#135-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.7 $\rightarrow$](#137-evaluation-with-bias-variance-tradeoff)</small>
-
-
-#### 1.3.7 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ Chapter 1.3.6](#136-accelerating-linear-system-solving) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.8 $\rightarrow$](#138-history-summary-and-further-reading)</small>
+#### 1.3.6 Evaluation with Bias Variance Tradeoff
+<small class="secnav">[$\leftarrow$ Chapter 1.3.5](#135-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
 
 <!-- <div class="video-row">
 
@@ -2213,9 +2206,9 @@ maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xm
 </div> -->
 
 
-#### 1.3.8 History, Summary, and Further Reading
+#### 1.3.7 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.7](#137-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
+<small class="secnav">[$\leftarrow$ Chapter 1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
 For more on the **discriminative perceptron** corresponding to **single layer networks**,
 see [Elements of Statistical Learning (Hastie et al. 2009)](https://hastie.su.domains/ElemStatLearn/) Chapter 3. Linear Methods for Regression, [Deep Learning (Goodfellow et al. 2016)]() Chapter 5. Machine Learning Basics, and [Deep Learning (Bishop 2023)]() Chapter 4. Single Layer Networks: Regression. For more of a reference-type of reading, see [Probabilistic Machine Learning (Murphy 2022)](https://probml.github.io/pml-book/book1.html) Chapter 11. Linear Regression, and [Mathematics for Machine Learning (Deisenroth et al., 2020)]() Chapter 9. Linear Regression.
@@ -2229,8 +2222,8 @@ and more on **linear transformations** of some **basis** in [Linear Algebra and 
 
 For a more formalized and conceptual presentation (and further reading of
 probability theory's **distributions*8 and linear algebra's **linear transformation**,
-we can jump to and [Intermezzo I.4 Probability Spaces and Distributions]().
-[Intermezzo I.3 Vector Spaces and Linear Transformations]().
+we can jump to and [Intermezzo I.4 Probability Spaces and their Distributions]().
+[Intermezzo I.3 Vector Spaces and their Linear Transformations]().
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -2259,7 +2252,7 @@ we can jump to and [Intermezzo I.4 Probability Spaces and Distributions]().
 
 ## Intermezzo One: The Language of Continuous Mathematics
 
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 <div class="epigraph">
 
@@ -2288,15 +2281,15 @@ One should never try to prove anything that is not almost obvious.
 <div class="toc">
 
 - [Intermezzo One: The Language of Continuous Mathematics](#intermezzo-one-the-language-of-continuous-mathematics)
-  - [I1.1 Real Functions and Approximations]()
+  - [I1.1 Real Functions and their Approximations]()
     - [I1.1 Sequences]()
     - [I1.2 Limits of Sequences]()
     - [I1.3 Derivatives as Limits and Operators]()
-  - [I1.2 Vector Spaces and Linear Transformations](#i12-vector-spaces-and-linear-maps)
+  - [I1.2 Vector Spaces and their Linear Transformations](#i12-vector-spaces-and-their-linear-transformations)
     - [I1.2.1 Vector Spaces over Fields]()
     - [I1.2.2 Linear Combinations and Bases]()
     - [I1.2.3 Linear Maps and Matrices]()
-  - [I1.3 Probability Spaces and Distributions]()
+  - [I1.3 Probability Spaces and their Distributions]()
     - [I1.3.2 Random Variables and their Distributions]()
     - [I1.3.3 Joint, Marginal, Conditional, and Bayes Rule]()
 
@@ -2396,33 +2389,34 @@ Deeper the rabbit hole we go.<br>
 <div class="toc">
 
 - [Intermezzo One: The Language of Dimension and Stochasticity](#intermezzo-one-the-language-of-dimension-and-stochasticity)
-  - [I1.1 Vector Spaces and Linear Transformations](#i12-vector-spaces-and-linear-maps)
+  - [I1.1 Vector Spaces and their Linear Transformations](#i12-vector-spaces-and-their-linear-transformations)
     - [I1.1.1 Vector Spaces over Fields]()
     - [I1.1.2 Linear Combinations and Bases]()
     - [I1.1.3 Linear Maps and Matrices]()
-  - [I1.2 Probability Spaces and Distributions]()
+  - [I1.2 Probability Spaces and their Distributions]()
     - [I1.2.1 Random Variables and their Distributions]()
     - [I1.2.2 Joint, Marginal, Conditional, and Bayes Rule]()
 
 </div>
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
-### I1.1 Real Functions and Approximations
+### I1.1 Real Functions and their Approximations
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#intermezzo-one-the-language-of-continuous-mathematics) [Intermezzo 1.2 $\rightarrow$](#i12-vector-spaces-and-their-linear-transformations)</small>
 
 #### I1.1 Sequences
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#i11-real-functions-and-approximations) [Intermezzo 1.2 $\rightarrow$](#i12-limits-of-sequences)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#i11-real-functions-and-their-approximations) [Intermezzo 1.2 $\rightarrow$](#i12-limits-of-sequences)</small>
 
 #### I1.2 Limits of Sequences
 
-<small class="secnav">[$\leftarrow$ Intermezzo 1.1](#i11-sequences) [$\uparrow$ Table of Contents](#i11-real-functions-and-approximations) [Intermezzo 1.3 $\rightarrow$](#i13-derivatives-as-limits-and-operators)</small>
+<small class="secnav">[$\leftarrow$ Intermezzo 1.1](#i11-sequences) [$\uparrow$ Table of Contents](#i11-real-functions-and-their-approximations) [Intermezzo 1.3 $\rightarrow$](#i13-derivatives-as-limits-and-operators)</small>
 
 #### I1.3 Derivatives as Limits and Operators
 
-<small class="secnav">[$\leftarrow$ Intermezzo 1.2](#i12-limits-of-sequences) [$\uparrow$ Table of Contents](#i11-real-functions-and-approximations) [Intermezzo 1.2 $\rightarrow$](#i12-vector-spaces-and-linear-transformations)</small>
+<small class="secnav">[$\leftarrow$ Intermezzo 1.2](#i12-limits-of-sequences) [$\uparrow$ Table of Contents](#i11-real-functions-and-their-approximations) [Intermezzo 1.2 $\rightarrow$](#i12-vector-spaces-and-their-linear-transformations)</small>
 
-### I1.2 Vector Spaces and Linear Transformations
-<small>[$\hookleftarrow$ Table of Contents (Intermezzo One)](#intermezzo-one-the-language-of-dimension-and-stochasticity)</small>.
+### I1.2 Vector Spaces and their Linear Transformations
+<small class="secnav">[$\leftarrow$ Intermezzo 1.1](#i11-real-functions-and-their-approximations) [$\uparrow$ Table of Contents](#intermezzo-one-the-language-of-continuous-mathematics) [Intermezzo 1.3 $\rightarrow$](#i13-probability-spaces-and-their-distributions)</small>
 
 <div class="epigraph">
 
@@ -2440,10 +2434,9 @@ The introduction of numbers as coordinates is an art of violence.
 
 </div>
 
-<small>[$\hookleftarrow$ Table of Contents (Intermezzo One)](#intermezzo-one-the-language-of-dimension-and-stochasticity)</small>
 <div class="toc">
 
-- [I1.2 Vector Spaces and Linear Maps](#i12-vector-spaces-and-linear-maps)
+- [I1.2 Vector Spaces and their Linear Transformations](#i12-vector-spaces-and-their-linear-transformations)
   - [I1.2.1 Vector Spaces over Fields]()
   - [I1.2.2 Linear Combinations and Bases]()
   - [I1.2.3 Linear Maps and Matrices]()
@@ -2454,7 +2447,7 @@ The introduction of numbers as coordinates is an art of violence.
 
 #### I1.2.1 Vector Space over Fields
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#i12-vector-spaces-and-linear-transformations) [Intermezzo 1.2.2 $\rightarrow$](#i122-combinations-and-bases)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#i12-vector-spaces-and-their-linear-transformations) [Intermezzo 1.2.2 $\rightarrow$](#i122-combinations-and-bases)</small>
 
 <div class="dropcap">
 
@@ -2527,7 +2520,7 @@ A **subspace** is a
 
 
 #### I1.2.2 Combinations and Bases
-<small class="secnav">[$\leftarrow$ Intermezzo 1.2.1](#i121-vector-space-over-fields) [$\uparrow$ Table of Contents](#i12-vector-spaces-and-linear-transformations) [Intermezzo 1.2.3 $\rightarrow$](#i123-linear-maps-and-matrices)</small>
+<small class="secnav">[$\leftarrow$ Intermezzo 1.2.1](#i121-vector-space-over-fields) [$\uparrow$ Table of Contents](#i12-vector-spaces-and-their-linear-transformations) [Intermezzo 1.2.3 $\rightarrow$](#i123-linear-maps-and-matrices)</small>
 
 <div class="dropcap">
 
@@ -2575,7 +2568,7 @@ $\mathbf{w}^{(1)}, \dots, \mathbf{w}^{(d)}$ **spans** $\mathcal{V}$.
 </div>
 
 #### I1.2.3 Linear Maps and Matrices
-<small class="secnav">[$\leftarrow$ Intermezzo 1.2.2](#i122-combinations-and-bases) [$\uparrow$ Table of Contents](#i12-vector-spaces-and-linear-transformations) [Intermezzo 1.3 $\rightarrow$](#i13-probability-spaces-and-distributions)</small>
+<small class="secnav">[$\leftarrow$ Intermezzo 1.2.2](#i122-combinations-and-bases) [$\uparrow$ Table of Contents](#i12-vector-spaces-and-their-linear-transformations) [Intermezzo 1.3 $\rightarrow$](#i13-probability-spaces-and-their-distributions)</small>
 
 
 <div class="dropcap">
@@ -2642,14 +2635,14 @@ denoted by $A$, where $\forall i \in \{0, \dots, n\}, j \in \{0, \dots, m\}, A_{
 
 </div>
 
-### I1.3 Probability Spaces and Distributions
-<small>[$\hookleftarrow$ Table of Contents (Intermezzo One)](#intermezzo-one-the-netsor-language)</small>
+### I1.3 Probability Spaces and their Distributions
+<small class="secnav">[$\leftarrow$ Intermezzo 1.2](#i12-vector-spaces-and-their-linear-transformations) [$\uparrow$ Table of Contents](#intermezzo-one-the-language-of-continuous-mathematics) <span></span></small>
 
 > In which we
 
 <div class="toc">
 
-- [I1.3 Probabiliy Spaces and Distributions]()
+- [I1.3 Probability Spaces and their Distributions](#i13-probability-spaces-and-their-distributions)
   - [I1.3.1 Probability Spaces]()
   - [I1.3.2 Random Variables and their Distributions]()
   - [I1.3.3 Joint, Marginal, Conditional, and Bayes Rule]()
@@ -2658,7 +2651,7 @@ denoted by $A$, where $\forall i \in \{0, \dots, n\}, j \in \{0, \dots, m\}, A_{
 
 #### I1.3.1 Probability Spaces
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#i13-probability-spaces-and-distributions) [Intermezzo 1.3.2 $\rightarrow$](#i132-random-variables-and-their-distributions)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#i13-probability-spaces-and-their-distributions) [Intermezzo 1.3.2 $\rightarrow$](#i132-random-variables-and-their-distributions)</small>
 
 Informally speaking, we intuitively understand the notion of a probability and a probability distribution.
 That is, a probability is a number between 0 and 1 that represents the chance, likelihood, or belief of some event happening,
@@ -2802,7 +2795,7 @@ we used in [Chapter 1. Sequence Learning](#1-sequence-learning).
 
 #### I1.3.2 Random Variables and their Distributions
 
-<small class="secnav">[$\leftarrow$ Intermezzo 1.3.1](#i131-probability-spaces) [$\uparrow$ Table of Contents](#i13-probability-spaces-and-distributions) [Intermezzo 1.3.3 $\rightarrow$](#i133-joint-marginal-conditional-and-bayes-rule)</small>
+<small class="secnav">[$\leftarrow$ Intermezzo 1.3.1](#i131-probability-spaces) [$\uparrow$ Table of Contents](#i13-probability-spaces-and-their-distributions) [Intermezzo 1.3.3 $\rightarrow$](#i133-joint-marginal-conditional-and-bayes-rule)</small>
 
 Probability distributions are the practical and concrete <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.Tensor`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html)s we used throughout [Chapter 1. Sequence Learning](#1-sequence-learning)
 when implementing the bigram and logistic regression language models.
@@ -2966,7 +2959,7 @@ examples
 
 #### I1.3.3 Joint, Marginal, Conditional, and Bayes Rule
 
-<small class="secnav">[$\leftarrow$ Intermezzo 1.3.2](#i132-random-variables-and-their-distributions) [$\uparrow$ Table of Contents](#i13-probability-spaces-and-distributions) <span></span></small>
+<small class="secnav">[$\leftarrow$ Intermezzo 1.3.2](#i132-random-variables-and-their-distributions) [$\uparrow$ Table of Contents](#i13-probability-spaces-and-their-distributions) <span></span></small>
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -2974,7 +2967,7 @@ examples
 
 ## 2. The Parallelized Multidimensional Array
 
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 <!-- > In which we numerically implement and accelerate multidimensional arrays with the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.Tensor`]() with the `Rust` programming language and `RISC-V` instruction set architecture; implement linear solvers with linear algebra and differential calculus with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.linalg`](); accelerate such solvers with matrix decompositions. -->
 
@@ -3019,7 +3012,7 @@ I was appalled to find that the mathematical notation on which I had been raised
     - [2.1.3 Reading Tensors](#213-reading-tensors)
     - [2.1.4 Updating Tensors](#214-updating-tensors)
     - [2.1.5 Testing Tensors](#215-testing-tensors)
-  - [2.2 Accelerating Matrix Multiplication on CPU](#22-accelerating-matrix-multiplication-on-cpu)
+  - [2.2 Accelerating Matrix Multiplication on Multi Core Processors](#22-accelerating-matrix-multiplication-on-multi-core-processors)
     - [2.2.1 From Stateless Substitution to Stateful Environments](#221-from-stateless-substitution-to-stateful-environments)
     - [2.2.2 From Analytically Analyzing Growth to Empirically Measuring Time](#222-from-analytically-analyzing-growth-to-empirically-measuring-time)
     - [2.2.3 From Virtual Machines to Physical Machines](#223-from-virtual-machines-to-physical-machines)
@@ -3027,8 +3020,7 @@ I was appalled to find that the mathematical notation on which I had been raised
     - [2.2.5 From Native C to Native Rust (Rust FFI)](#225-from-native-c-to-native-rust-rust-ffi)
     - [2.2.6 From Python to Rust](#226-from-python-to-rust)
     - [2.2.7 From Virtual RAM to Physical Machine Memory Hierarchies](#227-from-virtual-ram-to-physical-machine-memory-hierarchies)
-  - [2.3 From Performance Primitives to Linear Solvers](#23-from-performance-primitives-to-linear-solvers)
-  - [2.4 Accelerating Solvers with Decompositions]()
+  - [2.3 From Multiplying to Decomposing Matrices](#23-from-multiplying-to-decomposing-matrices)
 
 </div>
 
@@ -3253,12 +3245,12 @@ elif _SHELANG == "ISL":  from .tensor_nativecpu import Tensor1, full, mm # inter
 else: raise ValueError(f"SHELANG must be one of 'BSL', 'ISL', 'ISL+', 'ASL' but got {_SHELANG!r}")
 ```
 
-where `BSL` and `ISL` correspond to [Chapter 2.1](#21-from-logical-shapes-to-physical-storages) and [Chapter 2.2](#22-accelerating-matrix-multiplication-on-cpu) respectively, and `ISL+` to [Chapter 4.3](#43-from-multi-core-cpu-to-many-core-gpu) (todo: wire up `ISL+` and `ASL`).
+where `BSL` and `ISL` correspond to [Chapter 2.1](#21-from-logical-shapes-to-physical-storages) and [Chapter 2.2](#22-accelerating-matrix-multiplication-on-multi-core-processors) respectively, and `ISL+` to [Chapter 4.3](#43-from-multi-core-to-many-core-processors) (todo: wire up `ISL+` and `ASL`).
 
 ---
 
 ### 2.1 From Logical Shapes to Physical Storages
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-cpu)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-multi-core-processors)</small>
 
 > <img class="borscht_mascot" src="./assets/borscht_mascot.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we implement the <span class="mod">Tensor</span> data structure from scratch in `tensor_managed.py`, the beginning student language (`BSL`) of <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`; dispel the namespace collision of the name "tensor"; virtualize logical shapes of arbitrary rank onto a single flat physical storage with strides; and construct, read, update, and test tensors with the running example of a matrix multiplication. <br style="clear: both;">
 
@@ -3779,7 +3771,7 @@ In summary, we have now defined
 - the matrix multiplication algorithm, aspirationally representing the composition of linear transformations $L_1: \R^k \to \R^n$ and $L_2: \R^m \to \R^k$.
 
 #### 2.1.5 Testing Tensors
-<small class="secnav">[$\leftarrow$ Chapter 2.1.4](#214-updating-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [Chapter 2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-cpu)</small>
+<small class="secnav">[$\leftarrow$ Chapter 2.1.4](#214-updating-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [Chapter 2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-multi-core-processors)</small>
 
 Returning to our running example, the `Examples:` in the docstrings above are [doctests](https://docs.python.org/3/library/doctest.html):
 expressions entered into the interpreter alongside their expected output, which double as documentation *and* tests.
@@ -3799,14 +3791,14 @@ It is now time to accelerate our `Tensor1` with the Rust programming language!
 
 ---
 
-### 2.2 Accelerating Matrix Multiplication on CPU
-<small class="secnav">[$\leftarrow$ Chapter 2.1](#21-from-logical-shapes-to-physical-storages) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 2.3 $\rightarrow$](#23-from-performance-primitives-to-linear-solvers)</small>
+### 2.2 Accelerating Matrix Multiplication on Multi Core Processors
+<small class="secnav">[$\leftarrow$ Chapter 2.1](#21-from-logical-shapes-to-physical-storages) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 2.3 $\rightarrow$](#23-from-multiplying-to-decomposing-matrices)</small>
 
 > <img class="borscht_mascot" src="./assets/borscht_mascot.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we move from the mathematician's concern of correctness to the programmer's concern of performance, refining our model of evaluation from substitution to environments; measure the speedup of a native matrix multiplication over a managed one; explain it by the difference between virtual machines and physical machines; and set up <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`'s mixed Python and Rust source with the CPython API, Rust's FFI, `pyo3` and `maturin` to transliterate matrix multiplication to Rust in `tensor_nativecpu.py`, the intermediate student language (`ISL`). <br style="clear: both;">
 
 <div class="toc">
 
-- [2.2 Accelerating Matrix Multiplication on CPU](#22-accelerating-matrix-multiplication-on-cpu)
+- [2.2 Accelerating Matrix Multiplication on Multi Core Processors](#22-accelerating-matrix-multiplication-on-multi-core-processors)
   - [2.2.1 From Stateless Substitution to Stateful Environments](#221-from-stateless-substitution-to-stateful-environments)
   - [2.2.2 From Analytically Analyzing Growth to Empirically Measuring Time](#222-from-analytically-analyzing-growth-to-empirically-measuring-time)
   - [2.2.3 From Virtual Machines to Physical Machines](#223-from-virtual-machines-to-physical-machines)
@@ -3830,7 +3822,7 @@ The acceleration is split across three groups of files:
 | C. Rust source | `lib.rs`, `kernelscpu/mod.rs` |
 
 #### 2.2.1 From Stateless Substitution to Stateful Environments
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-cpu) [Chapter 2.2.2 $\rightarrow$](#222-from-analytically-analyzing-growth-to-empirically-measuring-time)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.2 $\rightarrow$](#222-from-analytically-analyzing-growth-to-empirically-measuring-time)</small>
 
 If a mathematician or physicist who didn't know about the internals of computers started using <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`s,
 they could construct and read tensors, and treat them *as if* they were coordinates of some basis of $\R^{d_1 \times \cdots \times d_n}$.
@@ -3897,7 +3889,7 @@ where the cost can be running time, memory space, energy, or bandwidth — speed
 In this way, a programmer in the valley is similar to the investor on Wall Street: at what price is the output *worth* it?
 
 #### 2.2.2 From Analytically Analyzing Growth to Empirically Measuring Time
-<small class="secnav">[$\leftarrow$ Chapter 2.2.1](#221-from-stateless-substitution-to-stateful-environments) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-cpu) [Chapter 2.2.3 $\rightarrow$](#223-from-virtual-machines-to-physical-machines)</small>
+<small class="secnav">[$\leftarrow$ Chapter 2.2.1](#221-from-stateless-substitution-to-stateful-environments) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.3 $\rightarrow$](#223-from-virtual-machines-to-physical-machines)</small>
 
 Since we programmers care about performance, and in this case speed, how much time did our matrix multiplication algorithm from [Chapter 2.1.4](#214-updating-tensors) take?
 One way is to measure it. But first, we need a way of modeling the cost of a program with respect to time.
@@ -3944,7 +3936,7 @@ def _main():
 2x, 5x, 10x, 20x, 50x? What explains this?
 
 #### 2.2.3 From Virtual Machines to Physical Machines
-<small class="secnav">[$\leftarrow$ Chapter 2.2.2](#222-from-analytically-analyzing-growth-to-empirically-measuring-time) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-cpu) [Chapter 2.2.4 $\rightarrow$](#224-from-managed-python-to-native-c-cpython-api)</small>
+<small class="secnav">[$\leftarrow$ Chapter 2.2.2](#222-from-analytically-analyzing-growth-to-empirically-measuring-time) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.4 $\rightarrow$](#224-from-managed-python-to-native-c-cpython-api)</small>
 
 As already hinted by the different names of `mm_managed` and `mm_native`, besides Python and Rust offering different language *features* to programmers
 (for instance, they provide different features with respect to mutation and asynchrony), they are also differentiated by their *evaluation*,
@@ -4016,7 +4008,7 @@ __all__ = ["Tensor1", "full", "mm"] # the same API as tensor_managed.py, exporti
 Now, before we implement `_gemm` in Rust, we set up the mixed Python and Rust source in `pyproject.toml` and `Cargo.toml`.
 
 #### 2.2.4 From Managed Python to Native C (CPython API)
-<small class="secnav">[$\leftarrow$ Chapter 2.2.3](#223-from-virtual-machines-to-physical-machines) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-cpu) [Chapter 2.2.5 $\rightarrow$](#225-from-native-c-to-native-rust-rust-ffi)</small>
+<small class="secnav">[$\leftarrow$ Chapter 2.2.3](#223-from-virtual-machines-to-physical-machines) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.5 $\rightarrow$](#225-from-native-c-to-native-rust-rust-ffi)</small>
 
 Now that <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` is *organized* as a package with a module system (recall the [chapter introduction](#2-the-parallelized-multidimensional-array)), we'd like to *distribute* it.
 Rather than zipping and hosting the files for end-users to manually download,
@@ -4104,7 +4096,7 @@ Writing a C extension module by hand can be automated by third-party tools such 
 `torch` and `jax` use the former, whereas <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` uses the latter.
 
 #### 2.2.5 From Native C to Native Rust (Rust FFI)
-<small class="secnav">[$\leftarrow$ Chapter 2.2.4](#224-from-managed-python-to-native-c-cpython-api) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-cpu) [Chapter 2.2.6 $\rightarrow$](#226-from-python-to-rust)</small>
+<small class="secnav">[$\leftarrow$ Chapter 2.2.4](#224-from-managed-python-to-native-c-cpython-api) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.6 $\rightarrow$](#226-from-python-to-rust)</small>
 
 **The Rust package.** On the other side, a Rust [*package*](https://doc.rust-lang.org/cargo/appendix/glossary.html#package) is a collection of `.rs` source files and a `Cargo.toml` manifest file,
 distributed in a package registry. We could publish <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`'s Rust package to [crates.io](https://crates.io) independently of its Python package
@@ -4160,7 +4152,7 @@ mod _borscht {
 ```
 
 #### 2.2.6 From Python to Rust
-<small class="secnav">[$\leftarrow$ Chapter 2.2.5](#225-from-native-c-to-native-rust-rust-ffi) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-cpu) [Chapter 2.2.7 $\rightarrow$](#227-from-virtual-ram-to-physical-machine-memory-hierarchies)</small>
+<small class="secnav">[$\leftarrow$ Chapter 2.2.5](#225-from-native-c-to-native-rust-rust-ffi) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.7 $\rightarrow$](#227-from-virtual-ram-to-physical-machine-memory-hierarchies)</small>
 
 With the interop set up, `kernelscpu/mod.rs` finally transliterates our matrix multiplication algorithm from Python to Rust
 (todo: `_axpy` and `_gemv`, the level 1 and level 2 <span class="smallcaps">BLAS</span> siblings of `_gemm`):
@@ -4191,7 +4183,7 @@ from ._borscht import *
 Setting `SHELANG=ISL` swaps this accelerated `mm` in behind `import borscht`, without changing a single line of user code.
 
 #### 2.2.7 From Virtual RAM to Physical Machine Memory Hierarchies
-<small class="secnav">[$\leftarrow$ Chapter 2.2.6](#226-from-python-to-rust) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-cpu) [Chapter 2.3 $\rightarrow$](#23-from-performance-primitives-to-linear-solvers)</small>
+<small class="secnav">[$\leftarrow$ Chapter 2.2.6](#226-from-python-to-rust) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.3 $\rightarrow$](#23-from-multiplying-to-decomposing-matrices)</small>
 
 (todo)
 
@@ -4209,8 +4201,67 @@ class Storage():
 
 todo: Transforms, Reductions, and Broadcasts -->
 
-### 2.3 From Performance Primitives to Linear Solvers
-<small>[$\hookleftarrow$ Table of Contents](#2-the-parallelized-multidimensional-array)</small>
+### 2.3 From Multiplying to Decomposing Matrices
+<small class="secnav">[$\leftarrow$ Chapter 2.2](#22-accelerating-matrix-multiplication-on-multi-core-processors) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
+
+1.3.1 param est/percep
+
+Neural networks although artificial, are biologically inspired by the brain in the same way that the plane is inspired by the bird.
+The brain's neurons have dendrites to receive incoming signals from other neurons, synapses that strengthen or dampen such signal, and axons to carry outgoing signals to the other neurons. While the dendrites and axons serve as input and output, it is the synapses that determine the actual strength of signal. The biological neuron's synapses are mathematically modeled as a **perceptron**<span class="defnote" data-refine="perceptron">**perceptron**</span>'s **weights**<span class="defnote">**weights**</span> and **biases**<span class="defnote">**biases**</span>, and moreover,
+because these weights and biases *characterize* or *determine* the function, they are called **parameters**<span class="defnote" data-refine="parameters">**parameters**</span>.
+We now transition from counting the relative frequency estimate of non-parametric histograms like the Ngram to optimizing the **maximum likelihood estimate**<span class="defnote">**maximum likelihood estimation**</span> of parametric models like the Perceptron,
+known as **parameter estimation**<span class="defnote">**parameter estimation**</span>. This provides the foundation necessary for training models with millions, billions, and trillions of parameters.
+
+1.3.2 analytic geom as array prog
+
+Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
+*Parameterizing* the architecture with a *Perceptron* is the first of three steps in a process we call the Design Recipe 2.0. The second step, is to score it's parameters. And the third, to optimize the score. However, before we proceed to step two,
+let us understand even *with* a good set of estimated parameters (that is after scoring and optimizing them),
+*what* does the perceptron even do? For that, we need to expand our vocabulary of continuous mathematics which only consists of probability theory to also include *linear algebra*.
+
+1.3.3 lin alg as array programming (dot product)
+
+1.3.4 scoring of sw2.0 (mean squared error, loss space, gaussian distributed error)
+Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
+Step  <span class="okabe-red recipe-step">①</span>  of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
+Doing so with a Perceptron means producing a *similarity* score by evaluating the *dot product* — algebraically, as a *weighted sum* of coordinates, and geometrically, as the product of length and angle — of the given one hot input vector with the *parameterized weight vector*, followed by separating the output space $\R^|V|$ into $|V|$ *decision regions* with a *decision boundary* via Iverson bracket. Let us now proceed to step <span class="okabe-red recipe-step">②</span> of the Design Recipe 2.0. That is, *scoring* the weight vector parameter $w$.
+
+1.3.5 optimiz of sw2.0
+
+Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
+Step <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
+We completed step one by selecting a Perceptron, producing a *similarity* score of one input vectors with parameterized weight vectors via *dot product*, and discriminating the output space with an Iverson bracket.
+Step <span class="okabe-red recipe-step">②</span> of the Design Recipe is to score the parameters.
+We completed stee two by using the *mean squared loss*, which we derived from the *likelihood* of data
+by reintroducing stochasticity into the model with an *error* or *noise* term that was randomly distributed according to a *Gaussian* distribution.
+We are now ready for the final step <span class="okabe-red recipe-step">③</span> of the Design Recipe. That is, to *optimize* the score. Since our score of the mean squared error is the negative log likelihood, finding the parameter that <span class="defnote">**minimization**</span>**minimizes** the score is equivalent to <span class="defnote">**maximum likelihood estimation**</span>**maximizing the likelihood**. We will <span class="defnote">**direct optimization**</span>**directly optimize** the loss by taking it's <span class="defnote">**derivative**</span>**derivative** which measures <span class="defnote">**sensitivity**</span>**sensitivity** or <span class="defnote">**rate of change**</span>**rate of change** and setting it to zero, and solving for $\mathbf{w}$.
+
+i1.1 real functions and their approximations
+
+i1.2 vector spaces and their linear transformations
+
+i1.3 probability spaces and their distributions
+
+2.1 from logical shapes to physical storage
+
+<div class="dropcap">
+
+</div>
+
+2.2 accelerating matrix multiplication
+
+<div class="dropcap">
+
+</div>
+
+2.3 from multiplying to decomposing matrices
+
+<div class="dropcap">
+
+</div>
+
+
+
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -4221,7 +4272,7 @@ todo: Transforms, Reductions, and Broadcasts -->
 > In which we pick up where we left off from the pre-history of deep learning (1948-2003) and transition from feature engineering to automatic or end-to-end representation learning, effectively rediscovering the age of research which took place from 2012 to 2019. We continue training auto-regressive language models using the deep learning framework <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` but with various inductive biases and various optimizers. In [Chapter 4](#4-the-engine-of-automatic-differentiation) we extend the implementation of <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` from a numerical linear algebra library to deep learning framework.
 
 ### 3.1 Learning Static Representations with Feedforward
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 3.2 $\rightarrow$](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions)</small>
 
 > <img src="./assets/nabla.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we transition from feature engineering to representation learning, which focuses on learning distributional representations automatically with deep nets; introduce such deep nets as multi-layer perceptrons, the non-linear extensions of linear models with the <span class="mod">ReLU</span> and <span class="mod">Embed</span> primitives; transition our optimization techniques to handle non-linear functions with iterative descent methods. <br style="clear: both;">
 
@@ -4615,7 +4666,7 @@ Lorem ipsum<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3
 <small class="secnav">[$\leftarrow$ Chapter 3.2.4](#324-momentum) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.2 $\rightarrow$](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions)</small>
 
 ### 3.2 Learning Long Sequences and Dependencies with Recurrence and Convolutions
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav">[$\leftarrow$ Chapter 3.1](#31-learning-static-representations-with-feedforward) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 3.3 $\rightarrow$](#33-learning-dynamic-representations-with-attention)</small>
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin finibus interdum arcu, ut venenatis dolor rutrum eget. Nulla nec urna tellus. Donec sollicitudin hendrerit sollicitudin. Proin sagittis, velit commodo congue rhoncus, metus turpis hendrerit nisi, a accumsan quam ante ultricies sem. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Ut aliquet ut justo non posuere. Quisque in rutrum nunc. Phasellus vehicula tortor mi, vehicula placerat diam ultrices eget. Aliquam et consequat eros, quis fermentum tortor. Sed eu nisl viverra, auctor velit vel, elementum ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Proin aliquet metus sit amet nulla cursus maximus in feugiat mi. Praesent vehicula magna sed scelerisque elementum. Nulla euismod rutrum turpis sed hendrerit.
 Straight line from feedforwards, recurrence, convolution, and attention.
@@ -4636,7 +4687,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin finibus interdum 
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [SANE2017: Neural Discrete Representation Learning (Aäron van den Oord)](https://www.youtube.com/watch?v=pwQ0l4hFCVI&list=PLaqpC4kq8Gpw&index=15)*</span>
 
 ### 3.3 Learning Dynamic Representations with Attention
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav">[$\leftarrow$ Chapter 3.2](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 > In which we transition from long-range depencies of recurrent neural nets to the ___ of transformer-based neural nets.
 
@@ -4798,7 +4849,7 @@ class FFN(nn.Module):
 
 ## 4. The Engine of Automatic Differentiation
 
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 <div class="toc">
 
@@ -4813,7 +4864,7 @@ class FFN(nn.Module):
     - [4.2.2 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Embedding()`]()
     - [4.2.3 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Linear()`]()
     - [4.2.4 Implementing Forward Pass for <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.nn.Tanh()`]()
-  - [4.3 From Multi Core CPU to Many Core GPU]()
+  - [4.3 From Multi Core to Many Core Processors]()
 
 </div>
 
@@ -4871,7 +4922,7 @@ and layer 0 [Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](#22-accelera
 Finish strong young hacker.
 
 ### 4.1 Automatic Differentiation with Backpropagation <!-- borscht.forward(), borscht.backward() -->
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 4.2 $\rightarrow$](#42-gradient-based-optimization)</small>
 
 > In which we ...
 
@@ -4922,7 +4973,7 @@ with
 {{#nb 4.1_makemore.ipynb:3 hl=14,17-20,32,37,43}} -->
 
 ### 4.2 Gradient-Based Optimization
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav">[$\leftarrow$ Chapter 4.1](#41-automatic-differentiation-with-backpropagation) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 4.3 $\rightarrow$](#43-from-multi-core-to-many-core-processors)</small>
 
 `Tensor.backward()` function in order to materialize the gradient of the loss on our
 parameter weights $w = (W^{(0)}, \dots , W^{(l-1)})$ which gradient descent uses in it's update rule
@@ -4948,7 +4999,7 @@ We will now dive deeper into how `.backward()` is implemented. -->
 
 #### 4.2.5 Implementing Forward Pass for GPT
 
-<small class="secnav">[$\leftarrow$ Chapter 4.2.4](#424-implementing-forward-pass-for-rnn) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [Chapter 4.3 $\rightarrow$](#43-from-multi-core-cpu-to-many-core-gpu)</small>
+<small class="secnav">[$\leftarrow$ Chapter 4.2.4](#424-implementing-forward-pass-for-rnn) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [Chapter 4.3 $\rightarrow$](#43-from-multi-core-to-many-core-processors)</small>
 
 <div class="full-bleed">
   <img class="transformer" src="./assets/transformer.webp" alt="">
@@ -4963,14 +5014,12 @@ We will now dive deeper into how `.backward()` is implemented. -->
 </div>
 </div>
 
-### 4.3 From Multi Core CPU to Many Core GPU
-
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+### 4.3 From Multi Core to Many Core Processors
+<small class="secnav">[$\leftarrow$ Chapter 4.2](#42-gradient-based-optimization) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 4.4 $\rightarrow$](#44-accelerating-attention)</small>
 
 
 ### 4.4 Accelerating Attention
-
-<small>[$\hookleftarrow$ Table of Contents](#table-of-contents)</small>
+<small class="secnav">[$\leftarrow$ Chapter 4.3](#43-from-multi-core-to-many-core-processors) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 

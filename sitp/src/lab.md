@@ -9,7 +9,7 @@
 Extend `borscht.Tensor` with natively accelerated code
 
 - Extend `Tensor` which we developed in [Chapter 2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides), [Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus) with native implementations of the operations from Lab 1
-- Extend `borscht.linalg.solve()` which we developed in [Chapter 2.3 From Performance Primitives to Linear Solvers](./book.md#23-from-performance-primitives-to-linear-solvers) with matrix decompositions
+- Extend `borscht.linalg.solve()` which we developed in [Chapter 2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices) with matrix decompositions
 
 ## Lab 4: Accelerating Matmul with Tiles and Layouts
 

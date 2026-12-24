@@ -40,7 +40,7 @@ Optional reading consists of SITP's Intermezzo chapters, which formalizes the no
 as well as historical papers that first introduced statistical language modeling.
 
 - Read [📖 Intermezzo 1.1 From Programs to Proof](./book.md#i11-from-programs-to-proof)
-- Read [📖 Intermezzo 1.4 Probability Spaces and Distributions](./book.md#i14-probability-spaces-and-distributions)
+- Read [📖 Intermezzo 1.4 Probability Spaces and their Distributions](./book.md#i14-probability-spaces-and-their-distributions)
 - Read [An Example of Statistical Investigation of the Text Eugene
 Onegin Concerning the Connection of Samples in Chains (Markov 1913)](https://alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf)
 - Read [A Mathematical Theory of Communication (Shannon 1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
@@ -67,7 +67,7 @@ Optional reading consists of continuing to read SITP's Intermezzo chapter,
 which formalizes the notion of dimensionality from linear algebra, as well as historical papers on the perceptron, and statistical modeling.
 
 - Read [📖 Intermezzo 1.2 From Programs to Proof](./book.md#i12-from-generics-to-algebras)
-- Read [📖 Intermezzo 1.3 Vector Spaces and Linear Transformations](./book.md#i13-vector-spaces-and-linear-transformations)
+- Read [📖 Intermezzo 1.3 Vector Spaces and their Linear Transformations](./book.md#i13-vector-spaces-and-their-linear-transformations)
 - Read [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain (Rosenblatt 1958)](https://homepages.math.uic.edu/~lreyzin/papers/rosenblatt58.pdf)
 - Read [Statistical Modeling: The Two Cultures (Breiman 2001)](https://www2.math.uu.se/~thulin/mm/breiman.pdf)
 - Read [The Epic Story of Maximum Likelihood (Stigler 2008)](https://arxiv.org/pdf/0804.2996)
@@ -85,7 +85,7 @@ You will  need to watch one lecture, read three chapters, and write one lab.
 - Watch [▶️ Lecture 3: MetaCircularEvaLuAtor!]()
 - Read [📖 Chapter 2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides)
 - Read [📖 Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus)
-- Read [📖 Chapter 2.3 From Performance Primitives to Linear Solvers](./book.md#23-from-performance-primitives-to-linear-solvers)
+- Read [📖 Chapter 2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices)
 - Write [✍️ Lab 3. Tensor++ and Matrix Decompositions](./lab.md#lab-3-tensor-and-matrix-decompositions)
 
 Optional reading consists of reading historical papers on array programming languages and numerical scientific computing.
@@ -154,7 +154,7 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 **Lab 3: Tensor++ and Matrix Decompositions**
 
 - Extend `Tensor` which we developed in [Chapter 2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides), [Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus) with native implementations of the operations from Lab 1
-- Extend `borscht.linalg.solve()` which we developed in [Chapter 2.3 From Performance Primitives to Linear Solvers](./book.md#23-from-performance-primitives-to-linear-solvers) with matrix decompositions
+- Extend `borscht.linalg.solve()` which we developed in [Chapter 2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices) with matrix decompositions
 
 **Lab 4: Accelerating Matmul with Tiles and Layouts**
 
