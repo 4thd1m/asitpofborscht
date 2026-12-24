@@ -32,8 +32,8 @@ In week 1, you will be gently introduced to language modeling with the bigram mo
 using the stochastic and infinitely continuous software 2.0 programming language <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;"> `borscht.Tensor`. You will need to watch one lecture, read two chapters, and write one lab.
 
 - Watch [▶️ Lecture 1: Hello Tensor]()
-- Read [📖 Chapter 1.1 From Deterministic to Stochastic Logic](./book.md#11-from-deterministic-to-stochastic-logic)
-- Read [📖 Chapter 1.2 Next Token Prediction is Classification and Compression](./book.md#12-next-token-prediction-is-classification-and-compression)
+- Read [📖 §1.1 From Deterministic to Stochastic Logic](./book.md#11-from-deterministic-to-stochastic-logic)
+- Read [📖 §1.2 Next Token Prediction is Classification and Compression](./book.md#12-next-token-prediction-is-classification-and-compression)
 - Write [✍️ Lab 1. Elements of Tensors]()
 
 Optional reading consists of SITP's Intermezzo chapters, which formalizes the notions of uncertainty from probability,
@@ -46,7 +46,7 @@ Onegin Concerning the Connection of Samples in Chains (Markov 1913)](https://alp
 - Read [A Mathematical Theory of Communication (Shannon 1948)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
 - Read [A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (McCarthy et al. 1955)](http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf)
 
-> Note: reading <span class="smallcaps">SITP</span> Chapter 1.1 and Chapter 1.2 consists of watching four embedded lectures from Stanford CS109 Probability for Computer Scientists.
+> Note: reading <span class="smallcaps">SITP</span> §1.1 and §1.2 consists of watching four embedded lectures from Stanford CS109 Probability for Computer Scientists.
 > - Watch Embedded [Stanford CS109 Probability for Computer Scientists Lecture 3: What is Probability?](./book.md#probability)
 > - Watch Embedded [Stanford CS109 Probability for Computer Scientists Lecture 6: Random Variables and Expectation](./book.md#random-variable-1)
 > - Watch Embedded [Stanford CS109 Probability for Computer Scientists Lecture 11: Joint Distributions](./book.md#joint-distribution)
@@ -59,8 +59,8 @@ The perceptron forms a single neuron in a neural network.
 You will need to watch one lecture, read two chapters, and write one lab.
 
 - Watch [▶️ Lecture 2: I Perceive You]()
-- Read [📖 Chapter 1.3 From Discrete to Dimensional Data](./book.md#13-from-discrete-to-dimensional-data)
-- Read [📖 Chapter 1.4 Parameterizing Classification with Probabilistic Models](./book.md#14-parameterizing-classification-with-probabilistic-models)
+- Read [📖 §1.3 From Discrete to Dimensional Data](./book.md#13-from-discrete-to-dimensional-data)
+- Read [📖 §1.4 Parameterizing Classification with Probabilistic Models](./book.md#14-parameterizing-classification-with-probabilistic-models)
 - Write [✍️ Lab 2.]()
 
 Optional reading consists of continuing to read SITP's Intermezzo chapter,
@@ -72,7 +72,7 @@ which formalizes the notion of dimensionality from linear algebra, as well as hi
 - Read [Statistical Modeling: The Two Cultures (Breiman 2001)](https://www2.math.uu.se/~thulin/mm/breiman.pdf)
 - Read [The Epic Story of Maximum Likelihood (Stigler 2008)](https://arxiv.org/pdf/0804.2996)
 
-> Note: reading <span class="smallcaps">SITP</span> Chapter 1.3 and Chapter 1.4 consists of watching four embedded lectures from Stanford CS109 Probability for Computer Scientists.
+> Note: reading <span class="smallcaps">SITP</span> §1.3 and §1.4 consists of watching four embedded lectures from Stanford CS109 Probability for Computer Scientists.
 
 
 **Week 3. MetaCircularEvaLuAtor! ↩️**
@@ -83,9 +83,9 @@ This implementation of `borscht.Tensor` will be incrementally evolved to support
 You will  need to watch one lecture, read three chapters, and write one lab.
 
 - Watch [▶️ Lecture 3: MetaCircularEvaLuAtor!]()
-- Read [📖 Chapter 2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides)
-- Read [📖 Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus)
-- Read [📖 Chapter 2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices)
+- Read [📖 §2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides)
+- Read [📖 §2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus)
+- Read [📖 §2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices)
 - Write [✍️ Lab 3. Tensor++ and Matrix Decompositions](./lab.md#lab-3-tensor-and-matrix-decompositions)
 
 Optional reading consists of reading historical papers on array programming languages and numerical scientific computing.
@@ -102,7 +102,7 @@ In week 4, you will be accelerating the implementation of <img class="icon" src=
 by implementing GPU kernels. You will need to watch one lecture, read one chapter, and write one lab.
 
 - Watch [▶️ Lecture 4: GPUs Go Brrr]()
-- Read [📖 Chapter 2.4 Accelerating Matrix Multiplication on GPUs](./book.md#24-accelerating-matrix-multiplication-on-gpus)
+- Read [📖 §2.4 Accelerating Matrix Multiplication on GPUs](./book.md#24-accelerating-matrix-multiplication-on-gpus)
 - Write [✍️ Lab 4. Accelerating Matmul with Tiles and Layouts](./lab.md#lab-4-accelerating-matmul-with-tiles-and-layouts)
 
 **Week 5. King - Man + Queen = 👸**
@@ -110,8 +110,8 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 *Modeling Language with Multi Layer Perceptrons*
 
 - Watch [▶️ Lecture 5]()
-- Read [📖 Chapter 3.1 Learning Static Representations with FFNs](./book.md#31-learning-static-representations-with-ffns)
-- Read [📖 Chapter 3.2 Iterative Optimization](./book.md#32-iterative-optimization)
+- Read [📖 §3.1 Learning Static Representations with FFNs](./book.md#31-learning-static-representations-with-ffns)
+- Read [📖 §3.2 Iterative Optimization](./book.md#32-iterative-optimization)
 - Write [Lab 5. Embedding Projector]()
 
 **Week 6. Plato's Cave 𐦂𖨆𐀪𖠋**
@@ -119,9 +119,9 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 *Modeling Language with Conv Nets, Recurrent Nets, and Transformers*
 
 - Watch [▶️ Lecture 6]()
-- Read [📖 Chapter 3.3 Learning Representations with CNNs](./book.md#33-learning-representations-with-cnns)
-- Read [📖 Chapter 3.4 Learning Representations with RNNs](./book.md#34-learning-representations-with-rnns)
-- Read [📖 Chapter 3.5 Learning Representations with GPTs](./book.md#35-learning-dynamic-representations-with-gpts)
+- Read [📖 §3.3 Learning Representations with CNNs](./book.md#33-learning-representations-with-cnns)
+- Read [📖 §3.4 Learning Representations with RNNs](./book.md#34-learning-representations-with-rnns)
+- Read [📖 §3.5 Learning Representations with GPTs](./book.md#35-learning-dynamic-representations-with-gpts)
 - Write [✍️ Lab 6. Vision Language Action Model]()
 
 **Week 7. AutoNabla (≧∇≦)**
@@ -129,8 +129,8 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 *Implementing* <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;"> `borscht.Tensor.backward()`
 
 - Watch [▶️ Lecture 7]()
-- Read [📖 Chapter 4.1 Automatic Differentiation with Backpropagation](./book.md#41-automatic-differentiation-with-backpropagation)
-- Read [📖 Chapter 4.2 Gradient Based Optimization](./book.md#42-gradient-based-optimization)
+- Read [📖 §4.1 Automatic Differentiation with Backpropagation](./book.md#41-automatic-differentiation-with-backpropagation)
+- Read [📖 §4.2 Gradient Based Optimization](./book.md#42-gradient-based-optimization)
 - Write [✍️ Lab 7. Custom Autograd Backwards for VLA](./lab.md#lab-7-custom-autograd-backwards-for-vla)
 
 **Week 8. Don't Think 🤔 (TODO)**
@@ -153,12 +153,12 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 
 **Lab 3: Tensor++ and Matrix Decompositions**
 
-- Extend `Tensor` which we developed in [Chapter 2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides), [Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus) with native implementations of the operations from Lab 1
-- Extend `borscht.linalg.solve()` which we developed in [Chapter 2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices) with matrix decompositions
+- Extend `Tensor` which we developed in [§2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides), [§2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus) with native implementations of the operations from Lab 1
+- Extend `borscht.linalg.solve()` which we developed in [§2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices) with matrix decompositions
 
 **Lab 4: Accelerating Matmul with Tiles and Layouts**
 
-- Extend `Tensor.__matmul__` which we developed in [Chapter 2.4 Accelerating Matrix Multiplication on GPUs](./book.md#24-accelerating-matrix-multiplication-on-gpus) with an alternatively accelerated matrix multiplication using cuteDSL
+- Extend `Tensor.__matmul__` which we developed in [§2.4 Accelerating Matrix Multiplication on GPUs](./book.md#24-accelerating-matrix-multiplication-on-gpus) with an alternatively accelerated matrix multiplication using cuteDSL
 
 **Lab 5**
 
@@ -166,4 +166,4 @@ by implementing GPU kernels. You will need to watch one lecture, read one chapte
 
 **Lab 7: Custom Autograd Backwards for VLA**
 
-- Extend `Tensor.backward()` which we developed in [Chapter 4.1 Automatic Differentiation with Backpropagation](./book.md#41-automatic-differentiation-with-backpropagation) with accelerated VLA operations from Lab 6
+- Extend `Tensor.backward()` which we developed in [§4.1 Automatic Differentiation with Backpropagation](./book.md#41-automatic-differentiation-with-backpropagation) with accelerated VLA operations from Lab 6

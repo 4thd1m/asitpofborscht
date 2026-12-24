@@ -2254,3 +2254,199 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+// Leader lines, drawn like the links of Interactive Figure 1.3.4.1
+// (assets/gdot): dashed, with a dot at each end. Mark the piece a line starts
+// from with \htmlClass{lead-src-NAME}{…} in display math, and the piece it ends
+// at with \htmlClass{lead-dst-NAME}{…} in the same display, or with the class
+// lead-dst-NAME on any element of the same .dual (a figure's controls, say).
+// Add lead-blue, -orange, -green, -purple or -red to the source's classes to
+// key the line with that .okabe-* color. An SVG laid over the .dual (or over
+// the display, outside one) draws them, again whenever it changes size or the
+// fonts finish loading. A line keeps clear of all else drawn there (glyphs,
+// figures, controls), trying in turn: an S-curve, leaving its source and
+// arriving at its target vertically (if steep enough); for a target off to one side, straight
+// out of the source sideways and then an S-bend into the target, begun as
+// soon as it clears; and a loop around the right (failing that, left) of both.
+document.addEventListener("DOMContentLoaded", function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var GAP = 4;  // px between a piece's ink and a line's end, as in the figure
+  var PAD = 3;  // px a line keeps clear of other ink
+  var SRC = '[class*="lead-src-"]';
+  var SOLID = "svg, img, canvas, input, button, select, textarea";
+
+  // What an element draws, as client rects with the nodes they came from: its
+  // text, its SVGs, images and controls, and any box it gives a border. Not its
+  // own box: a KaTeX span's follows its struts, far taller than its glyphs
+  // (and its vlists end in a zero-width space as tall as the stack), and a
+  // flex cell's can be far wider than what it holds.
+  function inks(root) {
+    var out = [];
+    function take(n, r) { if (r.width && r.height) out.push({ n: n, r: r }); }
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var range = document.createRange();
+    for (var t; (t = walk.nextNode()); ) {
+      if (!t.data.replace(/[\s\u200b]/g, "") || t.parentNode.closest(".lead-svg")) continue;
+      range.selectNodeContents(t);
+      take(t, range.getBoundingClientRect());
+    }
+    [root].concat(Array.prototype.slice.call(root.querySelectorAll("*"))).forEach(function (n) {
+      if (n.closest(".lead-svg")) return;
+      if (n.matches(SOLID)) return take(n, n.getBoundingClientRect());
+      if (n instanceof SVGElement) return;
+      if (parseFloat(getComputedStyle(n).borderTopWidth)) take(n, n.getBoundingClientRect());
+    });
+    return out;
+  }
+
+  function box(el, o) {
+    var b = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
+    var rs = inks(el).map(function (q) { return q.r; });
+    if (!rs.length) rs = [el.getBoundingClientRect()];
+    rs.forEach(function (r) {
+      b.l = Math.min(b.l, r.left - o.left); b.r = Math.max(b.r, r.right - o.left);
+      b.t = Math.min(b.t, r.top - o.top); b.b = Math.max(b.b, r.bottom - o.top);
+    });
+    b.cx = (b.l + b.r) / 2; b.cy = (b.t + b.b) / 2;
+    return b;
+  }
+
+  // A path is a list of cubics, each [from, control, control, to].
+  function lerp(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+  function line(a, b) { return [a, lerp(a, b, 1 / 3), lerp(a, b, 2 / 3), b]; }
+  function at(p, t) {
+    var u = 1 - t;
+    return [0, 1].map(function (k) {
+      return u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k];
+    });
+  }
+  // How many of a path's samples, taken every few px along its length so no
+  // glyph slips between them, fall on other ink; counting stops at `stop`.
+  function hits(path, walls, stop) {
+    var count = 0;
+    for (var s = 0; s < path.length; s++) {
+      var p = path[s], len = 0, prev = p[0];
+      for (var i = 1; i <= 16; i++) {
+        var c = at(p, i / 16);
+        len += Math.hypot(c[0] - prev[0], c[1] - prev[1]);
+        prev = c;
+      }
+      var n = Math.max(8, Math.ceil(len / 3));
+      for (var i = 0; i <= n; i++) {
+        var q = at(p, i / n);
+        for (var j = 0; j < walls.length; j++) {
+          var w = walls[j];
+          if (q[0] > w.l - PAD && q[0] < w.r + PAD && q[1] > w.t - PAD && q[1] < w.b + PAD) {
+            if (++count >= stop) return count;
+            break;
+          }
+        }
+      }
+    }
+    return count;
+  }
+
+  // The first candidate that clears, else the one that crosses least.
+  function route(S, T, walls) {
+    var best = null, fewest = Infinity;
+    function tryPath(p) {
+      var n = hits(p, walls, fewest);
+      if (n < fewest) { fewest = n; best = p; }
+      return n === 0;
+    }
+    var up = T.cy < S.cy;
+    var a = [S.cx, up ? S.t - GAP : S.b + GAP], b = [T.cx, up ? T.b + GAP : T.t - GAP];
+    var bend = (b[1] - a[1]) / 2;
+    // Only if it drops at least a quarter of its run: flatter, it reads as a
+    // line run sideways into the top of the target, not out of one and into
+    // the other, and the side route below does better.
+    var drop = (b[1] - a[1]) * (up ? -1 : 1);
+    if (drop > 0 && drop * 4 >= Math.abs(b[0] - a[0]) && tryPath([[a, [a[0], a[1] + bend], [b[0], b[1] - bend], b]])) return best;
+    if (T.l > S.r || T.r < S.l) {
+      // Out of the source's side (its middle, or higher or lower on it), into
+      // the target's (its middle, or nearer the source's row).
+      var dir = T.l > S.r ? 1 : -1;
+      var x0 = dir > 0 ? S.r + GAP : S.l - GAP, x1 = dir > 0 ? T.l - GAP : T.r + GAP;
+      var ys = [0, -0.2, 0.2, -0.35, 0.35].map(function (f) { return S.cy + f * (S.b - S.t); });
+      var ye = [0, -0.25, 0.25].map(function (f) { return T.cy + f * (T.b - T.t); });
+      for (var e = 0; e < ye.length; e++) {
+        for (var k = 0; k < ys.length; k++) {
+          var a1 = [x0, ys[k]], b1 = [x1, ye[e]];
+          for (var x = x0; (x1 - x) * dir > 20; x += 6 * dir) {
+            var m = [x, a1[1]], h = (x1 - x) / 2;
+            var bendIn = [m, [x + h, a1[1]], [x1 - h, b1[1]], b1];
+            if (tryPath(x === x0 ? [bendIn] : [line(a1, m), bendIn])) return best;
+          }
+        }
+      }
+    }
+    for (var side = 1; side >= -1; side -= 2) {
+      var a2 = [side > 0 ? S.r + GAP : S.l - GAP, S.cy], b2 = [side > 0 ? T.r + GAP : T.l - GAP, T.cy];
+      var xa = side > 0 ? Math.max(a2[0], b2[0]) : Math.min(a2[0], b2[0]);
+      for (var dx = 10; dx <= 400; dx += 6) {
+        var xs = xa + side * dx;
+        if (tryPath([[a2, [xs, a2[1]], [xs, b2[1]], b2]])) return best;
+      }
+    }
+    return best;
+  }
+
+  function el(parent, tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e);
+    return e;
+  }
+
+  function draw(scope) {
+    var old = scope.querySelector(":scope > .lead-svg");
+    if (old) old.remove();
+    var o = scope.getBoundingClientRect();
+    if (!o.width) return;
+    if (getComputedStyle(scope).position === "static") scope.style.position = "relative";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "lead-svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", o.width);
+    svg.setAttribute("height", o.height);
+    var all = inks(scope);
+
+    scope.querySelectorAll(SRC).forEach(function (src) {
+      var cls = src.getAttribute("class");
+      var m = /(?:^|\s)lead-src-(\S+)/.exec(cls);
+      var dst = m && scope.querySelector(".lead-dst-" + CSS.escape(m[1]));
+      if (!dst) return;
+      var walls = all.filter(function (q) { return !src.contains(q.n) && !dst.contains(q.n); })
+        .map(function (q) {
+          return { l: q.r.left - o.left, r: q.r.right - o.left, t: q.r.top - o.top, b: q.r.bottom - o.top };
+        });
+      var path = route(box(src, o), box(dst, o), walls);
+      var c = /(?:^|\s)lead-(blue|orange|green|purple|red)(?:\s|$)/.exec(cls);
+      var key = c ? "okabe-" + c[1] : "";
+      el(svg, "path", {
+        class: key,
+        d: "M" + path[0][0] + path.map(function (p) { return "C" + p[1] + " " + p[2] + " " + p[3]; }).join(""),
+      });
+      [path[0][0], path[path.length - 1][3]].forEach(function (q) {
+        el(svg, "circle", { class: key, cx: q[0], cy: q[1], r: 2.4 });
+      });
+    });
+    scope.appendChild(svg);
+  }
+
+  var scopes = [];
+  document.querySelectorAll(".katex-display").forEach(function (d) {
+    if (!d.querySelector(SRC)) return;
+    var scope = d.closest(".dual") || d;
+    if (scopes.indexOf(scope) < 0) scopes.push(scope);
+  });
+  if (!scopes.length) return;
+  function drawAll() { scopes.forEach(draw); }
+  if ("ResizeObserver" in window) {
+    var ro = new ResizeObserver(function (entries) { entries.forEach(function (e) { draw(e.target); }); });
+    scopes.forEach(function (d) { ro.observe(d); });
+  }
+  drawAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+  window.addEventListener("load", drawAll);
+});

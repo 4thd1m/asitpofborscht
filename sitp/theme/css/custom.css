@@ -1564,6 +1564,30 @@ p:has(+ ul) {
   grid-template-columns: 100% calc(var(--margin-note-offset) - 1.5rem);
 }
 
+/* Variant of `.dual` whose first cell is a formula wider than half the text
+   column: it keeps its natural width and the second cell gets what is left,
+   instead of the formula running under the second cell; when that is under
+   16em, the second cell wraps below. Under the 740px breakpoint it stacks like
+   any `.dual`. */
+@media (min-width: 741px) {
+  .dual.dual-fit {
+    display: flex;
+    flex-wrap: wrap;
+    /* room for a leader line bending between the two cells */
+    column-gap: 1.5em;
+  }
+
+  .dual.dual-fit> :first-child {
+    flex: 0 0 auto;
+  }
+
+  /* not :last-child: a leader-line overlay (absolutely positioned, so out of
+     the flex flow) can follow the second cell */
+  .dual.dual-fit> :not(:first-child) {
+    flex: 1 1 16em;
+  }
+}
+
 /* The margin cell's prompt would hang 7rem left of its box, i.e. on top of the
    first cell's code. Drop it inline above the box instead. Inline-block (rather
    than the breakpoint's `display: block`) puts it on the same line as the
@@ -2533,6 +2557,19 @@ html.ayu {
 
 .mark-good {
   color: var(--mark-good);
+}
+
+.mark-pending {
+  color: var(--mark-pending);
+}
+
+/* A task-list mark inside math, boxed like the checkboxes below:
+   \htmlClass{recipe-mark mark-good}{\checkmark} for a done step of the design
+   recipe, \htmlClass{recipe-mark mark-pending}{\textbf{?}} for one to come. */
+.katex .recipe-mark {
+  border: 0.1em solid currentColor;
+  border-radius: 0.2em;
+  padding: 0 0.15em;
 }
 
 /* Task lists (`- [x]` done, `- [ ]` still to come), which mdBook renders as
@@ -4921,6 +4958,30 @@ circle.gdot-link-out {
   opacity: 0.6;
 }
 
+/* The two plots alone, with the sliders between them (the .gdot-plots cell
+   of §1.3.5's design recipe, itself the .gdot), stacked in one column and
+   showing the same w as the full figure. */
+.gdot-plots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.gdot-plots .gdot-fig {
+  width: min(30rem, 100%);
+}
+
+/* That recipe is the panel its pipeline's g_θ opens into, so its .dual-fit
+   loses the panel's padding (2.4rem) from the text column, and the plots
+   wrap under 𝓛 unless their cell may start below .dual-fit's 16em. They
+   take what the formula leaves, a little under their 16em, and keep beside it. */
+@media (min-width: 741px) {
+  .gdot-inside.dual-fit> :not(:first-child) {
+    flex-basis: 14em;
+  }
+}
+
 /* The plot. Text is set in KaTeX's faces, which the page has already loaded
    for its formulas, so the labels read as the matplotlib (usetex) original. */
 .gdot-fig {
@@ -5165,4 +5226,30 @@ circle.gdot-link-out {
   .gdot-controls {
     display: none;
   }
+}
+
+/* Leader lines over display math (and its .dual), drawn by theme/js/custom.js
+   from \htmlClass{lead-src-NAME}{…} to \htmlClass{lead-dst-NAME}{…} or an element
+   of class lead-dst-NAME, styled as the links of Interactive Figure 1.3.4.1
+   (.gdot-link). In --fg unless the source
+   names an .okabe-* color, which the script puts on the line and its dots. */
+.lead-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--fg);
+}
+
+.lead-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+}
+
+.lead-svg circle {
+  fill: currentColor;
 }

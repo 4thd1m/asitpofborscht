@@ -8,14 +8,14 @@
 
 Extend `borscht.Tensor` with natively accelerated code
 
-- Extend `Tensor` which we developed in [Chapter 2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides), [Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus) with native implementations of the operations from Lab 1
-- Extend `borscht.linalg.solve()` which we developed in [Chapter 2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices) with matrix decompositions
+- Extend `Tensor` which we developed in [§2.1 Virtualizing Shapes with Strides](./book.md#21-virtualizing-shapes-with-strides), [§2.2 Accelerating Basic Linear Algebra on CPUs](./book.md#22-accelerating-basic-linear-algebra-on-cpus) with native implementations of the operations from Lab 1
+- Extend `borscht.linalg.solve()` which we developed in [§2.3 From Multiplying to Decomposing Matrices](./book.md#23-from-multiplying-to-decomposing-matrices) with matrix decompositions
 
 ## Lab 4: Accelerating Matmul with Tiles and Layouts
 
 Extend `borscht.Tensor` with cutedsl, and triton
 
-- Extend `Tensor.__matmul__` which we developed in [Chapter 2.4 Accelerating Matrix Multiplication on GPUs](./book.md#24-accelerating-matrix-multiplication-on-gpus) with an alternatively accelerated matrix multiplication using cuteDSL
+- Extend `Tensor.__matmul__` which we developed in [§2.4 Accelerating Matrix Multiplication on GPUs](./book.md#24-accelerating-matrix-multiplication-on-gpus) with an alternatively accelerated matrix multiplication using cuteDSL
 
 <!-- ## Lab 5
 
@@ -23,4 +23,4 @@ Extend `borscht.Tensor` with cutedsl, and triton
 
 ## Lab 7: Custom Autograd Backwards for VLA
 
-- Extend `Tensor.backward()` which we developed in [Chapter 4.1 Automatic Differentiation with Backpropagation](./book.md#41-automatic-differentiation-with-backpropagation) with accelerated VLA operations from Lab 6 -->
+- Extend `Tensor.backward()` which we developed in [§4.1 Automatic Differentiation with Backpropagation](./book.md#41-automatic-differentiation-with-backpropagation) with accelerated VLA operations from Lab 6 -->

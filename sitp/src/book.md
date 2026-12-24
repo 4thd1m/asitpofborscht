@@ -336,7 +336,7 @@ Put shortly, software 2.0 is built by programming continuous mathematics on high
 > In which we transition from the deterministic and discretely finite software 1.0 of the symbolists to the stochastic and infinitely continuous software 2.0 of the connectionists, effectively rediscovering the pre-history of deep learning spanning from 1948 to 2003. We train our first language models using the deep learning framework <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`. In [Chapter 2](#2-the-parallelized-multidimensional-array), we will implement <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` itself. 
 
 ### 1.1 From Deterministic to Stochastic Logic
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [§1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
 
 > <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we have our first encounter with language modeling via <span class="smallcaps">GPT-2</span>'s next-token prediction, and the primary elements of probability theory used — random variables, their distributions which are represented with their computational counterpart of the multidimensional array — define the conditional as the joint over the marginal using <span class="mod">Tensor</span> reductions and broadcasting, followed by deriving the chain rule. <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`. <br style="clear: both;">
 
@@ -353,7 +353,7 @@ Put shortly, software 2.0 is built by programming continuous mathematics on high
 
 #### 1.1.1 From Variables to Random Variables
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.2 $\rightarrow$](#112-probability-as-array-programming)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.1.2 $\rightarrow$](#112-probability-as-array-programming)</small>
 
 <div class="gpt2-widget" style="
   font-family: var(--mono-font, 'Source Code Pro', monospace);
@@ -494,7 +494,7 @@ as opposed to a **continuous random variable** with a **probability density func
 
 #### 1.1.2 Probability as Array Programming
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.1](#111-from-variables-to-random-variables) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.3 $\rightarrow$](#113-the-joint-and-marginal-with-tensor-broadcasting)</small>
+<small class="secnav">[$\leftarrow$ §1.1.1](#111-from-variables-to-random-variables) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.1.3 $\rightarrow$](#113-the-joint-and-marginal-with-tensor-broadcasting)</small>
 
 <div  class="dropcap">
 
@@ -621,7 +621,7 @@ In some sense that's all there is to large language models.
 
 #### 1.1.3 The Joint and Marginal with Tensor Broadcasting
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.2](#112-probability-as-array-programming) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.4 $\rightarrow$](#114-the-inference-of-conditional-with-chain-rule-and-independance)</small>
+<small class="secnav">[$\leftarrow$ §1.1.2](#112-probability-as-array-programming) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.1.4 $\rightarrow$](#114-the-inference-of-conditional-with-chain-rule-and-independance)</small>
 
 <div class="dropcap">
 
@@ -762,7 +762,7 @@ Transliterating this to <img class="icon" src="./assets/borscht.webp" alt="" sty
 
 #### 1.1.4 The Inference of Conditional with Chain Rule and Independance
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.1.5 $\rightarrow$](#115-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.1.5 $\rightarrow$](#115-history-summary-and-further-reading)</small>
 
 After generalizing the notion of a distribution into a joint distribution, and recovering marginals from said joint, we are now finally ready to backtrack to refining the notion of the conditional.
 $p_{\cin{W_1}, \cout{W_2}}(\cin{\text{to}}, \cout{\text{meet}})=\frac{0.16}{0.2}=0.8$.
@@ -809,7 +809,7 @@ More generally,
 
 #### 1.1.5 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ Chapter 1.1.4](#114-the-inference-of-conditional-with-chain-rule-and-independance) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [Chapter 1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
+<small class="secnav">[$\leftarrow$ §1.1.4](#114-the-inference-of-conditional-with-chain-rule-and-independance) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
 
 In summary,
 
@@ -834,10 +834,10 @@ We are now ready to transition from *evaluating* distributions with probability 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
 ### 1.2 Next Token Prediction is Classification and Compression
-<small class="secnav">[$\leftarrow$ Chapter 1.1](#11-from-deterministic-to-stochastic-logic) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
+<small class="secnav">[$\leftarrow$ §1.1](#11-from-deterministic-to-stochastic-logic) [$\uparrow$ Table of Contents](#table-of-contents) [§1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
 
 > <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;">  In which we shift our perspective from coding deterministic variables with software 1.0 to recovering, inferring, or estimating random variables (and thus their distributions) with software 2.0; settle for good rather than perfect by implementing our first language model by counting [Ngram](https://en.wikipedia.org/wiki/Word_n-gram_language_model) conditionals with Markovian bias following Markov in 1913 and Shannon in 1948; evaluate such language model based on it's ability to compress;
-understand how intelligence is both prediction and compression using two sides of the same coin — probability theory and information theory; which all prepares us for [Chapter 1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data) where we modify both the method and architecture from counting ngrams to estimating the parameters of a perceptron, following McCullough and Pitts in 1943, and Rosenblatt in 1958. <br style="clear: both;">
+understand how intelligence is both prediction and compression using two sides of the same coin — probability theory and information theory; which all prepares us for [§1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data) where we modify both the method and architecture from counting ngrams to estimating the parameters of a perceptron, following McCullough and Pitts in 1943, and Rosenblatt in 1958. <br style="clear: both;">
 
 <!-- > [!NOTE]
 > <img class="owl" src="./assets/owl.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> This is an important chapter for the method of maximum likelihood estimation, as well as the evaluation of bias variance tradeoff and the curse of dimensionality will be applied to linear models in the following sections. Moreover, in [Chapter 3. Self-Supervised Sequence Modeling with Deep Networks](#3-self-supervised-sequence-modeling-with-deep-networks), we will explore how deep nets solve the bias variance tradeoff and the curse of dimensionality with double descent and decomposition respectively. Make sure to read carefully. <br style="clear: both;"> -->
@@ -853,7 +853,7 @@ understand how intelligence is both prediction and compression using two sides o
 </div>
 
 #### 1.2.1 The Estimation of Software 2.0
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [Chapter 1.2.2 $\rightarrow$](#122-estimating-the-counts-of-markov-biased-conditionals)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.2 $\rightarrow$](#122-estimating-the-counts-of-markov-biased-conditionals)</small>
 
 <div class="dropcap">
 
@@ -879,7 +879,7 @@ are given data (in statistical jargon, observe samples) like the internet and wo
 namely a $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})$ like <span class="smallcaps">GPT-2</span>.
 Because distributions are functions, statistical estimation is also known as **function approximation**<span class="defnote">**function approximation**</span>.
 For large language models like <span class="smallcaps">GPT-2</span>, such a conditional is the probability of the next word given those that have already occured, provided by the user's prompt.
-In [Chapter 1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic),
+In [§1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic),
 we saw that with the input text `"Hello world, nice to meet"` as the history $\mathbf{x}$,
 <span class="smallcaps">GPT-2</span> produces a conditional distribution with a <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor` of `.shape` `(V,)` which corresponds to a vector with support in $\reals^{|V|}$
 — since we are only taking the top 10 most likely words though, `.shape` is `(10,)` with support in $\reals^{10}$.
@@ -1050,7 +1050,7 @@ Stated once more, the trillion dollar question is the following:<br>
 **how do we go about estimating the conditional distribution $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})$?**.
 
 #### 1.2.2 Estimating the Counts of Markov Biased Conditionals
-<small class="secnav">[$\leftarrow$ Chapter 1.2.1](#121-the-estimation-of-software-20) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [Chapter 1.2.3 $\rightarrow$](#123-the-scoring-of-software-20)</small>
+<small class="secnav">[$\leftarrow$ §1.2.1](#121-the-estimation-of-software-20) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.3 $\rightarrow$](#123-the-scoring-of-software-20)</small>
 
 <div class="dropcap">
 
@@ -1128,7 +1128,7 @@ $$
 </div>
 
 #### 1.2.3 The Scoring of Software 2.0
-<small class="secnav">[$\leftarrow$ Chapter 1.2.2](#122-estimating-the-counts-of-markov-biased-conditionals) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [Chapter 1.2.4 $\rightarrow$](#124-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.2.2](#122-estimating-the-counts-of-markov-biased-conditionals) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.4 $\rightarrow$](#124-history-summary-and-further-reading)</small>
 
 <div class="dropcap">
 
@@ -1291,7 +1291,7 @@ Now we know precisely what we mean by "better" — **minimizing surprise, which 
 
 #### 1.2.4 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ Chapter 1.2.3](#123-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [Chapter 1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
+<small class="secnav">[$\leftarrow$ §1.2.3](#123-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
 
 In summary,
 
@@ -1326,7 +1326,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
 ### 1.3 From Discrete to Dimensional Data
-<small class="secnav">[$\leftarrow$ Chapter 1.2](#12-next-token-prediction-is-classification-and-compression) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
+<small class="secnav">[$\leftarrow$ §1.2](#12-next-token-prediction-is-classification-and-compression) [$\uparrow$ Table of Contents](#table-of-contents) [§1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
 > <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 0 -6px 0;"> In which we transition from counting non-parametric histograms to optimizing biologically inspired parametric perceptrons (corresponding to a single layer network of weights and biases) following [McCullough and Pitts in 1943](https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity), and implemented on am IBM 704 by [Rosenblatt in 1958](https://en.wikipedia.org/wiki/Perceptron) by maximizing the likelihood of Gaussian-distributed data which provides the mean squared error loss; expand our notion of the <span class="mod">Vector</span> (that is a <span class="mod">Tensor</span><sup>1</sup>) from the computer science perspective as a list of numbers to the geometric perspective as a point or coordinate in some basis; batch the evaluation of the perceptron over the entire data set with a <span class="mod">Matrix</span> <span class="mod">Vector</span> multiplication where the matrix is viewed as a matrix of data rather than a matrix applying a linear transform; and overall understanding the three step differentiable programming process of specifying a parameterized architecture; scoring it's parameters with a loss function, and optimizing such loss will carry us throughout the book;
 
@@ -1345,7 +1345,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 
 #### 1.3.1 Parameter Estimation of Software 2.0
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.2 $\rightarrow$](#132-analytic-geometry-as-array-programming)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.2 $\rightarrow$](#132-analytic-geometry-as-array-programming)</small>
 
 <div class="dropcap">
 
@@ -1394,11 +1394,11 @@ and is referred to as a **generative probabilistic model**<span class="defnote">
 
 In this chapter and the next, we implement the Perceptron model using all three different methods of classification
 to highlight their pros and cons.
-As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [Chapter 1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming).
-As discriminative probabilistic models, referred to by **logistic regression**<span class="defnote">**logistic regression**</span>, in [Chapter 1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models).
-As generative probabilistic models, referred to by **naive bayes**<span class="defnote">**naive bayes**</span>, in [Chapter 1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models).
+As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [§1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming).
+As discriminative probabilistic models, referred to by **logistic regression**<span class="defnote">**logistic regression**</span>, in [§1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models).
+As generative probabilistic models, referred to by **naive bayes**<span class="defnote">**naive bayes**</span>, in [§1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models).
 Before that, we introduce the definition of the Perceptron model along with the a general three step process for **differentiable programming**<span class="defnote">**differentiable programming**</span><span class="sidenote-number"></span><span class="sidenote">*See [(Plotkin 2018)](https://www.youtube.com/watch?v=xdINqzLNnwo) and [(Lecun 2018)](https://www.facebook.com/yann.lecun/posts/10155003011462143)*</span> of neural networks
-here in [Chapter 1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20).
+here in [§1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20).
 This process will be reused throughout our incremental complexification of model architecture from perceptrons all the way to transformers.
 
 Let us now introduce the biologically inspired artificial neuron more carefully. A circuit for the **perceptron** <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS229: Machine Learning Lecture 3](https://www.youtube.com/watch?v=HZ4cvaztQEs&list=PLA89DCFA6ADACE599&index=3)*</span><span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [CMU 10-715 Machine Learning Lecture 2 Perceptron](https://www.youtube.com/watch?v=ekZ9MoOOiR4&list=PL4YhK0pT0ZhWBzSBkMGzpnPw6sf6Ma0IX&index=2)*</span> is illustrated in Figure 1.1.3.1. Now, *rather* than produce the <span class="okabe-orange">output $p(y|x^{(1)}, \dots, x^{(t)})$</span> with a stochastic matrix containing probabilities estimated by *counting relative frequencies* like the Ngram on the left, the perceptron produces it by passing the <span class="okabe-blue">input $\mathbf{x}$</span> into the <span class="okabe-green">sum $\sum$ and squashing functions $\sigma$</span> with the sum being configured — in this case weighted — with <span class="okabe-purple">parameters $w$ and $b$</span> that are *scored and optimized*.
@@ -1425,7 +1425,7 @@ This then begs the question:
 
 <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{d}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
 
-We answer that shortly in [Chapter 1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming),
+We answer that shortly in [§1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming),
 expanding the use of the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`
 from programming with *stochasticity* to programming with *dimensionality* as well.
 For now, as a discriminant function, the Perceptron is a weighted sum of $x_{i}$'s and $w_{i}$'s,
@@ -1517,7 +1517,7 @@ corresponding to the Python's class [`__init__`](https://docs.python.org/3/refer
 Because the model is characterized or determined by parameters $\theta$,
 such **parameters must be estimated**<span class="defnote">**parameter estimation**</span> from the dataset $d:=\{(\mathbf{x}^{(i)}, y^{(i)})\}_{i=1}^{n}$. The way this is achieved is to **score** the quality of parameters with a measure known as the **loss function**<span class="defnote">**loss function**</span>,
 and subsequently find the parameters that **optimize**<span class="defnote">**optimization**</span> such objective, a process denoted by $\argmin$.
-This is similar to [Chapter 1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), which scored the quality of the Ngram model based on how well it was able to compress via perplexity.
+This is similar to [§1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), which scored the quality of the Ngram model based on how well it was able to compress via perplexity.
 So the problem of finding a *good* model reduces itself to finding a *good* set of parameters measured by the loss, which consists of general three step process which we call the **Design Recipe 2.0**<span class="defnote">**Design Recipe 2.0**</span><span class="sidenote-number"></span><span class="sidenote">*See the [original Software 1.0 Design Recipe](https://docs.racket-lang.org/htdf/index.html)*</span>
 which we turn to on each introduction of a new model architecture:
 
@@ -1548,7 +1548,7 @@ finding better and better approximations of the function for the phenomena of in
 That is, artificial intelligence is closer to the aspiration of a science by requiring many **experiments**<span class="defnote">**experimental science**</span> and **theory**<span class="defnote">**theoretical science**</span> building.
 
 #### 1.3.2 Analytic Geometry as Array Programming
-<small class="secnav">[$\leftarrow$ Chapter 1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.3 $\rightarrow$](#133-linear-algebra-as-array-programming)</small>
+<small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-linear-algebra-as-array-programming)</small>
 
 <div class="dropcap">
 
@@ -1562,7 +1562,7 @@ let us understand even *with* a good set of estimated parameters (that is after 
 
 <img class="mat_returns_to_die" src="./assets/mat_returns_to_die.webp" alt="" style="display: block; margin: 0 auto;">
 
-Recall that in [Chapter 1.1.2 Probability as Array Programming](#112-probability-as-array-programming) we introduced the notion of <span class="mod">Vector</span> *as* a list — similar to the vector data structure in Scheme, C++, and Rust —
+Recall that in [§1.1.2 Probability as Array Programming](#112-probability-as-array-programming) we introduced the notion of <span class="mod">Vector</span> *as* a list — similar to the vector data structure in Scheme, C++, and Rust —
 and saw how probability could be viewed *as* array programming, namely with flat arrays (i.e <span class="mod">Tensor</span><sup>1</sup>'s)
 as long as it's numbers were non-negative and normalized to 1.
 Viewed from the data-oriented perspective, a distribution is a list,
@@ -1840,7 +1840,7 @@ Let us understand the duality of the dot product.
 
 #### 1.3.3 Linear Algebra as Array Programming
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.2](#132-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.4 $\rightarrow$](#134-the-scoring-of-software-20)</small>
+<small class="secnav">[$\leftarrow$ §1.3.2](#132-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-the-scoring-of-software-20)</small>
 
 ('26 dec 23 wed)
 - DEFINE ch 1.3.3 linear algebra as array programming
@@ -1868,7 +1868,7 @@ Let us understand the duality of the dot product.
 
 #### 1.3.4 The Scoring of Software 2.0
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.3](#133-linear-algebra-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.5 $\rightarrow$](#135-the-optimization-of-scores-in-software-20)</small>
+<small class="secnav">[$\leftarrow$ §1.3.3](#133-linear-algebra-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-the-optimization-of-scores-in-software-20)</small>
 
 <div class="dropcap">
 
@@ -2054,7 +2054,7 @@ For a systematic procedure, we will need to proceed to step three of the Design 
 While we could go right on ahead to step three,
 before that, let us understand *why* we specifically use the mean squared error to score the parameter $\mathbf{w}$.
 We will follow a derivation from a set of probabilistic *assumptions*.
-Recall the *scoring* of the Ngram model in [Chapter 1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), namely, by it's ability to *minimize* the *perplexity*
+Recall the *scoring* of the Ngram model in [§1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), namely, by it's ability to *minimize* the *perplexity*
 which was a function of *entropy* or the average *information*.
 To score the Perceptron as a discriminant function, we'd like to do something similar
 and score it by it's **likelihood**<span class="defnote">**likelihood**</span>
@@ -2125,7 +2125,7 @@ $$
 
 #### 1.3.5 The Optimization of Scores in Software 2.0
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.4](#134-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.6 $\rightarrow$](#136-evaluation-with-bias-variance-tradeoff)</small>
+<small class="secnav">[$\leftarrow$ §1.3.4](#134-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-evaluation-with-bias-variance-tradeoff)</small>
 
 <div class="dropcap">
 
@@ -2133,30 +2133,54 @@ Perceptrons, which consist of parameters *weights* and *biases* are the foundati
 Step <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
 We completed step one by selecting a Perceptron, producing a *similarity* score of one input vectors with parameterized weight vectors via *dot product*, and discriminating the output space with an Iverson bracket.
 Step <span class="okabe-red recipe-step">②</span> of the Design Recipe is to score the parameters.
-We completed stee two by using the *mean squared loss*, which we derived from the *likelihood* of data
+We completed step two by using the *mean squared loss*, which we derived from the *likelihood* of data
 by reintroducing stochasticity into the model with an *error* or *noise* term that was randomly distributed according to a *Gaussian* distribution.
-We are now ready for the final step <span class="okabe-red recipe-step">③</span> of the Design Recipe. That is, to *optimize* the score. Since our score of the mean squared error is the negative log likelihood, finding the parameter that <span class="defnote">**minimization**</span>**minimizes** the score is equivalent to <span class="defnote">**maximum likelihood estimation**</span>**maximizing the likelihood**. We will <span class="defnote">**direct optimization**</span>**directly optimize** the loss by taking it's <span class="defnote">**derivative**</span>**derivative** which measures <span class="defnote">**sensitivity**</span>**sensitivity** or <span class="defnote">**rate of change**</span>**rate of change** and setting it to zero, and solving for $\mathbf{w}$.
+
+We are now ready for the final step <span class="okabe-red recipe-step">③</span> of the Design Recipe. That is, to *optimize* the score.
+For this, we need to expand our vocabulary
+of continuous mathematics once again to include the approximation of *differential calculus* in addition to our existing familiarity with the dimensionality of linear algebra and the stochasticity of probability theory. However, *because* the model architecture is the Perceptron
+which only consists of a linear matrix vector multiplication via dot product, the optimization will turn out to reduce
+to solving a linear system of equations with linear algbera
+which is a <span class="defnote">**direct method**</span>**direct optimization method**.
+This will stand in contrast to the iterative methods introduced in [§1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions).
 
 </div>
 
-<div class="dual">
+<div class="gdot">
+<div class="gdot-main">
+
+$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
+
+<div class="gdot-inside dual dual-fit">
 
 $$
 \begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \underbrace{g_{\theta}(x)}_{\text{step one}} \\
-\underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
+\mathscr{L}(\theta) &:= \htmlClass{lead-dst-L}{\frac{1}{n}\sum_{i=1}^{n}} \overbrace{\ell(\hat{y}^{(i)}, y^{(i)})}^{\substack{\mathclap{\displaystyle \htmlClass{lead-dst-ell}{(\cout{y} - \hat{y})^2}} \\[0.3em] \text{step two}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}}}} \circ \underbrace{g_{\theta}(x^{(i)})}_{\substack{\text{step one}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}} \\[0.3em] \mathclap{\displaystyle \htmlClass{lead-dst-g}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}}} \rule[-0.8em]{0pt}{0pt}}} \\
+\underbrace{ \underset{\theta} \argmin}_{\htmlClass{lead-src-w lead-orange}{\text{step three}\mathrlap{\,\htmlClass{recipe-mark mark-pending}{\textbf{?}}}} \rule[-0.6em]{0pt}{0pt}} \, \mathscr{L}(\theta) &= \htmlClass{lead-src-L lead-green}{\frac{1}{n}\sum_{i=1}^{n}} \htmlClass{lead-src-ell lead-green}{\big(\cout{y^{(i)}} - \htmlClass{lead-src-g lead-green}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}}\big)^2} \\
+&= \tfrac{1}{2}\Bigl[\bigl(\cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}}\bigr)^2 + \bigl(\cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}}\bigr)^2\Bigr] \\
+&= \tfrac{1}{2}\Bigl[\bigl(\cout{1} - \cparam{w_1}\bigr)^2 + \bigl(\cout{-1} - \cparam{w_2}\bigr)^2\Bigr] \\
+&= \tfrac{1}{2}\Bigl[\bigl(\cout{1} - \cparam{\htmlClass{gdot-lw1}{1.00}}\bigr)^2 + \bigl(\cout{-1} - \cparam{\htmlClass{gdot-lw2}{1.00}}\bigr)^2\Bigr] \\
+&= \tfrac{1}{2}\bigl[\htmlClass{gdot-l1}{0.00} + \htmlClass{gdot-l2}{4.00}\bigr] = \cfun{\htmlClass{gdot-ltot}{2.00}}
 \end{aligned}
 $$
 
-<div>
-
-- [x] *parameterize* the architecture with $g_{\theta}$
-- [x] *score* parameters with $\ell(\hat{y}, y)$
-- [ ] *optimize* the score with $\argmin \mathscr{L}(\theta)$
-
+<div class="gdot-plots">
+<div class="gdot-fig gdot-xfig"></div>
+<div class="gdot-ctl lead-dst-w"></div>
+<div class="gdot-fig gdot-lfig"></div>
 </div>
 
 </div>
+</div>
+</div>
+
+Recall from highschool that in order to find the minimum or maximum of a function,
+we find the point when there is no <span class="defnote">**rate of change**</span>**rate of change** by taking the derivative and setting it to zero, and solving for the <span class="defnote">**root finding**</span>**roots** of the derivative.
+While that is a <span class="defnote">**necessary condition**</span>**necessary condition** for to be a <span class="defnote">**global optimum**</span>**global optimum**
+it's not a <span class="defnote">**sufficient conditions**</span>**sufficient** one, for the point can be a <span class="defnote">**local optimum**</span>**local optimum**. To ensure the optimum was global, we could ensure the <span class="defnote">**curvature**</span>**curvture** was <span class="defnote">**concave**</span>**concave** or <span class="defnote">**convex**</span>**convex** — depending on whether the goal of optimization was to minimize or maximize the funciton — by taking the second derivative and analyzing it's sign.
+
+<!-- Since our score of the mean squared error is the negative log likelihood, <span class="defnote">**optimization**</span>**optimizing** the score means
+finding the parameter that <span class="defnote">**minimization**</span>**minimizes** the score is equivalent to <span class="defnote">**maximum likelihood estimation**</span>**maximizing the likelihood**. We will <span class="defnote">**direct optimization**</span>**directly optimize** the loss by taking it's <span class="defnote">**derivative**</span>**derivative** which measures <span class="defnote">**sensitivity**</span>**sensitivity** or <span class="defnote">**rate of change**</span>**rate of change** and setting it to zero, and solving for $\mathbf{w}$. -->
 
 ('26 dec 23 wed)
 - USE ch 1.3.5 optimization of scores in sw2.0
@@ -2170,7 +2194,7 @@ maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xm
 
 
 #### 1.3.6 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ Chapter 1.3.5](#135-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.3.5](#135-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
 
 <!-- <div class="video-row">
 
@@ -2208,7 +2232,7 @@ maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xm
 
 #### 1.3.7 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ Chapter 1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [Chapter 1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
+<small class="secnav">[$\leftarrow$ §1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
 For more on the **discriminative perceptron** corresponding to **single layer networks**,
 see [Elements of Statistical Learning (Hastie et al. 2009)](https://hastie.su.domains/ElemStatLearn/) Chapter 3. Linear Methods for Regression, [Deep Learning (Goodfellow et al. 2016)]() Chapter 5. Machine Learning Basics, and [Deep Learning (Bishop 2023)]() Chapter 4. Single Layer Networks: Regression. For more of a reference-type of reading, see [Probabilistic Machine Learning (Murphy 2022)](https://probml.github.io/pml-book/book1.html) Chapter 11. Linear Regression, and [Mathematics for Machine Learning (Deisenroth et al., 2020)]() Chapter 9. Linear Regression.
@@ -2228,7 +2252,7 @@ we can jump to and [Intermezzo I.4 Probability Spaces and their Distributions]()
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
 ### 1.4 From Exact to Approximate Solutions
-<small class="secnav">[$\leftarrow$ Chapter 1.3](#13-from-discrete-to-dimensional-data) [$\uparrow$ Table of Contents](#table-of-contents) [Intermezzo One $\rightarrow$](#intermezzo-one-the-language-of-continuous-mathematics)</small>
+<small class="secnav">[$\leftarrow$ §1.3](#13-from-discrete-to-dimensional-data) [$\uparrow$ Table of Contents](#table-of-contents) [Intermezzo One $\rightarrow$](#intermezzo-one-the-language-of-continuous-mathematics)</small>
 
 <div class="toc">
 
@@ -2240,11 +2264,11 @@ we can jump to and [Intermezzo I.4 Probability Spaces and their Distributions]()
 
 #### 1.4.1 Perceptron Redux with Discriminative Probabilistic Models
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#14-from-exact-to-approximate-solutions) [Chapter 1.4.2 $\rightarrow$](#142-perceptron-redux-two-with-generative-probabilistic-models)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#14-from-exact-to-approximate-solutions) [§1.4.2 $\rightarrow$](#142-perceptron-redux-two-with-generative-probabilistic-models)</small>
 
 #### 1.4.2 Perceptron Redux Two with Generative Probabilistic Models
 
-<small class="secnav">[$\leftarrow$ Chapter 1.4.1](#141-perceptron-redux-with-discriminative-probabilistic-models) [$\uparrow$ Table of Contents](#14-from-exact-to-approximate-solutions) <span></span></small>
+<small class="secnav">[$\leftarrow$ §1.4.1](#141-perceptron-redux-with-discriminative-probabilistic-models) [$\uparrow$ Table of Contents](#14-from-exact-to-approximate-solutions) <span></span></small>
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -2819,7 +2843,7 @@ by mapping events to the [0,1] number line (displayed in [Figure I.1]()), we cre
 So, starting with a sample space, we have to map outcomes to their state space with a random variable
 *before* we can evaluate their probabilities with a probability mass function, rather than evaluate them directly with a probability law.
 In other words, **the two types are not equivalent $p_X(x):\reals \to [0,1] \neq \mathbb{P}: \mathcal{F} \to [0,1]$**.
-For example, recall from [Chapter 1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic)
+For example, recall from [§1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic)
 <span class="smallcaps">GPT-2</span>'s <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.Tensor`](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) output `probs` when passed the input string `"Hello world, nice to"`:
 
 ```python
@@ -3208,7 +3232,7 @@ The first solution is to create a file with a `.py` suffix containing such expre
 The way to interpret the file is with `python file.py`, and colloquially, this file is known as a *script*, or *module*.
 If we put all of our deep learning framework in a *single* file and *only* depended on Python's standard library, we could actually distribute that single file.
 However, this doesn't scale when projects naturally consist of multiple files, so a *package* is a collection of modules, initialized by its `__init__.py`.
-We will talk about projects and distributions in [Chapter 2.2.4](#224-from-managed-python-to-native-c-cpython-api).
+We will talk about projects and distributions in [§2.2.4](#224-from-managed-python-to-native-c-cpython-api).
 
 From 50,000 ft, the internals of <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` are simply the following submodules,
 organized around the primary abstraction of all deep learning frameworks: the <span class="mod">Tensor</span>.
@@ -3245,12 +3269,12 @@ elif _SHELANG == "ISL":  from .tensor_nativecpu import Tensor1, full, mm # inter
 else: raise ValueError(f"SHELANG must be one of 'BSL', 'ISL', 'ISL+', 'ASL' but got {_SHELANG!r}")
 ```
 
-where `BSL` and `ISL` correspond to [Chapter 2.1](#21-from-logical-shapes-to-physical-storages) and [Chapter 2.2](#22-accelerating-matrix-multiplication-on-multi-core-processors) respectively, and `ISL+` to [Chapter 4.3](#43-from-multi-core-to-many-core-processors) (todo: wire up `ISL+` and `ASL`).
+where `BSL` and `ISL` correspond to [§2.1](#21-from-logical-shapes-to-physical-storages) and [§2.2](#22-accelerating-matrix-multiplication-on-multi-core-processors) respectively, and `ISL+` to [§4.3](#43-from-multi-core-to-many-core-processors) (todo: wire up `ISL+` and `ASL`).
 
 ---
 
 ### 2.1 From Logical Shapes to Physical Storages
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-multi-core-processors)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [§2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-multi-core-processors)</small>
 
 > <img class="borscht_mascot" src="./assets/borscht_mascot.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we implement the <span class="mod">Tensor</span> data structure from scratch in `tensor_managed.py`, the beginning student language (`BSL`) of <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`; dispel the namespace collision of the name "tensor"; virtualize logical shapes of arbitrary rank onto a single flat physical storage with strides; and construct, read, update, and test tensors with the running example of a matrix multiplication. <br style="clear: both;">
 
@@ -3284,7 +3308,7 @@ There is nothing more universal than a linear operation
 Down the rabbit hole we go!
 
 #### 2.1.1 Naming Tensors
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [Chapter 2.1.2 $\rightarrow$](#212-constructing-tensors)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [§2.1.2 $\rightarrow$](#212-constructing-tensors)</small>
 
 <div class="epigraph">
 
@@ -3406,7 +3430,7 @@ def _main():
 ```
 
 #### 2.1.2 Constructing Tensors
-<small class="secnav">[$\leftarrow$ Chapter 2.1.1](#211-naming-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [Chapter 2.1.3 $\rightarrow$](#213-reading-tensors)</small>
+<small class="secnav">[$\leftarrow$ §2.1.1](#211-naming-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [§2.1.3 $\rightarrow$](#213-reading-tensors)</small>
 
 Although Python does indeed have `@staticmethod` and `@classmethod` decorators,
 <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`'s constructors (factory methods) are free functions,
@@ -3574,7 +3598,7 @@ A computational `Tensor1` of shape $(d_0, \dots, d_n)$ aspirationally represents
 As is a logical shape virtualized onto physical storage, so too is a programmer's abstraction virtualized onto the machine's reality.
 
 #### 2.1.3 Reading Tensors
-<small class="secnav">[$\leftarrow$ Chapter 2.1.2](#212-constructing-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [Chapter 2.1.4 $\rightarrow$](#214-updating-tensors)</small>
+<small class="secnav">[$\leftarrow$ §2.1.2](#212-constructing-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [§2.1.4 $\rightarrow$](#214-updating-tensors)</small>
 
 Continuing with our running example, in order to test our matrix multiplication of $A$ and $B$, we need to be able to read tensors.
 Before we can even print $C$, we are not even able to print $A$ nor $B$:
@@ -3649,7 +3673,7 @@ r != self.ndim so elements = [
 ```
 
 #### 2.1.4 Updating Tensors
-<small class="secnav">[$\leftarrow$ Chapter 2.1.3](#213-reading-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [Chapter 2.1.5 $\rightarrow$](#215-testing-tensors)</small>
+<small class="secnav">[$\leftarrow$ §2.1.3](#213-reading-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [§2.1.5 $\rightarrow$](#215-testing-tensors)</small>
 
 Continuing with our running example of multiplying $C=AB$, now that we're able to construct $A$ and $B$, and read $A$ and $B$ (and thus $C$),
 we can now implement a routine to evaluate an expression of matrix multiplication.
@@ -3725,7 +3749,7 @@ v [   3.1416  3.1416  3.1416   ]       [ 29.6088   29.6088   ]
 This view lends itself more naturally to a computational transliteration,
 because we evaluate the matrix multiplication per-scalar, rather than per-vector.
 After checking the preconditions for a well-defined matrix multiplication, we allocate the output,
-alias the inputs and output with Hungarian notation shape suffixes (see [Chapter 1.1.3](#113-the-joint-marginal-conditional-and-chain-rule)),
+alias the inputs and output with Hungarian notation shape suffixes (see [§1.1.3](#113-the-joint-marginal-conditional-and-chain-rule)),
 and since $A$ and $B$ are virtualized, we map the logical indices $(i,k)$ and $(k,j)$ to physical ones with strides:
 
 ```python
@@ -3771,7 +3795,7 @@ In summary, we have now defined
 - the matrix multiplication algorithm, aspirationally representing the composition of linear transformations $L_1: \R^k \to \R^n$ and $L_2: \R^m \to \R^k$.
 
 #### 2.1.5 Testing Tensors
-<small class="secnav">[$\leftarrow$ Chapter 2.1.4](#214-updating-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [Chapter 2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-multi-core-processors)</small>
+<small class="secnav">[$\leftarrow$ §2.1.4](#214-updating-tensors) [$\uparrow$ Table of Contents](#21-from-logical-shapes-to-physical-storages) [§2.2 $\rightarrow$](#22-accelerating-matrix-multiplication-on-multi-core-processors)</small>
 
 Returning to our running example, the `Examples:` in the docstrings above are [doctests](https://docs.python.org/3/library/doctest.html):
 expressions entered into the interpreter alongside their expected output, which double as documentation *and* tests.
@@ -3792,7 +3816,7 @@ It is now time to accelerate our `Tensor1` with the Rust programming language!
 ---
 
 ### 2.2 Accelerating Matrix Multiplication on Multi Core Processors
-<small class="secnav">[$\leftarrow$ Chapter 2.1](#21-from-logical-shapes-to-physical-storages) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 2.3 $\rightarrow$](#23-from-multiplying-to-decomposing-matrices)</small>
+<small class="secnav">[$\leftarrow$ §2.1](#21-from-logical-shapes-to-physical-storages) [$\uparrow$ Table of Contents](#table-of-contents) [§2.3 $\rightarrow$](#23-from-multiplying-to-decomposing-matrices)</small>
 
 > <img class="borscht_mascot" src="./assets/borscht_mascot.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we move from the mathematician's concern of correctness to the programmer's concern of performance, refining our model of evaluation from substitution to environments; measure the speedup of a native matrix multiplication over a managed one; explain it by the difference between virtual machines and physical machines; and set up <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`'s mixed Python and Rust source with the CPython API, Rust's FFI, `pyo3` and `maturin` to transliterate matrix multiplication to Rust in `tensor_nativecpu.py`, the intermediate student language (`ISL`). <br style="clear: both;">
 
@@ -3812,17 +3836,17 @@ It is now time to accelerate our `Tensor1` with the Rust programming language!
 In this chapter, we will be **natively**<span class="defnote">**native**</span> accelerating the matrix multiplication algorithm
 — where natively means the algorithm's program is executed directly by the physical processor —
 on a CPU (i.e. RISC-V) using Rust.
-In fact, we will be reusing the `Tensor1` data structure and the `full` constructor from [Chapter 2.1](#21-from-logical-shapes-to-physical-storages) as-is.
+In fact, we will be reusing the `Tensor1` data structure and the `full` constructor from [§2.1](#21-from-logical-shapes-to-physical-storages) as-is.
 The acceleration is split across three groups of files:
 
-| | Chapter 2.2 CPU (`ISL`) |
+| | §2.2 CPU (`ISL`) |
 |---|---|
 | A. Python source | `tensor_nativecpu.py` |
 | B. Python/Rust interop | `pyproject.toml`, `Cargo.toml` |
 | C. Rust source | `lib.rs`, `kernelscpu/mod.rs` |
 
 #### 2.2.1 From Stateless Substitution to Stateful Environments
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.2 $\rightarrow$](#222-from-analytically-analyzing-growth-to-empirically-measuring-time)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [§2.2.2 $\rightarrow$](#222-from-analytically-analyzing-growth-to-empirically-measuring-time)</small>
 
 If a mathematician or physicist who didn't know about the internals of computers started using <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`s,
 they could construct and read tensors, and treat them *as if* they were coordinates of some basis of $\R^{d_1 \times \cdots \times d_n}$.
@@ -3889,9 +3913,9 @@ where the cost can be running time, memory space, energy, or bandwidth — speed
 In this way, a programmer in the valley is similar to the investor on Wall Street: at what price is the output *worth* it?
 
 #### 2.2.2 From Analytically Analyzing Growth to Empirically Measuring Time
-<small class="secnav">[$\leftarrow$ Chapter 2.2.1](#221-from-stateless-substitution-to-stateful-environments) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.3 $\rightarrow$](#223-from-virtual-machines-to-physical-machines)</small>
+<small class="secnav">[$\leftarrow$ §2.2.1](#221-from-stateless-substitution-to-stateful-environments) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [§2.2.3 $\rightarrow$](#223-from-virtual-machines-to-physical-machines)</small>
 
-Since we programmers care about performance, and in this case speed, how much time did our matrix multiplication algorithm from [Chapter 2.1.4](#214-updating-tensors) take?
+Since we programmers care about performance, and in this case speed, how much time did our matrix multiplication algorithm from [§2.1.4](#214-updating-tensors) take?
 One way is to measure it. But first, we need a way of modeling the cost of a program with respect to time.
 In the natural sciences, in order to model a physical process, experimental data must be collected and the underlying analytical formula (if there is one) must be inferred
 — in fact, that is the essence of machine learning and deep learning: they mechanize induction.
@@ -3936,7 +3960,7 @@ def _main():
 2x, 5x, 10x, 20x, 50x? What explains this?
 
 #### 2.2.3 From Virtual Machines to Physical Machines
-<small class="secnav">[$\leftarrow$ Chapter 2.2.2](#222-from-analytically-analyzing-growth-to-empirically-measuring-time) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.4 $\rightarrow$](#224-from-managed-python-to-native-c-cpython-api)</small>
+<small class="secnav">[$\leftarrow$ §2.2.2](#222-from-analytically-analyzing-growth-to-empirically-measuring-time) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [§2.2.4 $\rightarrow$](#224-from-managed-python-to-native-c-cpython-api)</small>
 
 As already hinted by the different names of `mm_managed` and `mm_native`, besides Python and Rust offering different language *features* to programmers
 (for instance, they provide different features with respect to mutation and asynchrony), they are also differentiated by their *evaluation*,
@@ -3979,7 +4003,7 @@ and [Chapter 5. Computing with Register Machines](https://mitp-content-server.mi
 or if we prefer to implement a more Pythonic language rather than a Lispy one, <span class="smallcaps">PAPL</span>'s [Chapter 25. Processing Programs: A First Look at Interpretation](https://papl.cs.brown.edu/2020/Processing_Programs__Parsing.html).
 We can't explain everything in this textbook! We are implementing an interpreter for tensor programs, not computer programs!
 
-Here, we re-define the matrix multiplication algorithm from [Chapter 2.1.4](#214-updating-tensors) with a native programming language,
+Here, we re-define the matrix multiplication algorithm from [§2.1.4](#214-updating-tensors) with a native programming language,
 so that the program can be executed directly on a physical processor.
 `tensor_nativecpu.py`'s `mm` keeps the same docstring and the same preconditions,
 but `mm` is now just a facade (i.e. a wrapper) for `mm_native`, which in turn is also a facade for the `_gemm(a,b,n,k,m)` routine imported from the `_borscht` module implemented in Rust,
@@ -4008,7 +4032,7 @@ __all__ = ["Tensor1", "full", "mm"] # the same API as tensor_managed.py, exporti
 Now, before we implement `_gemm` in Rust, we set up the mixed Python and Rust source in `pyproject.toml` and `Cargo.toml`.
 
 #### 2.2.4 From Managed Python to Native C (CPython API)
-<small class="secnav">[$\leftarrow$ Chapter 2.2.3](#223-from-virtual-machines-to-physical-machines) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.5 $\rightarrow$](#225-from-native-c-to-native-rust-rust-ffi)</small>
+<small class="secnav">[$\leftarrow$ §2.2.3](#223-from-virtual-machines-to-physical-machines) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [§2.2.5 $\rightarrow$](#225-from-native-c-to-native-rust-rust-ffi)</small>
 
 Now that <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` is *organized* as a package with a module system (recall the [chapter introduction](#2-the-parallelized-multidimensional-array)), we'd like to *distribute* it.
 Rather than zipping and hosting the files for end-users to manually download,
@@ -4096,7 +4120,7 @@ Writing a C extension module by hand can be automated by third-party tools such 
 `torch` and `jax` use the former, whereas <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` uses the latter.
 
 #### 2.2.5 From Native C to Native Rust (Rust FFI)
-<small class="secnav">[$\leftarrow$ Chapter 2.2.4](#224-from-managed-python-to-native-c-cpython-api) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.6 $\rightarrow$](#226-from-python-to-rust)</small>
+<small class="secnav">[$\leftarrow$ §2.2.4](#224-from-managed-python-to-native-c-cpython-api) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [§2.2.6 $\rightarrow$](#226-from-python-to-rust)</small>
 
 **The Rust package.** On the other side, a Rust [*package*](https://doc.rust-lang.org/cargo/appendix/glossary.html#package) is a collection of `.rs` source files and a `Cargo.toml` manifest file,
 distributed in a package registry. We could publish <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht`'s Rust package to [crates.io](https://crates.io) independently of its Python package
@@ -4152,7 +4176,7 @@ mod _borscht {
 ```
 
 #### 2.2.6 From Python to Rust
-<small class="secnav">[$\leftarrow$ Chapter 2.2.5](#225-from-native-c-to-native-rust-rust-ffi) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.2.7 $\rightarrow$](#227-from-virtual-ram-to-physical-machine-memory-hierarchies)</small>
+<small class="secnav">[$\leftarrow$ §2.2.5](#225-from-native-c-to-native-rust-rust-ffi) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [§2.2.7 $\rightarrow$](#227-from-virtual-ram-to-physical-machine-memory-hierarchies)</small>
 
 With the interop set up, `kernelscpu/mod.rs` finally transliterates our matrix multiplication algorithm from Python to Rust
 (todo: `_axpy` and `_gemv`, the level 1 and level 2 <span class="smallcaps">BLAS</span> siblings of `_gemm`):
@@ -4183,7 +4207,7 @@ from ._borscht import *
 Setting `SHELANG=ISL` swaps this accelerated `mm` in behind `import borscht`, without changing a single line of user code.
 
 #### 2.2.7 From Virtual RAM to Physical Machine Memory Hierarchies
-<small class="secnav">[$\leftarrow$ Chapter 2.2.6](#226-from-python-to-rust) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [Chapter 2.3 $\rightarrow$](#23-from-multiplying-to-decomposing-matrices)</small>
+<small class="secnav">[$\leftarrow$ §2.2.6](#226-from-python-to-rust) [$\uparrow$ Table of Contents](#22-accelerating-matrix-multiplication-on-multi-core-processors) [§2.3 $\rightarrow$](#23-from-multiplying-to-decomposing-matrices)</small>
 
 (todo)
 
@@ -4202,7 +4226,7 @@ class Storage():
 todo: Transforms, Reductions, and Broadcasts -->
 
 ### 2.3 From Multiplying to Decomposing Matrices
-<small class="secnav">[$\leftarrow$ Chapter 2.2](#22-accelerating-matrix-multiplication-on-multi-core-processors) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
+<small class="secnav">[$\leftarrow$ §2.2](#22-accelerating-matrix-multiplication-on-multi-core-processors) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 1.3.1 param est/percep
 
@@ -4272,7 +4296,7 @@ i1.3 probability spaces and their distributions
 > In which we pick up where we left off from the pre-history of deep learning (1948-2003) and transition from feature engineering to automatic or end-to-end representation learning, effectively rediscovering the age of research which took place from 2012 to 2019. We continue training auto-regressive language models using the deep learning framework <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` but with various inductive biases and various optimizers. In [Chapter 4](#4-the-engine-of-automatic-differentiation) we extend the implementation of <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht` from a numerical linear algebra library to deep learning framework.
 
 ### 3.1 Learning Static Representations with Feedforward
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 3.2 $\rightarrow$](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [§3.2 $\rightarrow$](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions)</small>
 
 > <img src="./assets/nabla.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In which we transition from feature engineering to representation learning, which focuses on learning distributional representations automatically with deep nets; introduce such deep nets as multi-layer perceptrons, the non-linear extensions of linear models with the <span class="mod">ReLU</span> and <span class="mod">Embed</span> primitives; transition our optimization techniques to handle non-linear functions with iterative descent methods. <br style="clear: both;">
 
@@ -4286,7 +4310,7 @@ i1.3 probability spaces and their distributions
 </div>
 
 #### 3.1.1 From Feature Engineering to Representation Learning
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.1.2 $\rightarrow$](#312-from-linear-perceptrons-to-non-linear-multi-layer-perceptrons)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.1.2 $\rightarrow$](#312-from-linear-perceptrons-to-non-linear-multi-layer-perceptrons)</small>
 
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS224N: NLP with Deep Learning | Lecture 1 - Intro and Word Vectors](https://www.youtube.com/watch?v=DzpHeXVSC5I&list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D&index=1)*</span>
 
@@ -4296,10 +4320,10 @@ i1.3 probability spaces and their distributions
 <iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/wjZofJX0v4M?si=6GPGcxx1VQo6VVY0&amp;start=443" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-Namely, in [Chapter 3.1.2 From Localist to Distributional Representations](#312-from-localist-to-distributional-representations),
-we cover XYZ and in [Chapter 3.1.3 From Linear Perceptrons to Non-Linear Multi Layer Perceptrons](#313-from-linear-perceptrons-to-non-linear-multi-layer-perceptrons).
+Namely, in [§3.1.2 From Localist to Distributional Representations](#312-from-localist-to-distributional-representations),
+we cover XYZ and in [§3.1.3 From Linear Perceptrons to Non-Linear Multi Layer Perceptrons](#313-from-linear-perceptrons-to-non-linear-multi-layer-perceptrons).
 we increase the expressivity of model architecture from linear perceptrons otherwise known as single-layer networks to non-linear **multi-layer perceptrons**<span class="defnote">**multi-layer perceptron**</span> or **deep neural networks**<span class="defnote">**deep neural network**</span>.
-Moreover, because deep networks $f_{\theta}$ are no longer linear, in [Chapter 3.1.4 From Direct to Iterative Optimization](#314-from-direct-to-iterative-optimization) we transition from from direct optimizatio methods that solve for the exact solution to iterative ones that solve for approximate solutions.
+Moreover, because deep networks $f_{\theta}$ are no longer linear, in [§3.1.4 From Direct to Iterative Optimization](#314-from-direct-to-iterative-optimization) we transition from from direct optimizatio methods that solve for the exact solution to iterative ones that solve for approximate solutions.
 
 
 
@@ -4342,7 +4366,7 @@ $$
 
 
 #### 3.1.2 From Linear Perceptrons to Non-Linear Multi Layer Perceptrons
-<small class="secnav">[$\leftarrow$ Chapter 3.1.1](#311-from-feature-engineering-to-representation-learning) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.1.3 $\rightarrow$](#313-from-direct-to-iterative-optimization)</small>
+<small class="secnav">[$\leftarrow$ §3.1.1](#311-from-feature-engineering-to-representation-learning) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.1.3 $\rightarrow$](#313-from-direct-to-iterative-optimization)</small>
 
 <div class="dropcap">
 
@@ -4459,7 +4483,7 @@ Now that we've parameterized next-token prediction with a multi-layer perceptron
 and have scored such parameters with the cross-entropy loss, let us move on to it's optimization.
 
 #### 3.1.3 From Direct to Iterative Optimization
-<small class="secnav">[$\leftarrow$ Chapter 3.1.2](#312-from-linear-perceptrons-to-non-linear-multi-layer-perceptrons) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.2.1 $\rightarrow$](#321-taylor-series-and-their-derivatives-gradients-and-hessians)</small>
+<small class="secnav">[$\leftarrow$ §3.1.2](#312-from-linear-perceptrons-to-non-linear-multi-layer-perceptrons) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.2.1 $\rightarrow$](#321-taylor-series-and-their-derivatives-gradients-and-hessians)</small>
 
 <div class="dropcap">
 
@@ -4631,7 +4655,7 @@ plt.plot(my_1dloss)
 
 #### 3.2.1 Taylor Series and their Derivatives, Gradients, and Hessians
 
-<small class="secnav">[$\leftarrow$ Chapter 3.1.3](#313-from-direct-to-iterative-optimization) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.2.2 $\rightarrow$](#322-first-order-optimization)</small>
+<small class="secnav">[$\leftarrow$ §3.1.3](#313-from-direct-to-iterative-optimization) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.2.2 $\rightarrow$](#322-first-order-optimization)</small>
 
 
 
@@ -4651,22 +4675,22 @@ Lorem ipsum<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3
 
 #### 3.2.2 First Order Optimization <!-- steepest descent, gradient descent -->
 
-<small class="secnav">[$\leftarrow$ Chapter 3.2.1](#321-taylor-series-and-their-derivatives-gradients-and-hessians) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.2.3 $\rightarrow$](#323-second-order-optimization)</small>
+<small class="secnav">[$\leftarrow$ §3.2.1](#321-taylor-series-and-their-derivatives-gradients-and-hessians) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.2.3 $\rightarrow$](#323-second-order-optimization)</small>
 
 #### 3.2.3 Second Order Optimization <!-- Newton's Method, gauss newton method -->
 
-<small class="secnav">[$\leftarrow$ Chapter 3.2.2](#322-first-order-optimization) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.2.4 $\rightarrow$](#324-momentum)</small>
+<small class="secnav">[$\leftarrow$ §3.2.2](#322-first-order-optimization) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.2.4 $\rightarrow$](#324-momentum)</small>
 
 #### 3.2.4 Momentum
 
-<small class="secnav">[$\leftarrow$ Chapter 3.2.3](#323-second-order-optimization) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.2.5 $\rightarrow$](#325-weight-decay)</small>
+<small class="secnav">[$\leftarrow$ §3.2.3](#323-second-order-optimization) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.2.5 $\rightarrow$](#325-weight-decay)</small>
 
 #### 3.2.5 Weight Decay
 
-<small class="secnav">[$\leftarrow$ Chapter 3.2.4](#324-momentum) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [Chapter 3.2 $\rightarrow$](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions)</small>
+<small class="secnav">[$\leftarrow$ §3.2.4](#324-momentum) [$\uparrow$ Table of Contents](#31-learning-static-representations-with-feedforward) [§3.2 $\rightarrow$](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions)</small>
 
 ### 3.2 Learning Long Sequences and Dependencies with Recurrence and Convolutions
-<small class="secnav">[$\leftarrow$ Chapter 3.1](#31-learning-static-representations-with-feedforward) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 3.3 $\rightarrow$](#33-learning-dynamic-representations-with-attention)</small>
+<small class="secnav">[$\leftarrow$ §3.1](#31-learning-static-representations-with-feedforward) [$\uparrow$ Table of Contents](#table-of-contents) [§3.3 $\rightarrow$](#33-learning-dynamic-representations-with-attention)</small>
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin finibus interdum arcu, ut venenatis dolor rutrum eget. Nulla nec urna tellus. Donec sollicitudin hendrerit sollicitudin. Proin sagittis, velit commodo congue rhoncus, metus turpis hendrerit nisi, a accumsan quam ante ultricies sem. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Ut aliquet ut justo non posuere. Quisque in rutrum nunc. Phasellus vehicula tortor mi, vehicula placerat diam ultrices eget. Aliquam et consequat eros, quis fermentum tortor. Sed eu nisl viverra, auctor velit vel, elementum ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Proin aliquet metus sit amet nulla cursus maximus in feugiat mi. Praesent vehicula magna sed scelerisque elementum. Nulla euismod rutrum turpis sed hendrerit.
 Straight line from feedforwards, recurrence, convolution, and attention.
@@ -4679,7 +4703,7 @@ Straight line from feedforwards, recurrence, convolution, and attention.
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Sequence to Sequence Learning with Neural Networks (Sutskever et al.,)](https://www.youtube.com/watch?v=XiidVM_uFCI)*</span>
 
 #### 3.2.X Long Dependencies with Convolution
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions) [Chapter 3.3 $\rightarrow$](#33-learning-dynamic-representations-with-attention)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions) [§3.3 $\rightarrow$](#33-learning-dynamic-representations-with-attention)</small>
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin finibus interdum arcu, ut venenatis dolor rutrum eget. Nulla nec urna tellus. Donec sollicitudin hendrerit sollicitudin. Proin sagittis, velit commodo congue rhoncus, metus turpis hendrerit nisi, a accumsan quam ante ultricies sem. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Ut aliquet ut justo non posuere. Quisque in rutrum nunc. Phasellus vehicula tortor mi, vehicula placerat diam ultrices eget. Aliquam et consequat eros, quis fermentum tortor. Sed eu nisl viverra, auctor velit vel, elementum ante. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Proin aliquet metus sit amet nulla cursus maximus in feugiat mi. Praesent vehicula magna sed scelerisque elementum. Nulla euismod rutrum turpis sed hendrerit.
 
@@ -4687,7 +4711,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin finibus interdum 
 <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [SANE2017: Neural Discrete Representation Learning (Aäron van den Oord)](https://www.youtube.com/watch?v=pwQ0l4hFCVI&list=PLaqpC4kq8Gpw&index=15)*</span>
 
 ### 3.3 Learning Dynamic Representations with Attention
-<small class="secnav">[$\leftarrow$ Chapter 3.2](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
+<small class="secnav">[$\leftarrow$ §3.2](#32-learning-long-sequences-and-dependencies-with-recurrence-and-convolutions) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 > In which we transition from long-range depencies of recurrent neural nets to the ___ of transformer-based neural nets.
 
@@ -4710,7 +4734,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin finibus interdum 
 </div>
 
 #### 3.5.1 Dynamic Embeddings with Attention
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) [Chapter 3.5.2 $\rightarrow$](#352-storing-facts-with-ffn)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) [§3.5.2 $\rightarrow$](#352-storing-facts-with-ffn)</small>
 
 <div class="dropcap">
 
@@ -4804,7 +4828,7 @@ class MHA(nn.Module):
 </div> -->
 
 #### 3.5.2 Storing Facts with FFN
-<small class="secnav">[$\leftarrow$ Chapter 3.5.1](#351-dynamic-embeddings-with-attention) [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) [Chapter 3.5.2 $\rightarrow$](#352-embedding-we-and-unembedding-wu)</small>
+<small class="secnav">[$\leftarrow$ §3.5.1](#351-dynamic-embeddings-with-attention) [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) [§3.5.2 $\rightarrow$](#352-embedding-we-and-unembedding-wu)</small>
 
 <div class="dropcap">
 
@@ -4836,10 +4860,10 @@ class FFN(nn.Module):
 ```
 
 #### 3.5.2 Embedding $W_{E}$ and Unembedding $W_{U}$
-<small class="secnav">[$\leftarrow$ Chapter 3.5.2](#352-storing-facts-with-ffn) [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) [Chapter 3.5.3 $\rightarrow$](#353-optimizing-loss-with-adamw-on-cross-entropy)</small>
+<small class="secnav">[$\leftarrow$ §3.5.2](#352-storing-facts-with-ffn) [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) [§3.5.3 $\rightarrow$](#353-optimizing-loss-with-adamw-on-cross-entropy)</small>
 
 #### 3.5.3 Optimizing Loss with AdamW on Cross Entropy
-<small class="secnav">[$\leftarrow$ Chapter 3.5.2](#352-embedding-we-and-unembedding-wu) [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) <span></span></small>
+<small class="secnav">[$\leftarrow$ §3.5.2](#352-embedding-we-and-unembedding-wu) [$\uparrow$ Table of Contents](#33-learning-dynamic-representations-with-attention) <span></span></small>
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -4882,17 +4906,17 @@ let us briefly recall our journey that led us to this very moment.
 </div>
 
 After [Chapter 1. Self-Supervised Sequence Learning with Single-Layer Networks](#1-self-supervised-sequence-learning-with-single-layer-networks) and [Chapter 3. Self-Supervised Pre-Training with Deep Networks](#3-self-supervised-sequence-learning-with-deep-networks),
-we have now built foundation in the *architecture* of deep neural networks, which culminated in implementing the training and inference loops for `nanogpt` in [Chapter 3.5 Learning Representations with GPTs](#35-learning-representations-with-gpts).
+we have now built foundation in the *architecture* of deep neural networks, which culminated in implementing the training and inference loops for `nanogpt` in [§3.5 Learning Representations with GPTs](#35-learning-representations-with-gpts).
 
 First, we understand that language models such as [`nanogpt`](https://github.com/karpathy/nanogpt), [`Chat`](https://chatgpt.com/), and [`Claude`](https://claude.ai)
 are *evaluated* as next-token predictors $f: V^{*} \to V$ which although *decide* on a final classifying token $\mathbf{y} \in V$ for the given context $(\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_t)\in V^{*}$ (todo $V^{t}$?), have a step of *inference* by modeling language *stochastically* with a conditional random variable $Y|X_1,X_2,\dots,X_N$ endowed with a probability distribution $p_{Y|X_1,X_2,\dots,X_N}(\mathbf{y}|\mathbf{x}_1,\mathbf{x}_2,\dots,\mathbf{x}_t)$ where such distribution corresponds to an array $\mathbf{y} \in \reals^{V}$
 which can be represented by a <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.Tensor`](https://github.com/j4orz/borscht) with `.shape` of `(V)`.
 This was the first step in our transition from classical software 1.0 to the jazz of software 2.0,
-namely, by transitioning from *variables* to *random variables* in [Chapter 1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic).
+namely, by transitioning from *variables* to *random variables* in [§1.1 From Deterministic to Stochastic Logic](#11-from-deterministic-to-stochastic-logic).
 
-Second, we understanding that such language models probabilistically specified as autoregressive next-token predictors $f$ are *implemented* by estimating the parameterization of their functions with weights $\mathbf{w}$ and bias $b$ so that $f_{\theta}$ where $\theta:= \{\mathbf{w}, b\}$ is a function that takes in a one-hot vector $\mathbf{x}$ as input (expand, context?), evaluates the weighted sum with $\mathbf{w}$ which is the standard inner product of the dot product, and then either uses the dot product directly in the case of linear regression with [Chapter 1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
+Second, we understanding that such language models probabilistically specified as autoregressive next-token predictors $f$ are *implemented* by estimating the parameterization of their functions with weights $\mathbf{w}$ and bias $b$ so that $f_{\theta}$ where $\theta:= \{\mathbf{w}, b\}$ is a function that takes in a one-hot vector $\mathbf{x}$ as input (expand, context?), evaluates the weighted sum with $\mathbf{w}$ which is the standard inner product of the dot product, and then either uses the dot product directly in the case of linear regression with [§1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
 or further composes the output with a squashing function $\sigma(\cdot)$
-in [Chapter 1.4 Parameterizing Classification with Logistic Regression](#13-parameterizing-classification-with-linear-regression). In either case, both models $f$ are specified *dimensionally* with linear algebra and implemented with the *optimization* of differential calculus.
+in [§1.4 Parameterizing Classification with Logistic Regression](#13-parameterizing-classification-with-linear-regression). In either case, both models $f$ are specified *dimensionally* with linear algebra and implemented with the *optimization* of differential calculus.
 
 Third, we increased the expressivity of such *implementations* by transitioning from *localist representations* of one hot vectors to *distributional representations* of feature map $\phi(\mathbf{x})$. We started with a vanilla multi-layer perceptron also known as a feedforward neural net.
 
@@ -4900,13 +4924,13 @@ Fourth, we explored various inductive biases, exploring FFNs, CNNs, RNNs, culmin
 with their core attention mechanism.
 
 Moreover, after [Chapter 2. The Parallelized Multidimensional Tensor](#2-the-massively-parallel-multidimensional-tensor),
-we also have foundation in the *systems* of deep neural networks, which culminated in implementing the training and inference loops for `nanogpt` in [Chapter 3.5 Learning Representations with GPTs](#35-learning-representations-with-gpts).
+we also have foundation in the *systems* of deep neural networks, which culminated in implementing the training and inference loops for `nanogpt` in [§3.5 Learning Representations with GPTs](#35-learning-representations-with-gpts).
 
 First, layer -1
 implemented our own <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">[`borscht.Tensor`](https://github.com/j4orz/borscht)
-by [Chapter 2.1 Virtualizing Shapes with Strides](#21-virtualizing-shapes-with-strides)
+by [§2.1 Virtualizing Shapes with Strides](#21-virtualizing-shapes-with-strides)
 
-and layer 0 [Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](#22-accelerating-basic-linear-algebra-on-cpus). -->
+and layer 0 [§2.2 Accelerating Basic Linear Algebra on CPUs](#22-accelerating-basic-linear-algebra-on-cpus). -->
 
 
 **automatic differentiation**<span class="defnote">**automatic differentiation**</span>
@@ -4922,7 +4946,7 @@ and layer 0 [Chapter 2.2 Accelerating Basic Linear Algebra on CPUs](#22-accelera
 Finish strong young hacker.
 
 ### 4.1 Automatic Differentiation with Backpropagation <!-- borscht.forward(), borscht.backward() -->
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 4.2 $\rightarrow$](#42-gradient-based-optimization)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#table-of-contents) [§4.2 $\rightarrow$](#42-gradient-based-optimization)</small>
 
 > In which we ...
 
@@ -4939,7 +4963,7 @@ Finish strong young hacker.
 </div>
 
 #### 4.1.1 Algorithmic Differentiation
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#41-automatic-differentiation-with-backpropagation) [Chapter 4.1.2 $\rightarrow$](#412-implementing-backward-for-ffn)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#41-automatic-differentiation-with-backpropagation) [§4.1.2 $\rightarrow$](#412-implementing-backward-for-ffn)</small>
 
 <div class="dropcap">
 
@@ -4950,10 +4974,10 @@ Automatic Differentiation as opposed to symbolic or numeric differentiation can 
 <br><br><br>
 
 #### 4.1.2 Implementing Backward for FFN
-<small class="secnav">[$\leftarrow$ Chapter 4.1.1](#411-algorithmic-differentiation) [$\uparrow$ Table of Contents](#41-automatic-differentiation-with-backpropagation) [Chapter 4.1.5 $\rightarrow$](#415-implementing-backward-for-gpt)</small>
+<small class="secnav">[$\leftarrow$ §4.1.1](#411-algorithmic-differentiation) [$\uparrow$ Table of Contents](#41-automatic-differentiation-with-backpropagation) [§4.1.5 $\rightarrow$](#415-implementing-backward-for-gpt)</small>
 
 #### 4.1.5 Implementing Backward for GPT
-<small class="secnav">[$\leftarrow$ Chapter 4.1.2](#412-implementing-backward-for-ffn) [$\uparrow$ Table of Contents](#41-automatic-differentiation-with-backpropagation) [Chapter 4.2 $\rightarrow$](#42-gradient-based-optimization)</small>
+<small class="secnav">[$\leftarrow$ §4.1.2](#412-implementing-backward-for-ffn) [$\uparrow$ Table of Contents](#41-automatic-differentiation-with-backpropagation) [§4.2 $\rightarrow$](#42-gradient-based-optimization)</small>
 
 
 <!-- #### 4.2.2 Implementing Forward Pass for FFN
@@ -4973,7 +4997,7 @@ with
 {{#nb 4.1_makemore.ipynb:3 hl=14,17-20,32,37,43}} -->
 
 ### 4.2 Gradient-Based Optimization
-<small class="secnav">[$\leftarrow$ Chapter 4.1](#41-automatic-differentiation-with-backpropagation) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 4.3 $\rightarrow$](#43-from-multi-core-to-many-core-processors)</small>
+<small class="secnav">[$\leftarrow$ §4.1](#41-automatic-differentiation-with-backpropagation) [$\uparrow$ Table of Contents](#table-of-contents) [§4.3 $\rightarrow$](#43-from-multi-core-to-many-core-processors)</small>
 
 `Tensor.backward()` function in order to materialize the gradient of the loss on our
 parameter weights $w = (W^{(0)}, \dots , W^{(l-1)})$ which gradient descent uses in it's update rule
@@ -4982,24 +5006,24 @@ We will now dive deeper into how `.backward()` is implemented. -->
 
 #### 4.1.4 Stochastic Gradient Descent
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [Chapter 4.1.5 $\rightarrow$](#415-adam)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [§4.1.5 $\rightarrow$](#415-adam)</small>
 
 #### 4.1.5 Adam
 
-<small class="secnav">[$\leftarrow$ Chapter 4.1.4](#414-stochastic-gradient-descent) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [Chapter 4.2.3 $\rightarrow$](#423-implementing-forward-pass-for-cnn)</small>
+<small class="secnav">[$\leftarrow$ §4.1.4](#414-stochastic-gradient-descent) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [§4.2.3 $\rightarrow$](#423-implementing-forward-pass-for-cnn)</small>
 
 
 #### 4.2.3 Implementing Forward Pass for CNN
 
-<small class="secnav">[$\leftarrow$ Chapter 4.1.5](#415-adam) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [Chapter 4.2.4 $\rightarrow$](#424-implementing-forward-pass-for-rnn)</small>
+<small class="secnav">[$\leftarrow$ §4.1.5](#415-adam) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [§4.2.4 $\rightarrow$](#424-implementing-forward-pass-for-rnn)</small>
 
 #### 4.2.4 Implementing Forward Pass for RNN
 
-<small class="secnav">[$\leftarrow$ Chapter 4.2.3](#423-implementing-forward-pass-for-cnn) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [Chapter 4.2.5 $\rightarrow$](#425-implementing-forward-pass-for-gpt)</small>
+<small class="secnav">[$\leftarrow$ §4.2.3](#423-implementing-forward-pass-for-cnn) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [§4.2.5 $\rightarrow$](#425-implementing-forward-pass-for-gpt)</small>
 
 #### 4.2.5 Implementing Forward Pass for GPT
 
-<small class="secnav">[$\leftarrow$ Chapter 4.2.4](#424-implementing-forward-pass-for-rnn) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [Chapter 4.3 $\rightarrow$](#43-from-multi-core-to-many-core-processors)</small>
+<small class="secnav">[$\leftarrow$ §4.2.4](#424-implementing-forward-pass-for-rnn) [$\uparrow$ Table of Contents](#42-gradient-based-optimization) [§4.3 $\rightarrow$](#43-from-multi-core-to-many-core-processors)</small>
 
 <div class="full-bleed">
   <img class="transformer" src="./assets/transformer.webp" alt="">
@@ -5015,11 +5039,11 @@ We will now dive deeper into how `.backward()` is implemented. -->
 </div>
 
 ### 4.3 From Multi Core to Many Core Processors
-<small class="secnav">[$\leftarrow$ Chapter 4.2](#42-gradient-based-optimization) [$\uparrow$ Table of Contents](#table-of-contents) [Chapter 4.4 $\rightarrow$](#44-accelerating-attention)</small>
+<small class="secnav">[$\leftarrow$ §4.2](#42-gradient-based-optimization) [$\uparrow$ Table of Contents](#table-of-contents) [§4.4 $\rightarrow$](#44-accelerating-attention)</small>
 
 
 ### 4.4 Accelerating Attention
-<small class="secnav">[$\leftarrow$ Chapter 4.3](#43-from-multi-core-to-many-core-processors) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
+<small class="secnav">[$\leftarrow$ §4.3](#43-from-multi-core-to-many-core-processors) [$\uparrow$ Table of Contents](#table-of-contents) <span></span></small>
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -5042,7 +5066,7 @@ We will now dive deeper into how `.backward()` is implemented. -->
 </div>
 
 #### 5.1.1 Scaling Laws
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [Chapter 5.1.2 $\rightarrow$](#512-architecture-with-mixture-of-experts)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [§5.1.2 $\rightarrow$](#512-architecture-with-mixture-of-experts)</small>
 
 
 <div class="dropcap">
@@ -5068,18 +5092,18 @@ Era of scale, from the era of research
 <small>*Eight examples of emergence in the few-shot prompting setting, where each point is a separate model. A task is emergent when performance stays at random until a certain scale, after which it rises well above random. Recreated from Figure 2 of [Wei et al. (2022b)](https://arxiv.org/abs/2206.07682).*</small>
 
 #### 5.1.2 Architecture with Mixture of Experts
-<small class="secnav">[$\leftarrow$ Chapter 5.1.1](#511-scaling-laws) [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [Chapter 5.1.3 $\rightarrow$](#513-optimizer-with-muon)</small>
+<small class="secnav">[$\leftarrow$ §5.1.1](#511-scaling-laws) [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [§5.1.3 $\rightarrow$](#513-optimizer-with-muon)</small>
 
 
 #### 5.1.3 Optimizer with Muon
-<small class="secnav">[$\leftarrow$ Chapter 5.1.2](#512-architecture-with-mixture-of-experts) [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [Chapter 5.1.4 $\rightarrow$](#514-hyperparameters-with-up)</small>
+<small class="secnav">[$\leftarrow$ §5.1.2](#512-architecture-with-mixture-of-experts) [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [§5.1.4 $\rightarrow$](#514-hyperparameters-with-up)</small>
 
 <div class="dropcap">
 
 </div>
 
 #### 5.1.4 Hyperparameters with $u$P
-<small class="secnav">[$\leftarrow$ Chapter 5.1.3](#513-optimizer-with-muon) [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [Chapter 5.2 $\rightarrow$](#52-mid-training-assistants-with-reinforcement-learning-with-human-feedback)</small>
+<small class="secnav">[$\leftarrow$ §5.1.3](#513-optimizer-with-muon) [$\uparrow$ Table of Contents](#51-pre-training-parrots-with-large-language-models) [§5.2 $\rightarrow$](#52-mid-training-assistants-with-reinforcement-learning-with-human-feedback)</small>
 
 ### 5.2 Mid-training Assistants with Reinforcement Learning with Human Feedback
 
@@ -5109,11 +5133,11 @@ Era of scale, from the era of research
 
 #### 6.3.1 Matrix Multiplication
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#63-from-sm80-ampere-to-sm90-hopper) [Chapter 6.3.2 $\rightarrow$](#632-attention)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#63-from-sm80-ampere-to-sm90-hopper) [§6.3.2 $\rightarrow$](#632-attention)</small>
 
 #### 6.3.2 Attention
 
-<small class="secnav">[$\leftarrow$ Chapter 6.3.1](#631-matrix-multiplication) [$\uparrow$ Table of Contents](#63-from-sm80-ampere-to-sm90-hopper) [Chapter 6.4 $\rightarrow$](#64-from-sm90-hopper-to-sm100-blackwell)</small>
+<small class="secnav">[$\leftarrow$ §6.3.1](#631-matrix-multiplication) [$\uparrow$ Table of Contents](#63-from-sm80-ampere-to-sm90-hopper) [§6.4 $\rightarrow$](#64-from-sm90-hopper-to-sm100-blackwell)</small>
 
 ### 6.4 From `sm90` (Hopper) to `sm100` Blackwell
 

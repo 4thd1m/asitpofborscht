@@ -35,8 +35,16 @@
 // gdot-l2 (each squared error) and gdot-ltot (𝓛) in the loss. h's outputs
 // (the index, its token underbraced) and the ✓/✗ marks are all typeset and shown or hidden by CSS off data-h1 /
 // data-h2 ("york" | "new", what h makes of new and of york). Every .gdot on the
-// page is mounted, all showing and setting the same w: the reader's. Styling:
-// `.gdot-*` in theme/css/custom.css.
+// page is mounted, all showing and setting the same w: the reader's. One
+// whose plots are a .gdot-plots, with no grid, dataset or g's evaluations,
+// gets just the two plots, with the sliders between them, no presets and no
+// hover links, and fills whichever placeholders it holds. §1.3.5's is a
+// .gdot-main of the pipeline and, as its .gdot-inside, the
+// <div class="gdot-inside dual dual-fit"> of its design recipe: 𝓛 worked
+// through in its formula and, in its second cell, a .gdot-plots of .gdot-xfig,
+// .gdot-ctl and .gdot-lfig. Its circled g_θ opens into that panel just as
+// 1.3.4.1's does into g's evaluations. Styling: `.gdot-*` in
+// theme/css/custom.css.
 //
 // Hovering an example links it to its evaluation (see buildLinks): the
 // dataset's tuples are gdot-d1 / gdot-d2, with gdot-dx* (x) and gdot-dy* (y);
@@ -430,7 +438,7 @@ function renderPlot(g, w) {
 }
 
 // Sliders for w₁ and w₂, and the two w's of Figure 1.3.2.3 as presets.
-function buildControls(inside) {
+function buildControls(inside, presetsToo = true) {
   const box = document.createElement("div");
   box.className = "gdot-controls";
   const sliders = [0, 1].map((i) => {
@@ -449,6 +457,10 @@ function buildControls(inside) {
     box.appendChild(label);
     return input;
   });
+  if (!presetsToo) {
+    inside.appendChild(box);
+    return sliders;
+  }
   const presets = document.createElement("div");
   presets.className = "gdot-presets";
   for (const p of PRESETS) {
@@ -816,11 +828,12 @@ function renderLossPlot(g, w) {
 
 function mount(root) {
   const main = root.querySelector(".gdot-main");
-  const inside = root.querySelector(".gdot-inside");
+  const inside = main && main.querySelector(".gdot-inside");
   const xfig = root.querySelector(".gdot-xfig");
   const lfig = root.querySelector(".gdot-lfig");
   const ctl = root.querySelector(".gdot-ctl");
-  if (!main || !inside || !xfig || !lfig || !ctl) return;
+  if (!xfig || !lfig || !ctl) return;
+  const plotsOnly = !!root.querySelector(".gdot-plots");
 
   const W1 = slots(root, "gdot-w1"), W2 = slots(root, "gdot-w2");
   const Z = [slots(root, "gdot-z1"), slots(root, "gdot-z2")];
@@ -828,10 +841,10 @@ function mount(root) {
   const E = [slots(root, "gdot-l1"), slots(root, "gdot-l2")], T = slots(root, "gdot-ltot");
   const plot = buildPlot(xfig);
   let bowl = buildLossPlot(lfig);
-  const callout = buildCallout(main);
-  const links = buildLinks(root, main);
+  const callout = inside ? buildCallout(main) : () => {};
+  const links = main && !plotsOnly ? buildLinks(root, main) : () => {};
   const layout = () => (callout(), links());
-  const sliders = buildControls(ctl);
+  const sliders = buildControls(ctl, !plotsOnly);
 
   // A w that is negative is parenthesized where 𝓛 subtracts it: (1 - (−0.50))².
   const sub = (v) => (v < 0 ? `(${fixed(v)})` : fixed(v));
@@ -855,7 +868,7 @@ function mount(root) {
   draggable(plot.svg, plot.handle, root);
   draggable(bowl.svg, bowl.handle, root);
 
-  new ResizeObserver(() => layout()).observe(main);
+  if (main) new ResizeObserver(() => layout()).observe(main);
   // Label sizes and the circle's box depend on KaTeX's webfonts; the bowl's
   // fixed labels were measured as it was built, so it is built again.
   document.fonts.ready.then(() => {

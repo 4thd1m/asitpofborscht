@@ -164,14 +164,14 @@
       replaceLeading(a, function (num) { return num in renumber ? renumber[num] : num; });
     });
 
-    // "Chapter 2.1" in a link to a place on this page. A link that leaves the
-    // page ("SICP Chapter 4") names someone else's chapter.
+    // "Chapter 2" or "§2.1" in a link to a place on this page. A link that
+    // leaves the page ("SICP Chapter 4") names someone else's chapter.
     main.querySelectorAll("a").forEach(function (a) {
       if (a.closest(".toc")) return;
       var href = a.getAttribute("href");
       if (href === null || (href !== "" && href.charAt(0) !== "#")) return;
       textNodes(a).forEach(function (t) {
-        var s = t.nodeValue.replace(/\b(Chapter\s+)(\d+)\b/g, function (m, word, num) {
+        var s = t.nodeValue.replace(/(\bChapter\s+|§)(\d+)\b/g, function (m, word, num) {
           num = Number(num);
           return num in renumber ? word + renumber[num] : m;
         });
