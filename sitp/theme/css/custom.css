@@ -4587,7 +4587,9 @@ html.ayu .dsx {
   --gdot-x: #0072b2;
   --gdot-w: #cc79a7;
   --gdot-w-ink: #a36186;
+  --gdot-y: #b87f00;
   --gdot-y-ink: #8f6400;
+  --gdot-col: #e9f3fa;
   --gdot-r1: #f6dfab;
   --gdot-r2: #fcf6ea;
   --gdot-ink: var(--fg);
@@ -4606,7 +4608,9 @@ html.ayu .gdot {
   --gdot-x: #56b4e9;
   --gdot-w: #e4a0c8;
   --gdot-w-ink: #e4a0c8;
+  --gdot-y: #e69f00;
   --gdot-y-ink: #e9b949;
+  --gdot-col: #15232d;
   --gdot-r1: #5a4416;
   --gdot-r2: #2e2518;
   --gdot-lo: #12201b;
@@ -5196,6 +5200,247 @@ circle.gdot-link-out {
 
 .gdot-lpoint {
   fill: var(--gdot-w);
+}
+
+/* --------------------------------------------------------------------------
+   The normal equations' figure (§1.3.5, src/book.md), built by
+   src/assets/gdot/normal-widget.js into a <div class="gdot gdot-ne">: a panel
+   with a toggle in its top right between two datasets (targets in ℝ² or
+   ℝ³), the dataset's math on the left, its plot and sliders for w on the
+   right, stacked where they no longer fit side by side.
+   -------------------------------------------------------------------------- */
+.gdot-ne {
+  box-sizing: border-box;
+  padding: 0.6rem 1.2rem 1rem;
+  border-radius: 8px;
+  background: var(--quote-bg);
+}
+
+.gdot-ne-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(30rem, 46%);
+  gap: 0.4rem 2rem;
+  align-items: center;
+}
+
+/* (rem here is mdbook's 10px) */
+@container (width < 66rem) {
+  .gdot-ne-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gdot-ne-side {
+    justify-self: center;
+    width: min(32rem, 100%);
+  }
+}
+
+.gdot-ne-math {
+  min-width: 0;
+}
+
+.gdot-ne-math .katex-display {
+  margin: 0.6em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* The three examples' dataset, about 39rem at full size, is set smaller on a
+   phone rather than scrolled. */
+@media (max-width: 520px) {
+  .gdot-ne-math .katex-display {
+    font-size: 0.8em;
+  }
+}
+
+@media (max-width: 380px) {
+  .gdot-ne-math .katex-display {
+    font-size: 0.72em;
+  }
+}
+
+.gdot-ne:not([data-dim="3"]) .gdot-dim3,
+.gdot-ne[data-dim="3"] .gdot-dim2 {
+  display: none;
+}
+
+.gdot-ne-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.gdot-ne-side .gdot-fig {
+  width: 100%;
+}
+
+/* The normal equations' sides are related by = and by ≠, a ✓ after them;
+   data-normal (whether the reader's w solves them) picks. Without JS the
+   markup's w = (1, 1) does not. The ✓ only turns visible, never takes or
+   gives up room. */
+.gdot:not([data-normal="holds"]) .gdot-neq,
+.gdot[data-normal="holds"] .gdot-nne {
+  display: none;
+}
+
+.gdot .gdot-nok {
+  visibility: hidden;
+}
+
+.gdot[data-normal="holds"] .gdot-nok {
+  visibility: visible;
+}
+
+.gdot-ne-hint {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85em;
+}
+
+/* Two buttons joined into one control, the pressed one in w's purple. */
+.gdot-dimtoggle {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gdot-dimtoggle button {
+  position: relative;
+  font-family: KaTeX_Main, serif;
+  font-size: 1em;
+  line-height: 1.4;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  padding: 0.1rem 0.75rem;
+  cursor: pointer;
+}
+
+.gdot-dimtoggle button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.gdot-dimtoggle button + button {
+  margin-left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+
+.gdot-dimtoggle button:hover,
+.gdot-dimtoggle button[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--gdot-w);
+}
+
+.gdot-dimtoggle button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--gdot-w) 18%, transparent);
+}
+
+.gdot-dimtoggle button:focus-visible {
+  outline: 2px solid var(--gdot-w);
+  outline-offset: 2px;
+}
+
+.gdot-dimtoggle sup {
+  font-size: 0.7em;
+}
+
+/* ℝ as the math sets \R: STIX Two's double-struck (see the `.mathbb` rule at
+   the top of this file), KaTeX_AMS as the fallback. Here and in the plots. */
+.gdot-bb {
+  font-family: "SITP Double Struck", KaTeX_AMS, serif;
+}
+
+/* The normal equations' plots: col(X) shaded in a tint of the inputs' blue,
+   X's columns as blue arrows, y as an orange one, Xw in w's purple, and the
+   residual between them in 𝓛's green; in ℝ³, Xŵ ringed, joined to y and to
+   Xw by dashed lines, and what lies behind the plane dimmed. */
+.gdot-col {
+  fill: var(--gdot-col);
+}
+
+.gdot-collabel {
+  fill: var(--gdot-x);
+  font-size: 12px;
+}
+
+.gdot-colshaft {
+  stroke: var(--gdot-x);
+  stroke-width: 1.8;
+}
+
+.gdot-colhead {
+  fill: var(--gdot-x);
+}
+
+.gdot-yshaft {
+  stroke: var(--gdot-y);
+  stroke-width: 2.4;
+}
+
+.gdot-yhead {
+  fill: var(--gdot-y);
+}
+
+.gdot-ylabel {
+  fill: var(--gdot-y-ink);
+  font-size: 13px;
+}
+
+.gdot-res {
+  stroke: var(--gdot-l-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.gdot-reslabel {
+  fill: var(--gdot-l-ink);
+  font-size: 12px;
+}
+
+.gdot-foot {
+  fill: var(--gdot-w);
+}
+
+.gdot-t-bb {
+  font-family: "SITP Double Struck", KaTeX_AMS, serif;
+}
+
+.gdot-patch {
+  fill: color-mix(in srgb, var(--gdot-x) 12%, transparent);
+  stroke: color-mix(in srgb, var(--gdot-x) 55%, transparent);
+  stroke-width: 1;
+}
+
+.gdot-patchgrid {
+  stroke: color-mix(in srgb, var(--gdot-x) 30%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.gdot-behind {
+  opacity: 0.4;
+}
+
+.gdot-perp {
+  stroke: var(--gdot-axis);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.gdot-yhat {
+  fill: var(--bg);
+  stroke: var(--gdot-w);
+  stroke-width: 1.6;
+}
+
+.gdot-plot3 {
+  cursor: grab;
+}
+
+.is-turning .gdot-plot3 {
+  cursor: grabbing;
 }
 
 .gdot-readout {

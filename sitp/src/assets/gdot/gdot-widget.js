@@ -46,6 +46,10 @@
 // 1.3.4.1's does into g's evaluations. Styling: `.gdot-*` in
 // theme/css/custom.css.
 //
+// A <div class="gdot gdot-ne"> is the normal equations' figure instead,
+// mounted by normal-widget.js, which imports what it shares from here (the
+// reader's w among it) at the end of this file.
+//
 // Hovering an example links it to its evaluation (see buildLinks): the
 // dataset's tuples are gdot-d1 / gdot-d2, with gdot-dx* (x) and gdot-dy* (y);
 // in g's panel each row is a pair of gdot-row* (either side of the &), with
@@ -167,8 +171,10 @@ const overlapArea = (a, b, pad = 2) =>
   Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + 2 * pad);
 
 // Axes through the origin, arrowheads at the positive ends, ticks at ±1, named
-// v₁ and v₂ for v the variable. Returns the two name labels.
-function axes(svg, v, cls) {
+// v₁ and v₂ for v the variable, or v⁽¹⁾ and v⁽²⁾ with perExample (the axes
+// of ℝⁿ, one per example). Returns the two name labels.
+function axes(svg, v, cls, perExample = false) {
+  const idx = (i) => (perExample ? [`(${i})`, "gdot-t-sup"] : [String(i), "gdot-t-sub"]);
   const g = el("g", { class: "gdot-axis" }, svg);
   el("line", { x1: sx(-AX), y1: sy(0), x2: sx(AX), y2: sy(0) }, g);
   el("line", { x1: sx(0), y1: sy(-AX), x2: sx(0), y2: sy(AX) }, g);
@@ -179,9 +185,9 @@ function axes(svg, v, cls) {
     el("line", { x1: sx(0) - 3, y1: sy(t), x2: sx(0) + 3, y2: sy(t) }, g);
   }
   const a1 = el("text", { class: cls, x: sx(AX) - 4, y: sy(0) - 9, "text-anchor": "middle" }, svg);
-  tspans(a1, [[v, "gdot-t-math"], ["1", "gdot-t-sub"]]);
+  tspans(a1, [[v, "gdot-t-math"], idx(1)]);
   const a2 = el("text", { class: cls, x: sx(0) + 10, y: sy(AX) + 6 }, svg);
-  tspans(a2, [[v, "gdot-t-math"], ["2", "gdot-t-sub"]]);
+  tspans(a2, [[v, "gdot-t-math"], idx(2)]);
   return [a1, a2];
 }
 
@@ -639,14 +645,17 @@ function buildLinks(root, main) {
 
 // Dragging: a mouse can grab anywhere on the plane (w's tip jumps there); a
 // finger or pen only the handle, so a swipe across the plot still scrolls.
-// Both plots share sx/sy, so a point of either is read the same way.
-function draggable(svg, handle, root) {
+// The plots share sx/sy, so a point of any is read the same way; toW turns
+// it into the w it stands for, or null for none (normal-widget.js's plane of
+// targets reads the w whose Xw is there).
+function draggable(svg, handle, root, toW = (p) => p) {
   let id = null;
   const at = (ev) => {
     const r = svg.getBoundingClientRect();
     const x = (((ev.clientX - r.left) / r.width) * PX) / K - VIEW;
     const y = VIEW - (((ev.clientY - r.top) / r.height) * PX) / K;
-    setW([snap(x, true), snap(y, true)]);
+    const w = toW([x, y]);
+    if (w) setW([snap(w[0], true), snap(w[1], true)]);
   };
   svg.addEventListener("pointerdown", (ev) => {
     if (ev.pointerType !== "mouse" && ev.target !== handle) return;
@@ -881,4 +890,10 @@ function mount(root) {
   draw();
 }
 
-document.querySelectorAll(".gdot").forEach(mount);
+document.querySelectorAll(".gdot:not(.gdot-ne)").forEach(mount);
+
+export {
+  PX, K, LIM, WLIM, AX, sx, sy, POINTS, TARGETS,
+  store, setW, snap, short, fixed, el, tspans, overlapArea, axes,
+  buildControls, draggable, slots, onFrame, syncSliders,
+};

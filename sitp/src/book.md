@@ -2146,6 +2146,10 @@ This will stand in contrast to the iterative methods introduced in [§1.4 From E
 
 </div>
 
+- [x] *parameterize* the architecture with $g_{\theta}$
+- [x] *score* parameters with $\ell(\hat{y}, y)$
+- [ ] *optimize* the score with $\argmin \mathscr{L}(\theta)$
+
 <div class="gdot">
 <div class="gdot-main">
 
@@ -2174,13 +2178,128 @@ $$
 </div>
 </div>
 
-Recall from highschool that in order to find the minimum or maximum of a function,
-we find the point when there is no <span class="defnote">**rate of change**</span>**rate of change** by taking the derivative and setting it to zero, and solving for the <span class="defnote">**root finding**</span>**roots** of the derivative.
-While that is a <span class="defnote">**necessary condition**</span>**necessary condition** for to be a <span class="defnote">**global optimum**</span>**global optimum**
-it's not a <span class="defnote">**sufficient conditions**</span>**sufficient** one, for the point can be a <span class="defnote">**local optimum**</span>**local optimum**. To ensure the optimum was global, we could ensure the <span class="defnote">**curvature**</span>**curvture** was <span class="defnote">**concave**</span>**concave** or <span class="defnote">**convex**</span>**convex** — depending on whether the goal of optimization was to minimize or maximize the funciton — by taking the second derivative and analyzing it's sign.
-
 <!-- Since our score of the mean squared error is the negative log likelihood, <span class="defnote">**optimization**</span>**optimizing** the score means
 finding the parameter that <span class="defnote">**minimization**</span>**minimizes** the score is equivalent to <span class="defnote">**maximum likelihood estimation**</span>**maximizing the likelihood**. We will <span class="defnote">**direct optimization**</span>**directly optimize** the loss by taking it's <span class="defnote">**derivative**</span>**derivative** which measures <span class="defnote">**sensitivity**</span>**sensitivity** or <span class="defnote">**rate of change**</span>**rate of change** and setting it to zero, and solving for $\mathbf{w}$. -->
+
+In a perfect world, each per-example loss term $\ell(y, \hat{y})$ would be 0.
+
+$$
+(\cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}})^2 \stackrel{?}{=} 0 \\
+(\cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}})^2 \stackrel{?}{=} 0
+$$
+
+Taking the square roots, and moving the targets y to the right hand side, and multiplying both expressions by -1 we have
+
+$$
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \stackrel{?}{=} \cout{y^{(1)}} \\
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \stackrel{?}{=} \cout{y^{(2)}}
+$$
+
+which states the glaringly obvious: the goal of the per-example loss of $\ell$
+is to make the per-example evaluation of $g$ produce the expected output from the dataset.
+Because the example trivial, we know that the similarity score that $g_{\theta}$ produces for $x^{(1)}$ evaluates to 1, and without loss of generality, -1 for $x^{(2)}$.
+The key idea which will help us in our efforts to derive a systematic algorithm for Step Three of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together, and viewing both evaluations as a single evaluation of a *matrix vector multiplication* $\cin{X}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$. Recall from the *row-oriented perspective* that the entries of the output vector is the dot product of the rows of $\cin{X}$ and the single column of $\cparam{\mathbf{w}}$. In this case however, $\mathbf{X}$ is no longer the single denegerative row vector tilted on it's side, but now two of them.
+
+$$
+\begin{aligned}
+\begin{aligned}
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} &\stackrel{?}{=} \cout{y^{(1)}} \\
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} &\stackrel{?}{=} \cout{y^{(2)}}
+\end{aligned}
+&\iff
+\begin{bmatrix} \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \\ \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \end{bmatrix}
+\stackrel{?}{=} \cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}} \\
+&\iff
+\begin{bmatrix} \cin{\mathbf{x}^{(1)}}^{\top}\cparam{\mathbf{w}} \\ \cin{\mathbf{x}^{(2)}}^{\top}\cparam{\mathbf{w}} \end{bmatrix}
+\stackrel{?}{=} \cout{\mathbf{y}} \\
+&\iff
+\cin{\begin{bmatrix} \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(1)\top} \;\rule[0.5ex]{1em}{0.4pt} \\ \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(2)\top} \;\rule[0.5ex]{1em}{0.4pt} \end{bmatrix}}
+\cparam{\mathbf{w}}
+\stackrel{?}{=} \cout{\mathbf{y}} \\
+&\iff
+\cin{X}\cparam{\mathbf{w}} \stackrel{?}{=} \cout{\mathbf{y}}
+\end{aligned}
+$$
+
+More generally, for vocabularies and thus dataset sizes larger than the toy dataset of length 2 say $n$,
+the matrix $X$ has support in $\R^{n\times d}$. We can view the geometry of the batched evaluations by taking the column-oriented perspective of the matrix-vector multiplication.
+
+$$
+\begin{gathered}
+\left\{
+\begin{aligned}
+\cparam{w_1}\cin{x^{(1)}_1} + \cparam{w_2}\cin{x^{(1)}_2} &= \cout{y^{(1)}} \\
+\cparam{w_1}\cin{x^{(2)}_1} + \cparam{w_2}\cin{x^{(2)}_2} &= \cout{y^{(2)}}
+\end{aligned}
+\right.
+\quad\iff\quad
+\underbrace{\cin{\begin{bmatrix} x^{(1)}_1 & x^{(1)}_2 \\ x^{(2)}_1 & x^{(2)}_2 \end{bmatrix}}}_{\cin{X}}
+\underbrace{\cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}}}_{\cparam{\mathbf{w}}}
+= \underbrace{\cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}}}_{\cout{\mathbf{y}}}
+\\[1.2em]
+\mathscr{L}(\cparam{\mathbf{w}}) = \tfrac{1}{2}\Bigl[\bigl(\cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}}\bigr)^2 + \bigl(\cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}}\bigr)^2\Bigr]
+= \tfrac{1}{2}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2
+\end{gathered}
+$$
+
+(derive normal equations via geometric perspective (lay) legendre/gauss)
+
+<div class="gdot gdot-ne" data-dim="2">
+<div class="gdot-ne-grid">
+<div class="gdot-ne-math">
+<div class="gdot-dim2">
+
+$$
+d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}) \bigr\}
+$$
+
+$$
+\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}, \quad
+\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \end{array}
+$$
+
+$$
+\begin{aligned}
+\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} &= \cin{X}^{\top}\cout{\mathbf{y}} \\
+\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}} &\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq} \begin{bmatrix} 1 \\ -1 \end{bmatrix} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
+\end{aligned}
+$$
+
+</div>
+<div class="gdot-dim3">
+
+$$
+d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}),\, (\cin{\texttt{york}}, \cout{\texttt{york}}) \bigr\}
+$$
+
+$$
+\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \\ \scriptstyle\texttt{york} \end{array}, \quad
+\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}
+$$
+
+$$
+\begin{aligned}
+\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} &= \cin{X}^{\top}\cout{\mathbf{y}} \\
+\begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix} \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}} &\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq} \begin{bmatrix} 1 \\ 0 \end{bmatrix} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
+\end{aligned}
+$$
+
+</div>
+</div>
+<div class="gdot-ne-side">
+<div class="gdot-fig gdot-cfig"></div>
+<div class="gdot-ctl"></div>
+</div>
+</div>
+</div>
+<script type="module" src="assets/gdot/normal-widget.js"></script>
+
+geometric perspective lay (kolmogorov)
+- basis
+- matrix vector multiplication
+- linear transformation
+- projection
+- orthogonal
 
 ('26 dec 23 wed)
 - USE ch 1.3.5 optimization of scores in sw2.0
@@ -2195,6 +2314,8 @@ maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xm
 
 #### 1.3.6 Evaluation with Bias Variance Tradeoff
 <small class="secnav">[$\leftarrow$ §1.3.5](#135-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
+
+
 
 <!-- <div class="video-row">
 
@@ -2265,6 +2386,11 @@ we can jump to and [Intermezzo I.4 Probability Spaces and their Distributions]()
 #### 1.4.1 Perceptron Redux with Discriminative Probabilistic Models
 
 <small class="secnav"><span></span> [$\uparrow$ Table of Contents](#14-from-exact-to-approximate-solutions) [§1.4.2 $\rightarrow$](#142-perceptron-redux-two-with-generative-probabilistic-models)</small>
+
+Recall from highschool that in order to find the minimum or maximum of a function,
+we find the point when there is no <span class="defnote">**rate of change**</span>**rate of change** by taking the derivative and setting it to zero, and solving for the <span class="defnote">**root finding**</span>**roots** of the derivative.
+While that is a <span class="defnote">**necessary condition**</span>**necessary condition** for to be a <span class="defnote">**global optimum**</span>**global optimum**
+it's not a <span class="defnote">**sufficient conditions**</span>**sufficient** one, for the point can be a <span class="defnote">**local optimum**</span>**local optimum**. To ensure the optimum was global, we could ensure the <span class="defnote">**curvature**</span>**curvture** was <span class="defnote">**concave**</span>**concave** or <span class="defnote">**convex**</span>**convex** — depending on whether the goal of optimization was to minimize or maximize the funciton — by taking the second derivative and analyzing it's sign.
 
 #### 1.4.2 Perceptron Redux Two with Generative Probabilistic Models
 

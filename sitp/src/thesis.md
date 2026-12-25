@@ -63,6 +63,8 @@ So take nobody's word for it (*nullius in verba*),
 and build your own artificial intelligence running on your own deep learning framework, both from scratch.
 Then, make your own conclusions yourself.
 
+Godspeed.<br>
+
 <details>
 <summary>Click to read how I found myself writing this book. Otherwise, dive right in.</summary>
 
