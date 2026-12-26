@@ -2097,9 +2097,7 @@ $$
 <!-- Since our score of the mean squared error is the negative log likelihood, <span class="defnote">**optimization**</span>**optimizing** the score means
 finding the parameter that <span class="defnote">**minimization**</span>**minimizes** the score is equivalent to <span class="defnote">**maximum likelihood estimation**</span>**maximizing the likelihood**. We will <span class="defnote">**direct optimization**</span>**directly optimize** the loss by taking it's <span class="defnote">**derivative**</span>**derivative** which measures <span class="defnote">**sensitivity**</span>**sensitivity** or <span class="defnote">**rate of change**</span>**rate of change** and setting it to zero, and solving for $\mathbf{w}$. -->
 
-In some sense, configuring the parameter sliders is all there is to training large language models.
-
-In a perfect world, each per-example loss term $\ell(y, \hat{y})$ would be 0.
+In some sense, configuring the parameter sliders is all there is to training large language models. Now, in a perfect world, after manually configuring each coordinate of $\cparam{\mathbf{w}}$ each per-example loss term $\ell(y, \hat{y})$ would be 0.
 
 $$
 (\cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}})^2 \stackrel{?}{=} 0 \\
@@ -2117,13 +2115,91 @@ which states the glaringly obvious: the goal of the per-example loss of $\ell$
 is to make the per-example evaluation of $g$ produce the expected output from the dataset.
 Because the example trivial, we know that the similarity score that $g_{\theta}$ produces for $x^{(1)}$ evaluates to 1, and without loss of generality, -1 for $x^{(2)}$.
 However, rather than solving for parameters
-kwe need to derive a systematic algorithm for finding the optimal parameters.
+we need to derive a *systematic algorithm* for finding the optimal parameters.
+
+The key idea which will help us in our efforts to derive a systematic algorithm for Step Three of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we expand the dot products of the weight vectors with the input vectors back into weighted sums of their coordinates, we can view both evaluations as a single <span class="defnote">**system of linear equations**</span>**system of two linear equations** with two unknowns.
+
+$$
+\begin{aligned}
+\begin{aligned}
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} &\stackrel{?}{=} \cout{y^{(1)}} \\
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} &\stackrel{?}{=} \cout{y^{(2)}}
+\end{aligned}
+&\iff
+\begin{aligned}
+\cparam{w_1}\cin{x^{(1)}_1} + \cparam{w_2}\cin{x^{(1)}_2} &\stackrel{?}{=} \cout{y^{(1)}} \\
+\cparam{w_1}\cin{x^{(2)}_1} + \cparam{w_2}\cin{x^{(2)}_2} &\stackrel{?}{=} \cout{y^{(2)}}
+\end{aligned}
+\end{aligned}
+$$
+
+More *generally*, the system will have $n$ equations and $d$ unknowns,
+which directly correspond to the number of examples $n$ in the datset $\{(\cin{x^{(i)}}, \cout{y^{(i)}})\}_{i=1}^{n}$, and the dimensionality ...
+
+$$
+\begin{array}{ccc}
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} & \stackrel{?}{=} & \cout{y^{(1)}} \\
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} & \stackrel{?}{=} & \cout{y^{(2)}} \\
+\vdots & & \vdots \\
+\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(n)}} & \stackrel{?}{=} & \cout{y^{(n)}}
+\end{array}
+\quad\iff\quad
+\begin{array}{ccccccccc}
+\cparam{w_1}\cin{x^{(1)}_1} & + & \cparam{w_2}\cin{x^{(1)}_2} & + & \cdots & + & \cparam{w_d}\cin{x^{(1)}_d} & \stackrel{?}{=} & \cout{y^{(1)}} \\
+\cparam{w_1}\cin{x^{(2)}_1} & + & \cparam{w_2}\cin{x^{(2)}_2} & + & \cdots & + & \cparam{w_d}\cin{x^{(2)}_d} & \stackrel{?}{=} & \cout{y^{(2)}} \\
+\vdots & & \vdots & & \ddots & & \vdots & & \vdots \\
+\cparam{w_1}\cin{x^{(n)}_1} & + & \cparam{w_2}\cin{x^{(n)}_2} & + & \cdots & + & \cparam{w_d}\cin{x^{(n)}_d} & \stackrel{?}{=} & \cout{y^{(n)}}
+\end{array}
+$$
+
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Minimizing a Perceptron used as a discriminant function scored with the mean squared error is equivalent to solving a system of linear equations of $n$ equations and $d$ unknowns!** <br style="clear: both;">
+
+Although the unknown that is solve for is often denoted as $x$,
+because the goal is function approximation of the Perceptron $g_{\theta}$
+where the dataset $\{(\cin{{x}^{(i)}}, \cout{y^{(i)}})\}_{i=1}^{n}$ is given,
+the unknown in this case is the parameter $\cparam{\mathbf{w}}$.
+Before we solve for $\cparam{\mathbf{w}}$ however, let us view these systems of equations under an additional light.
+
+If we squint our eyes and view the *entire* right hand side of scalars $\cout{y^{(i)}}$'s as a *single* column vector with support in $\R^n$, we can view the system of linear equations
+as a <span class="defnote">**matrix-vector multiplication**</span>**matrix-vector multiplication**
+(that is, a <span class="mod">Tensor</span><sup>2</sup> and a <span class="mod">Tensor</span><sup>1</sup>)
+asking whether $\cin{\mathbf{X}}\cparam{\mathbf{w}}\stackrel{?}{=}\cout{\mathbf{y}}$.
+This is because, from the algebraic or <span class="defnote">**row-oriented perspective**</span>**row-oriented perspective**, a matrix-vector multiplication produces an output vector
+whose entries by definition are **dot products of the *entire* input vector and the *row vectors* of the matrix**:
+
+$$
+\begin{aligned}
+\operatorname{matvec}: \cin{\R^{n \times d}} \times \cparam{\R^{d}} &\to \cout{\R^{n}} \\
+\cin{\begin{bmatrix}
+\rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(1)\top} \;\rule[0.5ex]{1em}{0.4pt} \\
+\rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(2)\top} \;\rule[0.5ex]{1em}{0.4pt} \\
+\vdots \\
+\rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(n)\top} \;\rule[0.5ex]{1em}{0.4pt}
+\end{bmatrix}}
+\cparam{\begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_d \end{bmatrix}}
+&\stackrel{?}{\mapsto}
+\begin{bmatrix}
+\cout{y^{(1)}} \stackrel{?}{=} \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \\
+\cout{y^{(2)}} \stackrel{?}{=} \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \\
+\vdots \\
+\cout{y^{(n)}} \stackrel{?}{=} \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(n)}}
+\end{bmatrix}
+\end{aligned}
+$$
+
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of lienar equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!** <br style="clear: both;">
+
+While we can indeed and need to commit the algebraic row-oriented perspective of matrix-vector multiplication to memory, we can also view and define the matrix-vector multiplication from the geometric column-oriented perspective.
+Viewing the matrix-vector multiplication under this light will provide much insight.
 
 #### 1.3.4 Linear Algebra as Array Programming
 
 <small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-evaluation-with-bias-variance-tradeoff)</small>
 
-The key idea which will help us in our efforts to derive a systematic algorithm for Step Three of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we squint our eyes, we can view both evaluations as a single evaluation of a *matrix-vector multiplication* $\cin{\mathbf{X}}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$. Recall from the *row-oriented perspective* that the entries of the output vector is the dot product of the rows of $\cin{\mathbf{X}}$ and the single column of $\cparam{\mathbf{w}}$. In this case however, $\cin{\mathbf{X}}$ is no longer the single denegerative row vector tilted on it's side, but now two of them.
+that is, when the entire right hand side is viewed as a column vector,
+the linear system of equations is a matrix-vector multiplication (row-oriented perspective) by definition.
+
+ of a *matrix-vector multiplication* $\cin{\mathbf{X}}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$. Recall from the *row-oriented perspective* that the entries of the output vector is the dot product of the rows of $\cin{\mathbf{X}}$ and the single column of $\cparam{\mathbf{w}}$. In this case however, $\cin{\mathbf{X}}$ is no longer the single denegerative row vector tilted on it's side, but now two of them.
 
 $$
 \begin{aligned}
