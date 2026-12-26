@@ -1,4 +1,4 @@
-// The normal equations' figure of §1.3.5 (src/book.md): XᵀXw = Xᵀy, and what
+// The normal equations' figure of §1.3.4 (src/book.md): XᵀXw = Xᵀy, and what
 // they say in the space of targets ℝⁿ, an axis per example. Batched, the n
 // predictions are one vector, Xw = w₁x₁ + w₂x₂, a combination of X's columns,
 // so every prediction any w makes lies in col(X); the targets are another, y.
@@ -26,7 +26,8 @@
 // with gdot-nok (a ✓) after it, CSS showing the right ones off data-normal
 // ("holds" | "fails"). The w is the page's own, shared with gdot-widget.js's
 // figures, and so are the plot helpers it imports from there. Styling:
-// `.gdot-ne` and what follows it in theme/css/custom.css.
+// `.gdot-ne` and what follows it in theme/css/custom.css. ortho-widget.js's
+// figure, on the ℝ³ dataset, imports its stage and helpers from here.
 
 import {
   PX, K, LIM, WLIM, AX, sx, sy, POINTS, TARGETS,
@@ -302,24 +303,23 @@ function camera({ az, elev }) {
   return { eye: data([ce * ca, ce * sa, se]), P: (p) => [C3 + K3 * dotn(p, right), C3 - K3 * dotn(p, up)] };
 }
 
-function buildSpace(fig) {
+// The stage this figure shares with ortho-widget.js's, which shows the same
+// dataset: an svg in fig holding, back to front, what lies behind col(X), its
+// patch and rules, the axes that lie in it, g.mid for the figure's own marks
+// in the plane, and g.front for what lies in front of it. The figure appends
+// its labels and handle after. view is where it starts, and where a
+// double-click turns it back to.
+function buildStage(fig, view) {
   const D = DATA[3];
   const svg = el("svg", { viewBox: `0 0 ${PX} ${PX}`, class: "gdot-plot gdot-plot3", role: "img" });
   fig.appendChild(svg);
-  const g = { svg, view: { ...VIEW0 }, n: unit(cross(D.cols[0], D.cols[1])) };
-  // back to front: behind the plane, the plane, in it, in front of it, labels
+  const g = { svg, view0: view, view: { ...view }, n: unit(cross(D.cols[0], D.cols[1])) };
   g.back = el("g", { class: "gdot-behind" }, svg);
   g.patch = el("polygon", { class: "gdot-patch" }, svg);
   g.grid = [];
   for (const k of [-1, 0, 1]) for (const j of [0, 1]) g.grid.push({ k, j, l: el("line", { class: "gdot-patchgrid" }, svg) });
   g.flat = el("g", {}, svg); // the axes that lie in the plane, if any
-  const mid = el("g", {}, svg);
-  g.cols = D.cols.map(() => vec(mid, "gdot-col"));
-  g.proj = [0, 1].map(() => el("line", { class: "gdot-proj" }, mid));
-  g.feet = [0, 1].map(() => el("circle", { class: "gdot-foot", r: 2.6 }, mid));
-  g.leg = el("line", { class: "gdot-perp" }, mid);
-  g.hat = el("circle", { class: "gdot-yhat", r: 3.4 }, mid);
-  g.w = vec(mid, "gdot-w");
+  g.mid = el("g", {}, svg);
   g.front = el("g", {}, svg);
   // Each half of each axis, and what hangs off the plane toward y, go behind
   // it or in front on every render.
@@ -327,16 +327,40 @@ function buildSpace(fig) {
     const pos = el("g", { class: "gdot-axis" }), neg = el("g", { class: "gdot-axis" });
     return { pos, neg, arrow: vec(pos, ""), tick: el("line", {}, pos), back: el("line", {}, neg) };
   });
+  return g;
+}
+
+function buildSpace(fig) {
+  const D = DATA[3];
+  const g = buildStage(fig, VIEW0);
+  const mid = g.mid;
+  g.cols = D.cols.map(() => vec(mid, "gdot-col"));
+  g.proj = [0, 1].map(() => el("line", { class: "gdot-proj" }, mid));
+  g.feet = [0, 1].map(() => el("circle", { class: "gdot-foot", r: 2.6 }, mid));
+  g.leg = el("line", { class: "gdot-perp" }, mid);
+  g.hat = el("circle", { class: "gdot-yhat", r: 3.4 }, mid);
+  g.w = vec(mid, "gdot-w");
   g.perp = el("line", { class: "gdot-perp" });
   g.right = el("polyline", { class: "gdot-right" });
   g.y = { shaft: el("line", { class: "gdot-yshaft" }), head: el("polygon", { class: "gdot-yhead" }) };
   g.res = el("line", { class: "gdot-res" });
-  g.lab = buildLabels(el("g", {}, svg), 3);
-  g.handle = el("circle", { class: "gdot-handle", r: 15 }, svg);
+  g.lab = buildLabels(el("g", {}, g.svg), 3);
+  g.handle = el("circle", { class: "gdot-handle", r: 15 }, g.svg);
   return g;
 }
 
-function renderSpace(g, w) {
+const axis = (i, t) => {
+  const e = [0, 0, 0];
+  e[i] = t;
+  return e;
+};
+
+// The stage turned to g.view and drawn: each half of each axis behind col(X)
+// or in front of it, and the patch of col(X) with its rules. Returns the
+// camera's P, layer(s) for the group a mark goes in that is s off the plane
+// (along n; 0 is in it), the origin's px, a labeler that already avoids the
+// axes, and the patch's corners in px.
+function renderStage(g) {
   const D = DATA[3];
   const { eye, P } = camera(g.view);
   const n = g.n;
@@ -344,11 +368,6 @@ function renderSpace(g, w) {
   const layer = (s) => (Math.abs(s) < 1e-9 ? g.flat : s * facing > 0 ? g.front : g.back);
   const O = P([0, 0, 0]);
   const L = labeler();
-  const axis = (i, t) => {
-    const e = [0, 0, 0];
-    e[i] = t;
-    return e;
-  };
 
   g.axes.forEach((a, i) => {
     const tip = P(axis(i, AX3)), back = P(axis(i, -AX3));
@@ -370,6 +389,24 @@ function renderSpace(g, w) {
     b[1 - j] = WLIM;
     setLine(l, P(D.mul(a)), P(D.mul(b)));
   });
+  return { P, layer, O, L, corners };
+}
+
+// The axes' names, past their tips if there is room, once the figure's own
+// marks are in L.
+function placeAxisLabels(g, L, P, O) {
+  g.prev = g.prev || {};
+  g.lab.axes.forEach((t, i) => {
+    const tip = P(axis(i, AX3)), d = unit(sub(tip, O)) || [1, 0];
+    const spots = [[tip[0] + 13 * d[0], tip[1] + 13 * d[1], anchor(d[0]), baseline(d[1])], ...around(tip, 11)];
+    g.prev["a" + i] = L.settle(t, spots, (k) => (k === 0 ? 0.3 : 0), g.prev["a" + i]);
+  });
+}
+
+function renderSpace(g, w) {
+  const D = DATA[3];
+  const { P, layer, O, L, corners } = renderStage(g);
+  const n = g.n;
 
   const p = D.mul(w);
   const [W, Y, H] = [P(p), P(D.y), P(D.yhat)];
@@ -401,12 +438,7 @@ function renderSpace(g, w) {
   L.seg(W, Y);
   L.seg(H, Y);
   L.box({ x: H[0] - 5, y: H[1] - 5, w: 10, h: 10 });
-  g.prev = g.prev || {};
-  g.lab.axes.forEach((t, i) => {
-    const tip = P(axis(i, AX3)), d = unit(sub(tip, O)) || [1, 0];
-    const spots = [[tip[0] + 13 * d[0], tip[1] + 13 * d[1], anchor(d[0]), baseline(d[1])], ...around(tip, 11)];
-    g.prev["a" + i] = L.settle(t, spots, (k) => (k === 0 ? 0.3 : 0), g.prev["a" + i]);
-  });
+  placeAxisLabels(g, L, P, O);
   // col(X) inside the patch, near one of its corners.
   const colSpots = corners.map((c) => [c[0] + 0.22 * (O[0] - c[0]), c[1] + 0.22 * (O[1] - c[1]), "middle", "0.35em"]);
   placeLabels(g, L, { O, cols, Y, H, W, fit: false, colSpots });
@@ -464,7 +496,7 @@ function steer(g, root, redraw) {
   g.svg.addEventListener("pointerup", end);
   g.svg.addEventListener("pointercancel", end);
   g.svg.addEventListener("dblclick", () => {
-    Object.assign(g.view, VIEW0);
+    Object.assign(g.view, g.view0);
     redraw();
   });
 }
@@ -526,3 +558,10 @@ function mountNormal(root) {
 }
 
 document.querySelectorAll(".gdot-ne").forEach(mountNormal);
+
+// What ortho-widget.js's figure, on the same dataset and stage, shares.
+export {
+  DATA, VIEW0, dotn, sub, add, scale, norm, unit, setLine, at, points, arrow, vec,
+  labeler, around, anchor, baseline, buildLabels, placeLabels,
+  buildStage, renderStage, placeAxisLabels, steer,
+};

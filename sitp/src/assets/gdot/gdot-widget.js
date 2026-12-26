@@ -1,4 +1,4 @@
-// Interactive Figure 1.3.4.1 (src/book.md): the one function in the
+// Interactive Figure 1.3.3.1 (src/book.md): the one function in the
 // Perceptron f: V -> N -> R^d -> R -> N -> V that has a parameter,
 // g_θ(x) = w·x, pulled out of the pipeline so the reader can turn its knob,
 // and the score of where they turn it to. On the toy two-word language model
@@ -38,17 +38,18 @@
 // page is mounted, all showing and setting the same w: the reader's. One
 // whose plots are a .gdot-plots, with no grid, dataset or g's evaluations,
 // gets just the two plots, with the sliders between them, no presets and no
-// hover links, and fills whichever placeholders it holds. §1.3.5's is a
+// hover links, and fills whichever placeholders it holds. §1.3.3's is a
 // .gdot-main of the pipeline and, as its .gdot-inside, the
 // <div class="gdot-inside dual dual-fit"> of its design recipe: 𝓛 worked
 // through in its formula and, in its second cell, a .gdot-plots of .gdot-xfig,
 // .gdot-ctl and .gdot-lfig. Its circled g_θ opens into that panel just as
-// 1.3.4.1's does into g's evaluations. Styling: `.gdot-*` in
+// 1.3.3.1's does into g's evaluations. Styling: `.gdot-*` in
 // theme/css/custom.css.
 //
 // A <div class="gdot gdot-ne"> is the normal equations' figure instead,
 // mounted by normal-widget.js, which imports what it shares from here (the
-// reader's w among it) at the end of this file.
+// reader's w among it) at the end of this file; a <div class="gdot gdot-ortho">,
+// the residual against X's columns, is mounted by ortho-widget.js likewise.
 //
 // Hovering an example links it to its evaluation (see buildLinks): the
 // dataset's tuples are gdot-d1 / gdot-d2, with gdot-dx* (x) and gdot-dy* (y);
@@ -678,8 +679,15 @@ function draggable(svg, handle, root, toW = (p) => p) {
   svg.addEventListener("pointercancel", end);
 }
 
-// A placeholder's text node: \htmlClass{c}{1.00} wraps a single .mord.
-const slots = (root, cls) => [...root.querySelectorAll("." + cls)].map((e) => e.querySelector(".mord") || e);
+// A placeholder's text node: \htmlClass{c}{1.00} wraps a single .mord, and a
+// negative one, \htmlClass{c}{−2.00}, two (the sign, then the digits), which
+// are merged into the first.
+const slots = (root, cls) =>
+  [...root.querySelectorAll("." + cls)].map((e) => {
+    const [m, ...rest] = e.querySelectorAll(":scope > .mord");
+    rest.forEach((r) => r.remove());
+    return m || e.querySelector(".mord") || e;
+  });
 
 // Redraw at most once a frame, however many times w moves in it.
 function onFrame(fn) {
@@ -890,7 +898,7 @@ function mount(root) {
   draw();
 }
 
-document.querySelectorAll(".gdot:not(.gdot-ne)").forEach(mount);
+document.querySelectorAll(".gdot:not(.gdot-ne, .gdot-ortho)").forEach(mount);
 
 export {
   PX, K, LIM, WLIM, AX, sx, sy, POINTS, TARGETS,

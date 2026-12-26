@@ -2255,7 +2255,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Leader lines, drawn like the links of Interactive Figure 1.3.4.1
+// Leader lines, drawn like the links of Interactive Figure 1.3.3.1
 // (assets/gdot): dashed, with a dot at each end. Mark the piece a line starts
 // from with \htmlClass{lead-src-NAME}{…} in display math, and the piece it ends
 // at with \htmlClass{lead-dst-NAME}{…} in the same display, or with the class

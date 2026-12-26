@@ -4567,7 +4567,7 @@ html.ayu .dsx {
 }
 /* --------------------------------------------------------------------------
    g_θ pulled out of the Perceptron, and the loss of its w (Interactive
-   Figure 1.3.4.1, src/book.md), built by src/assets/gdot/gdot-widget.js into
+   Figure 1.3.3.1, src/book.md), built by src/assets/gdot/gdot-widget.js into
    a <div class="gdot">. Down the left: the pipeline's display math with,
    below it, a panel of g's two evaluations; one set of controls for w; and
    𝓛(w) worked through in a panel of its own. On the right, each plot beside
@@ -4963,7 +4963,7 @@ circle.gdot-link-out {
 }
 
 /* The two plots alone, with the sliders between them (the .gdot-plots cell
-   of §1.3.5's design recipe, itself the .gdot), stacked in one column and
+   of §1.3.3's design recipe, itself the .gdot), stacked in one column and
    showing the same w as the full figure. */
 .gdot-plots {
   display: flex;
@@ -5203,13 +5203,16 @@ circle.gdot-link-out {
 }
 
 /* --------------------------------------------------------------------------
-   The normal equations' figure (§1.3.5, src/book.md), built by
+   The normal equations' figure (§1.3.4, src/book.md), built by
    src/assets/gdot/normal-widget.js into a <div class="gdot gdot-ne">: a panel
    with a toggle in its top right between two datasets (targets in ℝ² or
    ℝ³), the dataset's math on the left, its plot and sliders for w on the
-   right, stacked where they no longer fit side by side.
+   right, stacked where they no longer fit side by side. The residual against
+   X's columns (.gdot-ortho, src/assets/gdot/ortho-widget.js) is laid out the
+   same, without the toggle.
    -------------------------------------------------------------------------- */
-.gdot-ne {
+.gdot-ne,
+.gdot-ortho {
   box-sizing: border-box;
   padding: 0.6rem 1.2rem 1rem;
   border-radius: 8px;
@@ -5467,6 +5470,48 @@ circle.gdot-link-out {
   font-style: normal;
 }
 
+/* The residual against X's columns: through Xw, the plane's lines along x₁
+   and x₂, dashed in the columns' blue; on each, the residual's shadow, a
+   broad wash of its green; the residual itself an arrow to y; and, once a
+   shadow is gone, the right angle the residual makes with that line, in the
+   green of the ✓ that the row of the normal equations gets in the math. */
+.gdot-guide {
+  stroke: color-mix(in srgb, var(--gdot-x) 75%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 3;
+}
+
+.gdot-shadow {
+  stroke: color-mix(in srgb, var(--gdot-l-ink) 45%, transparent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.gdot-resshaft {
+  stroke: var(--gdot-l-ink);
+  stroke-width: 2.2;
+}
+
+.gdot-reshead {
+  fill: var(--gdot-l-ink);
+}
+
+.gdot-rightok {
+  fill: none;
+  stroke: var(--mark-good);
+  stroke-width: 1.6;
+}
+
+.gdot-ortho .gdot-o-ok1,
+.gdot-ortho .gdot-o-ok2 {
+  visibility: hidden;
+}
+
+.gdot-ortho[data-o1="0"] .gdot-o-ok1,
+.gdot-ortho[data-o2="0"] .gdot-o-ok2 {
+  visibility: visible;
+}
+
 @media print {
   .gdot-controls {
     display: none;
@@ -5475,7 +5520,7 @@ circle.gdot-link-out {
 
 /* Leader lines over display math (and its .dual), drawn by theme/js/custom.js
    from \htmlClass{lead-src-NAME}{…} to \htmlClass{lead-dst-NAME}{…} or an element
-   of class lead-dst-NAME, styled as the links of Interactive Figure 1.3.4.1
+   of class lead-dst-NAME, styled as the links of Interactive Figure 1.3.3.1
    (.gdot-link). In --fg unless the source
    names an .okabe-* color, which the script puts on the line and its dots. */
 .lead-svg {

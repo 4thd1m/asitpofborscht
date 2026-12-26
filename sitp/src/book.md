@@ -122,7 +122,7 @@ Down the rabbit hole we go.<br>
     - [1.1.1 From Variables to Random Variables](#111-from-variables-to-random-variables)
     - [1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
     - [1.1.3 The Joint and Marginal with Tensor Broadcasting](#113-the-joint-and-marginal-with-tensor-broadcasting)
-    - [1.1.4 The Conditional, Chain Rule, Independance, and Inference](#114-the-conditional-chain-rule-independance-and-inference)
+    - [1.1.4 The Inference of Conditional with Chain Rule and Independance](#114-the-inference-of-conditional-with-chain-rule-and-independance)
     - [1.1.5 History, Summary, and Further Reading](#115-history-summary-and-further-reading)
   - [1.2 Next Token Prediction is Classification and Compression](#12-next-token-prediction-is-classification-and-compression)
     - [1.2.1 The Estimation of Software 2.0](#121-the-estimation-of-software-20)
@@ -132,11 +132,10 @@ Down the rabbit hole we go.<br>
   - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
     - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
     - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
-    - [1.3.3 Linear Algebra as Array Programming](#133-linear-algebra-as-array-programming)
-    - [1.3.4 The Scoring of Software 2.0](#134-the-scoring-of-software-20)
-    - [1.3.5 The Optimization of Scores in Software 2.0](#135-the-optimization-of-scores-in-software-20)
-    - [1.3.6 Evaluation with Bias Variance Tradeoff]()
-    - [1.3.7 History, Summary, and Further Reading]()
+    - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
+    - [1.3.4 Linear Algebra as Array Programming](#134-linear-algebra-as-array-programming)
+    - [1.3.5 Evaluation with Bias Variance Tradeoff]()
+    - [1.3.6 History, Summary, and Further Reading]()
   - [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
     - [1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models)
     - [1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models)
@@ -1335,11 +1334,10 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
   - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
   - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
-  - [1.3.3 Linear Algebra as Array Programming](#133-linear-algebra-as-array-programming)
-  - [1.3.4 The Scoring of Software 2.0](#134-the-scoring-of-software-20)
-  - [1.3.5 The Optimization of Scores in Software 2.0](#135-the-optimization-of-scores-in-software-20)
-  - [1.3.6 Evaluation with Bias Variance Tradeoff](#136-evaluation-with-bias-variance-tradeoff)
-  - [1.3.7 History, Summary, and Further Reading](#137-history-summary-and-further-reading)
+  - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
+  - [1.3.4 Linear Algebra as Array Programming](#134-linear-algebra-as-array-programming)
+  - [1.3.5 Evaluation with Bias Variance Tradeoff](#135-evaluation-with-bias-variance-tradeoff)
+  - [1.3.6 History, Summary, and Further Reading](#136-history-summary-and-further-reading)
 
 </div>
 
@@ -1548,7 +1546,7 @@ finding better and better approximations of the function for the phenomena of in
 That is, artificial intelligence is closer to the aspiration of a science by requiring many **experiments**<span class="defnote">**experimental science**</span> and **theory**<span class="defnote">**theoretical science**</span> building.
 
 #### 1.3.2 Analytic Geometry as Array Programming
-<small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-linear-algebra-as-array-programming)</small>
+<small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-the-scoring-and-optimizing-of-software-20)</small>
 
 <div class="dropcap">
 
@@ -1790,30 +1788,6 @@ algebraically as the sum of products between their coordinates,
 where intuitively speaking, the larger both coordinates, and the sharedness of the signs,
 the higher the similarity that the dot product reports.
 
-However, we can also lean in to the geometric perspective of vectors as points of arrows
-and define the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span> in terms of
-**length**<span class="defnote">**length**</span> and **angle**<span class="defnote">**angle**</span>:
-
-$$
-w \cdot x \stackrel{\triangle}{=} \|w\|\|x\|\cos\theta
-$$
-
-$$
-\|\bm w\|^2 = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\|\texttt{new}\|\|\texttt{york}\|\cos\theta
-            = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\langle\texttt{new},\texttt{york}\rangle,
-\quad\text{so } 2 = 1 + 1 - 0.
-$$
-
-Before proving
-
-length(norm) = sqrt[angle(inner/dot product)]
-
-
-
-
-
-
-
 where the final Perceptron model looks like
 
 $$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
@@ -1833,42 +1807,11 @@ Although the Perceptron was motivated by it's biological inspiration, the dimens
 After generalizing discrete variables to random variables, the second core pillar of **software 2.0**<span class="defnote" data-refine="software20">**software 2.0**</span> is to generalize discrete data to dimensional data. We will soon see how the Multilayer Perceptron are *grown* and *automatically* learn a vector representation for word meaning.
 
 Now that we understand the first step of the Design Recipe 2.0 that the Perceptron creates a discriminative function by constructing a decision boundary with the dot product between one hot input vectors and weight parameter vector,
-we are ready to *find* a good weight vector.
+we are ready to *find* a good weight vector with steps two and three.
 
-However, we are not done just yet.
-Let us understand the duality of the dot product.
+#### 1.3.3 The Scoring and Optimizing of Software 2.0
 
-#### 1.3.3 Linear Algebra as Array Programming
-
-<small class="secnav">[$\leftarrow$ §1.3.2](#132-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-the-scoring-of-software-20)</small>
-
-('26 dec 23 wed)
-- DEFINE ch 1.3.3 linear algebra as array programming
-  - (also more geometry above?): length, distance, angle?
-  - will definite linear algebra 101
-  - duality of dot product.
-  - as a linear transformation (matrix vector multiplication)
-  - in order to introduce vocabulary necessary for solving linear system of equations (approximately minimizing lst squares reducing to exact solution normal equations) in 1.3.5
-  - column space. rank of a matrix. norm, etc.
-
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
-
-[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
-
-[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
-
-<div class="full-bleed">
-<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
-
-
-#### 1.3.4 The Scoring of Software 2.0
-
-<small class="secnav">[$\leftarrow$ §1.3.3](#133-linear-algebra-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-the-optimization-of-scores-in-software-20)</small>
+<small class="secnav">[$\leftarrow$ §1.3.2](#132-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-linear-algebra-as-array-programming)</small>
 
 <div class="dropcap">
 
@@ -1976,7 +1919,7 @@ $$
 
 Before we understand *why* per-exmaple squared error and thus mean squared error for the entire data,
 let us first understand *what* step two of the Design Recipe is even doing in the first place.
-Consider Interactive Figure 1.3.4.1:
+Consider Interactive Figure 1.3.3.1:
 
 <div class="gdot" data-h1="york" data-h2="york">
 <div class="gdot-grid">
@@ -2041,7 +1984,7 @@ $$
 </div>
 </div>
 <script type="module" src="assets/gdot/gdot-widget.js"></script>
-<small>Interactive Figure 1.3.4.1</small>
+<small>Interactive Figure 1.3.3.1</small>
 
 <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
 
@@ -2096,42 +2039,15 @@ $$
 
 which turns out to be the mean squared errors.
 
+**todo sat dec 26: negative log likelihood?**
+
 <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **The likelihood of the Perceptron with Gaussian-distributed noise *is* the mean squared error!** <br style="clear: both;">
 
 Also notice how these algebraic derivations do not have a corresponding numerical computations.
 We *could* use a symbolic computation system to verify our derivation,
 but this derivation was made for us to understand *why* we use the mean sqaured error loss.
-Now that we know why of step two, we can proceed to step three of the Design Recipe 2.0.
-What is now left for us is to optimize the score
 
-<div class="dual">
-
-$$
-\begin{aligned}
-&\mathscr{L}(\theta) := \overbrace{\ell(\hat{y}, y)}^{\text{step two}} \circ \underbrace{g_{\theta}(x)}_{\text{step one}} \\
-\underbrace{ \underset{\theta} \argmin}_{\text{step three}} \, &\mathscr{L}(\theta)
-\end{aligned}
-$$
-
-<div>
-
-- [x] *parameterize* the architecture with $g_{\theta}$
-- [x] *score* parameters with $\ell(\hat{y}, y)$
-- [ ] *optimize* the score with $\argmin \mathscr{L}(\theta)$
-
-</div>
-
-</div>
-
-#### 1.3.5 The Optimization of Scores in Software 2.0
-
-<small class="secnav">[$\leftarrow$ §1.3.4](#134-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-evaluation-with-bias-variance-tradeoff)</small>
-
-<div class="dropcap">
-
-Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
-Step <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
-We completed step one by selecting a Perceptron, producing a *similarity* score of one input vectors with parameterized weight vectors via *dot product*, and discriminating the output space with an Iverson bracket.
+Thus far, we have completed step one by selecting a Perceptron, producing a *similarity* score of one input vectors with parameterized weight vectors via *dot product*, and discriminating the output space with an Iverson bracket.
 Step <span class="okabe-red recipe-step">②</span> of the Design Recipe is to score the parameters.
 We completed step two by using the *mean squared loss*, which we derived from the *likelihood* of data
 by reintroducing stochasticity into the model with an *error* or *noise* term that was randomly distributed according to a *Gaussian* distribution.
@@ -2181,6 +2097,8 @@ $$
 <!-- Since our score of the mean squared error is the negative log likelihood, <span class="defnote">**optimization**</span>**optimizing** the score means
 finding the parameter that <span class="defnote">**minimization**</span>**minimizes** the score is equivalent to <span class="defnote">**maximum likelihood estimation**</span>**maximizing the likelihood**. We will <span class="defnote">**direct optimization**</span>**directly optimize** the loss by taking it's <span class="defnote">**derivative**</span>**derivative** which measures <span class="defnote">**sensitivity**</span>**sensitivity** or <span class="defnote">**rate of change**</span>**rate of change** and setting it to zero, and solving for $\mathbf{w}$. -->
 
+In some sense, configuring the parameter sliders is all there is to training large language models.
+
 In a perfect world, each per-example loss term $\ell(y, \hat{y})$ would be 0.
 
 $$
@@ -2198,7 +2116,14 @@ $$
 which states the glaringly obvious: the goal of the per-example loss of $\ell$
 is to make the per-example evaluation of $g$ produce the expected output from the dataset.
 Because the example trivial, we know that the similarity score that $g_{\theta}$ produces for $x^{(1)}$ evaluates to 1, and without loss of generality, -1 for $x^{(2)}$.
-The key idea which will help us in our efforts to derive a systematic algorithm for Step Three of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together, and viewing both evaluations as a single evaluation of a *matrix vector multiplication* $\cin{X}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$. Recall from the *row-oriented perspective* that the entries of the output vector is the dot product of the rows of $\cin{X}$ and the single column of $\cparam{\mathbf{w}}$. In this case however, $\mathbf{X}$ is no longer the single denegerative row vector tilted on it's side, but now two of them.
+However, rather than solving for parameters
+kwe need to derive a systematic algorithm for finding the optimal parameters.
+
+#### 1.3.4 Linear Algebra as Array Programming
+
+<small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-evaluation-with-bias-variance-tradeoff)</small>
+
+The key idea which will help us in our efforts to derive a systematic algorithm for Step Three of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we squint our eyes, we can view both evaluations as a single evaluation of a *matrix-vector multiplication* $\cin{\mathbf{X}}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$. Recall from the *row-oriented perspective* that the entries of the output vector is the dot product of the rows of $\cin{\mathbf{X}}$ and the single column of $\cparam{\mathbf{w}}$. In this case however, $\cin{\mathbf{X}}$ is no longer the single denegerative row vector tilted on it's side, but now two of them.
 
 $$
 \begin{aligned}
@@ -2217,9 +2142,65 @@ $$
 \cparam{\mathbf{w}}
 \stackrel{?}{=} \cout{\mathbf{y}} \\
 &\iff
-\cin{X}\cparam{\mathbf{w}} \stackrel{?}{=} \cout{\mathbf{y}}
+\cin{\mathbf{X}}\cparam{\mathbf{w}} \stackrel{?}{=} \cout{\mathbf{y}}
 \end{aligned}
 $$
+
+Then, the optimization reduces to a system of linear equations.
+
+---
+
+(derive normal equations via geometric perspective (lay) legendre/gauss)
+
+<div class="gdot gdot-ne" data-dim="2">
+<div class="gdot-ne-grid">
+<div class="gdot-ne-math">
+<div class="gdot-dim2">
+
+$$
+d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}) \bigr\}
+$$
+
+$$
+\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}, \quad
+\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \end{array}
+$$
+
+$$
+\begin{aligned}
+\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} &= \cin{X}^{\top}\cout{\mathbf{y}} \\
+\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}} &\mathrel{\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq}} \begin{bmatrix} 1 \\ -1 \end{bmatrix} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
+\end{aligned}
+$$
+
+</div>
+<div class="gdot-dim3">
+
+$$
+d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}),\, (\cin{\texttt{york}}, \cout{\texttt{york}}) \bigr\}
+$$
+
+$$
+\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \\ \scriptstyle\texttt{york} \end{array}, \quad
+\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}
+$$
+
+$$
+\begin{aligned}
+\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} &= \cin{X}^{\top}\cout{\mathbf{y}} \\
+\begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix} \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}} &\mathrel{\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq}} \begin{bmatrix} 1 \\ 0 \end{bmatrix} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
+\end{aligned}
+$$
+
+</div>
+</div>
+<div class="gdot-ne-side">
+<div class="gdot-fig gdot-cfig"></div>
+<div class="gdot-ctl"></div>
+</div>
+</div>
+</div>
+<script type="module" src="assets/gdot/normal-widget.js"></script>
 
 More generally, for vocabularies and thus dataset sizes larger than the toy dataset of length 2 say $n$,
 the matrix $X$ has support in $\R^{n\times d}$. We can view the geometry of the batched evaluations by taking the column-oriented perspective of the matrix-vector multiplication.
@@ -2242,57 +2223,53 @@ $$
 \end{gathered}
 $$
 
-(derive normal equations via geometric perspective (lay) legendre/gauss)
-
-<div class="gdot gdot-ne" data-dim="2">
+<div class="gdot gdot-ortho">
 <div class="gdot-ne-grid">
 <div class="gdot-ne-math">
-<div class="gdot-dim2">
 
 $$
-d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}) \bigr\}
-$$
-
-$$
-\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}, \quad
-\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \end{array}
+\cin{X} = \begin{bmatrix} \cin{\mathbf{x}_1} & \cin{\mathbf{x}_2} \end{bmatrix} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{bmatrix}}, \quad
+\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}}
 $$
 
 $$
-\begin{aligned}
-\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} &= \cin{X}^{\top}\cout{\mathbf{y}} \\
-\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}} &\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq} \begin{bmatrix} 1 \\ -1 \end{bmatrix} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
-\end{aligned}
-$$
-
-</div>
-<div class="gdot-dim3">
-
-$$
-d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}),\, (\cin{\texttt{york}}, \cout{\texttt{york}}) \bigr\}
-$$
-
-$$
-\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \\ \scriptstyle\texttt{york} \end{array}, \quad
-\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}
+\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}
+= \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}}
+- \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}}
+= \begin{bmatrix} \htmlClass{gdot-o-r1}{0.00} \\ \htmlClass{gdot-o-r2}{−2.00} \\ \htmlClass{gdot-o-r3}{0.00} \end{bmatrix}
 $$
 
 $$
 \begin{aligned}
-\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} &= \cin{X}^{\top}\cout{\mathbf{y}} \\
-\begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix} \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}} &\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq} \begin{bmatrix} 1 \\ 0 \end{bmatrix} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
+\cin{\mathbf{x}_1^{\top}}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) &= \cout{1} - \cparam{w_1} = \htmlClass{gdot-o-d1}{0.00} \htmlClass{gdot-o-ok1}{\;\htmlClass{recipe-mark mark-good}{\checkmark}} \\
+\cin{\mathbf{x}_2^{\top}}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) &= (\cout{-1} - \cparam{w_2}) + (\cout{1} - \cparam{w_2}) = \htmlClass{gdot-o-d2}{−2.00} \htmlClass{gdot-o-ok2}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
 \end{aligned}
 $$
 
-</div>
+$$
+\begin{aligned}
+\cin{X}^{\top}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}})
+&= \cin{\begin{bmatrix} \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}_1^{\top} \;\rule[0.5ex]{1em}{0.4pt} \\ \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}_2^{\top} \;\rule[0.5ex]{1em}{0.4pt} \end{bmatrix}}
+(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) \\
+&= \begin{bmatrix} \htmlClass{gdot-o-d1}{0.00} \\ \htmlClass{gdot-o-d2}{−2.00} \end{bmatrix}
+\mathrel{\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq}} \mathbf{0} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
+\end{aligned}
+$$
+
+$$
+\cin{X}^{\top}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) = \mathbf{0}
+\iff
+\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} = \cin{X}^{\top}\cout{\mathbf{y}}
+$$
+
 </div>
 <div class="gdot-ne-side">
-<div class="gdot-fig gdot-cfig"></div>
+<div class="gdot-fig gdot-ofig"></div>
 <div class="gdot-ctl"></div>
 </div>
 </div>
 </div>
-<script type="module" src="assets/gdot/normal-widget.js"></script>
+<script type="module" src="assets/gdot/ortho-widget.js"></script>
 
 geometric perspective lay (kolmogorov)
 - basis
@@ -2302,7 +2279,7 @@ geometric perspective lay (kolmogorov)
 - orthogonal
 
 ('26 dec 23 wed)
-- USE ch 1.3.5 optimization of scores in sw2.0
+- USE ch 1.3.3 scoring and optimizing of sw2.0
   - so then we can use those notions in solving lienar system
   - First, batch to $X\mathbf{w}$=$\mathbf{y}$.
   - Then, min $\|\mathbf{y}-X\mathbf{w}\|$
@@ -2312,48 +2289,57 @@ geometric perspective lay (kolmogorov)
 maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
 
 
-#### 1.3.6 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ §1.3.5](#135-the-optimization-of-scores-in-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
+---
+
+('26 dec 23 wed)
+- DEFINE ch 1.3.4 linear algebra as array programming
+  - (also more geometry above?): length, distance, angle?
+  - will definite linear algebra 101
+  - duality of dot product.
+  - as a linear transformation (matrix vector multiplication)
+  - in order to introduce vocabulary necessary for solving linear system of equations (approximately minimizing lst squares reducing to exact solution normal equations) in 1.3.3
+  - column space. rank of a matrix. norm, etc.
+
+However, we can also lean in to the geometric perspective of vectors as points of arrows
+and define the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span> in terms of
+**length**<span class="defnote">**length**</span> and **angle**<span class="defnote">**angle**</span>:
+
+$$
+w \cdot x \stackrel{\triangle}{=} \|w\|\|x\|\cos\theta
+$$
+
+$$
+\|\bm w\|^2 = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\|\texttt{new}\|\|\texttt{york}\|\cos\theta
+            = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\langle\texttt{new},\texttt{york}\rangle,
+\quad\text{so } 2 = 1 + 1 - 0.
+$$
+
+Before proving
+
+length(norm) = sqrt[angle(inner/dot product)]
+
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
+
+[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
+
+[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
+
+<div class="full-bleed">
+<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
 
 
-
-<!-- <div class="video-row">
-
-  <div class="video-cell">
-  <iframe loading="lazy" src="//player.bilibili.com/player.html?bvid=BV1kwBhY4EvW&p=24&t=952&high_quality=1&autoplay=false" title="Bilibili video player" scrolling="no" frameborder="no" allowfullscreen="true"></iframe>
-
-  [Stanford CS109 Probability for Computer Scientists I Logistic Regression I 2022 I Lecture 24
-  ](https://youtu.be/ILqZWvDWKEc?si=qyKk5_2o0487T9z-&t=952)
-
-  </div>
-
-  <div class="video-cell">
-  <iframe loading="lazy" src="//player.bilibili.com/player.html?aid=972557194&bvid=BV1pp4y1t7Na&cid=324343001&p=5&t=801&high_quality=1&autoplay=false" title="Bilibili video player" scrolling="no" frameborder="no" allowfullscreen="true"></iframe>
-
-  [Stanford CS229: Machine Learning | Summer 2019 | Lecture 5 - Perceptron and Logistic Regression](https://youtu.be/WViuTuAOPlM?si=2pITYwVPf_s8dJc6&t=802)
-
-  </div>
-
-  <div class="video-cell">
-  <iframe loading="lazy" src="https://www.youtube.com/embed/8WDOAXaxwlU?si=9pUd5kyWMp1vEjpB&amp;start=1154" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-  [Lesson 03 – Wiener’s cybernetics, Hebbian plasticity, and Rosenblatt’s perceptron](https://www.youtube.com/watch?v=8WDOAXaxwlU&t=2545s)
-
-  </div>
-
-  <div class="video-cell">
-  <iframe loading="lazy" src="https://www.youtube.com/embed/ekZ9MoOOiR4?si=rZbeQmZ5Q7-ObydJ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-  [Perceptron (2) - Machine Learning 10-715 Fall 2015](https://youtu.be/ekZ9MoOOiR4?si=afIQvxmOiJ1ziFjq)
-
-  </div>
-
-</div> -->
+#### 1.3.5 Evaluation with Bias Variance Tradeoff
+<small class="secnav">[$\leftarrow$ §1.3.4](#134-linear-algebra-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-history-summary-and-further-reading)</small>
 
 
-#### 1.3.7 History, Summary, and Further Reading
+#### 1.3.6 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ §1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
+<small class="secnav">[$\leftarrow$ §1.3.5](#135-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
 For more on the **discriminative perceptron** corresponding to **single layer networks**,
 see [Elements of Statistical Learning (Hastie et al. 2009)](https://hastie.su.domains/ElemStatLearn/) Chapter 3. Linear Methods for Regression, [Deep Learning (Goodfellow et al. 2016)]() Chapter 5. Machine Learning Basics, and [Deep Learning (Bishop 2023)]() Chapter 4. Single Layer Networks: Regression. For more of a reference-type of reading, see [Probabilistic Machine Learning (Murphy 2022)](https://probml.github.io/pml-book/book1.html) Chapter 11. Linear Regression, and [Mathematics for Machine Learning (Deisenroth et al., 2020)]() Chapter 9. Linear Regression.
@@ -3875,7 +3861,7 @@ v [   3.1416  3.1416  3.1416   ]       [ 29.6088   29.6088   ]
 This view lends itself more naturally to a computational transliteration,
 because we evaluate the matrix multiplication per-scalar, rather than per-vector.
 After checking the preconditions for a well-defined matrix multiplication, we allocate the output,
-alias the inputs and output with Hungarian notation shape suffixes (see [§1.1.3](#113-the-joint-marginal-conditional-and-chain-rule)),
+alias the inputs and output with Hungarian notation shape suffixes (see [§1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting)),
 and since $A$ and $B$ are virtualized, we map the logical indices $(i,k)$ and $(k,j)$ to physical ones with strides:
 
 ```python
@@ -4369,14 +4355,14 @@ Perceptrons, which consist of parameters *weights* and *biases* are the foundati
 let us understand even *with* a good set of estimated parameters (that is after scoring and optimizing them),
 *what* does the perceptron even do? For that, we need to expand our vocabulary of continuous mathematics which only consists of probability theory to also include *linear algebra*.
 
-1.3.3 lin alg as array programming (dot product)
+1.3.4 lin alg as array programming (dot product)
 
-1.3.4 scoring of sw2.0 (mean squared error, loss space, gaussian distributed error)
+1.3.3 scoring of sw2.0 (mean squared error, loss space, gaussian distributed error)
 Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
 Step  <span class="okabe-red recipe-step">①</span>  of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
 Doing so with a Perceptron means producing a *similarity* score by evaluating the *dot product* — algebraically, as a *weighted sum* of coordinates, and geometrically, as the product of length and angle — of the given one hot input vector with the *parameterized weight vector*, followed by separating the output space $\R^|V|$ into $|V|$ *decision regions* with a *decision boundary* via Iverson bracket. Let us now proceed to step <span class="okabe-red recipe-step">②</span> of the Design Recipe 2.0. That is, *scoring* the weight vector parameter $w$.
 
-1.3.5 optimiz of sw2.0
+1.3.3 optimiz of sw2.0
 
 Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
 Step <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
