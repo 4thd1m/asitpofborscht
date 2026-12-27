@@ -5279,6 +5279,29 @@ circle.gdot-link-out {
   width: 100%;
 }
 
+/* Under them, the chapter's first two plots for the same w, the input plane
+   and the bowl, side by side at the size of the plot above, stacked where
+   two no longer fit. They are a grid of their own, so they leave the
+   .gdot-grid's areas behind. */
+.gdot-ne-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 2rem;
+  margin-top: 1.2rem;
+}
+
+.gdot-ne-pair .gdot-fig {
+  grid-area: auto;
+  justify-self: center;
+  width: min(30rem, 100%);
+}
+
+@container (width < 48rem) {
+  .gdot-ne-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* The normal equations' sides are related by = and by ≠, a ✓ after them;
    data-normal (whether the reader's w solves them) picks. Without JS the
    markup's w = (1, 1) does not. The ✓ only turns visible, never takes or

@@ -185,7 +185,6 @@ Down the rabbit hole we go.<br>
     - <a>3.5.5 Loss Function with Cross Entropy</a>
     - <a>3.5.6 Optimization with Stochastic Gradient Descent</a>
     - <a>3.6 Double Descent</a>
-- <a>Intermezzo Two: The Language of Tensor Programs</a>
 - <a>4. The Engine of Automatic Differentiation</a>
   - <a>4.1 Automatic Differentiation with Backpropagation</a>
     - <a>4.1.1 Forward Mode with <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.forward()`</a>
@@ -211,6 +210,7 @@ Down the rabbit hole we go.<br>
     - <a>5.4.2 Whale</a>
     - <a>5.4.3 Nemo</a>
     - <a>5.4.4 Marin</a>
+- <a>Intermezzo Two: The Language of Tensor Programs</a>
 - <a>6. Tensor Kernels, Compilers, and Runtimes</a>
   - <a>6.1 From CUDA Rust to CuteDSL</a>
   - <a>6.2 Accelerating Attention</a>
@@ -2208,12 +2208,12 @@ of the *column vectors* of $\cin{\mathbf{X}}$. That is, a vector of the form
 $$
 \begin{aligned}
 \operatorname{matvec}: \cin{\R^{n \times d}} \times \cparam{\R^{d}} &\to \cout{\R^{n}} \\
-\cin{\begin{bmatrix}
+(\cin{\begin{bmatrix}
 \rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} & & \rule[-0.25em]{0.4pt}{1em} \\
 \mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_d \\
 \rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} & & \rule[-0.25em]{0.4pt}{1em}
-\end{bmatrix}}
-\cparam{\begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_d \end{bmatrix}}
+\end{bmatrix}},
+\cparam{\begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_d \end{bmatrix}})
 &\stackrel{?}{\mapsto}
 \cparam{w_1}\cin{\begin{bmatrix} x^{(1)}_1 \\ x^{(2)}_1 \\ \vdots \\ x^{(n)}_1 \end{bmatrix}}
 + \cparam{w_2}\cin{\begin{bmatrix} x^{(1)}_2 \\ x^{(2)}_2 \\ \vdots \\ x^{(n)}_2 \end{bmatrix}}
@@ -2224,7 +2224,7 @@ $$
 \end{aligned}
 $$
 
-using two new vector operations of <span class="defnote">**vector addition**</span>**vector addition**
+whose evaluation is denoted as $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ using two new vector operations of <span class="defnote">**vector addition**</span>**vector addition**
 and <span class="defnote">**scalar multiplication**</span>**scalar multiplication**,
 which are both evaluated entry-wise. That is,
 
@@ -2299,18 +2299,17 @@ known as the <span class="defnote">**linear combination**</span>**linear combina
 
 ('26 dec  28 mon)
 ('26 dec 23 wed)
-- USE defs
-  - basis
-  - matrix vector multiplication
-  - linear transformation
-  - projection
-  - orthogonal
-
 - geometric perspective lay (kolmogorov).
-  - First, batch to $X\mathbf{w}$=$\mathbf{y}$.
+  - batch to $X\mathbf{w}$=$\mathbf{y}$.
+  - contrast this plot (n input-output space) from the first plot (input-output space) and second plot (loss space)
+  - analogize to programming with loops (iterating over coordinates i.e indices) vs more abstract iterators
   - Then, min $\|\mathbf{y}-X\mathbf{w}\|$
-  - are the y's indices or similarity scores?
-  - least squares lost per $x$ $\mathscr{L}(\mathbf{w}) := \sum\limits_{i=1}^{n}(y^{(i)} - \mathbf{w}^{\top}{\mathbf{x}}^{(i)})^2$
+
+<span class="defnote">**gaussian elimination**</span>**gaussian elimination**
+<span class="defnote">**row reduction**</span>**row reduction**
+
+More generally, for vocabularies and thus dataset sizes larger than the toy dataset of length 2 say $n$,
+the matrix $X$ has support in $\R^{n\times d}$. We can view the geometry of the batched evaluations by taking the column-oriented perspective of the matrix-vector multiplication.
 
 <div class="gdot gdot-ne" data-dim="3">
 <div class="gdot-ne-grid">
@@ -2359,6 +2358,10 @@ $$
 <div class="gdot-ctl"></div>
 </div>
 </div>
+<div class="gdot-ne-pair">
+<div class="gdot-fig gdot-xfig"></div>
+<div class="gdot-fig gdot-lfig"></div>
+</div>
 </div>
 <script type="module" src="assets/gdot/normal-widget.js"></script>
 
@@ -2382,77 +2385,6 @@ $$
 $$
 
 ---
-
-maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
-
-More generally, for vocabularies and thus dataset sizes larger than the toy dataset of length 2 say $n$,
-the matrix $X$ has support in $\R^{n\times d}$. We can view the geometry of the batched evaluations by taking the column-oriented perspective of the matrix-vector multiplication.
-
-$$
-\begin{gathered}
-\left\{
-\begin{aligned}
-\cparam{w_1}\cin{x^{(1)}_1} + \cparam{w_2}\cin{x^{(1)}_2} &= \cout{y^{(1)}} \\
-\cparam{w_1}\cin{x^{(2)}_1} + \cparam{w_2}\cin{x^{(2)}_2} &= \cout{y^{(2)}}
-\end{aligned}
-\right.
-\quad\iff\quad
-\underbrace{\cin{\begin{bmatrix} x^{(1)}_1 & x^{(1)}_2 \\ x^{(2)}_1 & x^{(2)}_2 \end{bmatrix}}}_{\cin{X}}
-\underbrace{\cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}}}_{\cparam{\mathbf{w}}}
-= \underbrace{\cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}}}_{\cout{\mathbf{y}}}
-\\[1.2em]
-\mathscr{L}(\cparam{\mathbf{w}}) = \tfrac{1}{2}\Bigl[\bigl(\cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}}\bigr)^2 + \bigl(\cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}}\bigr)^2\Bigr]
-= \tfrac{1}{2}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2
-\end{gathered}
-$$
-
-<div class="gdot gdot-ortho">
-<div class="gdot-ne-grid">
-<div class="gdot-ne-math">
-
-$$
-\cin{X} = \begin{bmatrix} \cin{\mathbf{x}_1} & \cin{\mathbf{x}_2} \end{bmatrix} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{bmatrix}}, \quad
-\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}}
-$$
-
-$$
-\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}
-= \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}}
-- \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}}
-= \begin{bmatrix} \htmlClass{gdot-o-r1}{0.00} \\ \htmlClass{gdot-o-r2}{−2.00} \\ \htmlClass{gdot-o-r3}{0.00} \end{bmatrix}
-$$
-
-$$
-\begin{aligned}
-\cin{\mathbf{x}_1^{\top}}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) &= \cout{1} - \cparam{w_1} = \htmlClass{gdot-o-d1}{0.00} \htmlClass{gdot-o-ok1}{\;\htmlClass{recipe-mark mark-good}{\checkmark}} \\
-\cin{\mathbf{x}_2^{\top}}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) &= (\cout{-1} - \cparam{w_2}) + (\cout{1} - \cparam{w_2}) = \htmlClass{gdot-o-d2}{−2.00} \htmlClass{gdot-o-ok2}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
-\end{aligned}
-$$
-
-$$
-\begin{aligned}
-\cin{X}^{\top}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}})
-&= \cin{\begin{bmatrix} \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}_1^{\top} \;\rule[0.5ex]{1em}{0.4pt} \\ \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}_2^{\top} \;\rule[0.5ex]{1em}{0.4pt} \end{bmatrix}}
-(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) \\
-&= \begin{bmatrix} \htmlClass{gdot-o-d1}{0.00} \\ \htmlClass{gdot-o-d2}{−2.00} \end{bmatrix}
-\mathrel{\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq}} \mathbf{0} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
-\end{aligned}
-$$
-
-$$
-\cin{X}^{\top}(\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}) = \mathbf{0}
-\iff
-\cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} = \cin{X}^{\top}\cout{\mathbf{y}}
-$$
-
-</div>
-<div class="gdot-ne-side">
-<div class="gdot-fig gdot-ofig"></div>
-<div class="gdot-ctl"></div>
-</div>
-</div>
-</div>
-<script type="module" src="assets/gdot/ortho-widget.js"></script>
 
 
 
@@ -5102,8 +5034,6 @@ class FFN(nn.Module):
 
 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
-<div class="order-unit" data-intermezzo="two"></div>
-
 <div class="order-unit" data-chapter="4" data-track="systems"></div>
 
 ## 4. The Engine of Automatic Differentiation
@@ -5351,6 +5281,8 @@ Era of scale, from the era of research
 </div>
 
 <small>*Chain-of-thought prompting enables large language models to solve challenging math problems, and is an emergent ability of model scale. Recreated from Figure 4 of [Wei et al. (2022a)](https://arxiv.org/abs/2201.11903), with solve rates from its Table 2.*</small>
+
+<div class="order-unit" data-intermezzo="two"></div>
 
 <div class="order-unit" data-chapter="6" data-track="systems"></div>
 

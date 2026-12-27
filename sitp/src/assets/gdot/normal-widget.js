@@ -14,11 +14,21 @@
 // the plane, and for any other w, y − Xw is the hypotenuse of a right triangle
 // with it, so longer.
 //
+// Under it, optionally, the chapter's first two plots, for the same w: the
+// input plane, its decision regions and w (the inputs are the same two
+// one-hot vectors either way, york just carrying two examples in ℝ³), and the
+// bowl of the dataset shown, whose bottom ŵ is the w the normal equations
+// pick: in ℝ², 𝓛 reaches 0 there; in ℝ³, its rings are ellipses (york's two
+// examples count double along w₂) about ŵ = (1, 0), and it bottoms out at
+// 2/3, the contradiction no w can fit.
+//
 // Markup: a <div class="gdot gdot-ne" data-dim="2"> holding
 //   .gdot-dim2, .gdot-dim3  each dataset's display math (CSS shows the one
 //                           data-dim names);
 //   .gdot-cfig              filled with the plot of the one shown;
-//   .gdot-ctl               filled with sliders for w.
+//   .gdot-ctl               filled with sliders for w;
+//   .gdot-xfig, .gdot-lfig  optional, filled with the input plane and the
+//                           bowl (side by side in a .gdot-ne-pair).
 // The toggle is put first in the .gdot-ne. The math is typeset at build time
 // by mdbook-katex: w's entries are gdot-w1 / gdot-w2 placeholders whose text
 // is swapped here, as in gdot-widget.js, and the relation between the normal
@@ -33,6 +43,7 @@ import {
   PX, K, LIM, WLIM, AX, sx, sy, POINTS, TARGETS,
   store, setW, snap, short, fixed, el, tspans, overlapArea, axes,
   buildControls, draggable, slots, onFrame, syncSliders,
+  buildPlot, renderPlot, bowl, buildLossPlot, renderLossPlot,
 } from "./gdot-widget.js";
 
 const dotn = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
@@ -54,7 +65,8 @@ function solve2(a, b, p) {
 }
 
 // A dataset batched: X's rows are the inputs x⁽ⁱ⁾ and its columns x₁, x₂;
-// ŵ solves the normal equations, and Xŵ is y's projection onto col(X).
+// ŵ solves the normal equations, and Xŵ is y's projection onto col(X). Its
+// bowl is 𝓛 over the (w₁, w₂) plane, for the figure's own loss plot.
 function dataset(X, y) {
   const cols = [0, 1].map((j) => X.map((row) => row[j]));
   const XtX = cols.map((a) => cols.map((b) => dotn(a, b)));
@@ -62,7 +74,7 @@ function dataset(X, y) {
   const mul = (w) => X.map((row) => row[0] * w[0] + row[1] * w[1]);
   const what = solve2([XtX[0][0], XtX[1][0]], [XtX[0][1], XtX[1][1]], Xty);
   return {
-    y, cols, mul, yhat: mul(what),
+    y, cols, mul, yhat: mul(what), bowl: bowl(X, y),
     holds: (w) => XtX.every((row, i) => Math.abs(row[0] * w[0] + row[1] * w[1] - Xty[i]) < 1e-6),
   };
 }
@@ -510,6 +522,17 @@ function mountNormal(root) {
   fig.append(boxes[2], boxes[3]);
   const plots = { 2: buildPlane(boxes[2]), 3: buildSpace(boxes[3]) };
   const sliders = buildControls(ctl, false);
+  // The input plane, and the bowl, rebuilt for each dataset (and once the
+  // fonts are in: its fixed labels are measured as it is built).
+  const xfig = root.querySelector(".gdot-xfig");
+  const lfig = root.querySelector(".gdot-lfig");
+  const xplot = xfig && buildPlot(xfig);
+  let lplot = null;
+  const rebuildBowl = () => {
+    if (!lfig) return;
+    lplot = buildLossPlot(lfig, DATA[dim].bowl);
+    draggable(lplot.svg, lplot.handle, root);
+  };
   const hint = document.createElement("p");
   hint.className = "gdot-hint gdot-ne-hint";
   ctl.appendChild(hint);
@@ -539,6 +562,8 @@ function mountNormal(root) {
     root.dataset.normal = DATA[dim].holds(w) ? "holds" : "fails";
     syncSliders(sliders, w);
     (dim === 2 ? renderPlane : renderSpace)(plots[dim], w);
+    if (xplot) renderPlot(xplot, w);
+    if (lplot) renderLossPlot(lplot, w);
   });
   function setDim(d) {
     dim = d;
@@ -546,14 +571,20 @@ function mountNormal(root) {
     boxes[2].hidden = d !== 2;
     boxes[3].hidden = d !== 3;
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i + 2 === d)));
-    hint.textContent = d === 2 ? "or drag Xw in the plot" : "or drag Xw; drag elsewhere to turn, double-click to reset";
+    const what = xplot || lfig ? "w or Xw in any plot" : "Xw in the plot";
+    hint.textContent = d === 2 ? `or drag ${what}` : `or drag ${what}; drag elsewhere in \u211d\u00b3 to turn it, double-click to reset`;
+    rebuildBowl();
     draw();
   }
   store.views.add(draw);
   draggable(plots[2].svg, plots[2].handle, root, (q) => solve2(DATA[2].cols[0], DATA[2].cols[1], q));
   steer(plots[3], root, draw);
+  if (xplot) draggable(xplot.svg, xplot.handle, root);
   // Label sizes depend on KaTeX's webfonts.
-  document.fonts.ready.then(draw);
+  document.fonts.ready.then(() => {
+    rebuildBowl();
+    draw();
+  });
   setDim(dim);
 }
 

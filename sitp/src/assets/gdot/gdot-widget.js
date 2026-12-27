@@ -48,7 +48,8 @@
 //
 // A <div class="gdot gdot-ne"> is the normal equations' figure instead,
 // mounted by normal-widget.js, which imports what it shares from here (the
-// reader's w among it) at the end of this file; a <div class="gdot gdot-ortho">,
+// reader's w among it, and both plots, the bowl made for either of its
+// datasets by bowl()) at the end of this file; a <div class="gdot gdot-ortho">,
 // the residual against X's columns, is mounted by ortho-widget.js likewise.
 //
 // Hovering an example links it to its evaluation (see buildLinks): the
@@ -83,9 +84,8 @@ const POINTS = [
 ];
 
 // The loss figure: targets y = +1 (york) for new and -1 (new) for york, the
-// minimizer they put the bowl's bottom at, and the levels drawn as rings.
+// levels drawn as rings, and 𝓛 (its bowl, BOWL, is below).
 const TARGETS = [1, -1];
-const W_HAT = TARGETS; // x⁽ⁱ⁾ are the basis vectors, so ŵᵢ = y⁽ⁱ⁾
 const LEVELS = [0.5, 1, 2, 3, 4, 5, 6];
 const sq = (v) => v * v;
 const loss = (w) => (sq(TARGETS[0] - w[0]) + sq(TARGETS[1] - w[1])) / 2;
@@ -130,6 +130,27 @@ const snap = (v, magnet = false) => {
 };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
 const h = (z) => (z > 0 ? "york" : "new");
+
+// The bowl 𝓛(w) = (1/n)‖y − Xw‖² makes over the (w₁, w₂) plane, for one-hot
+// inputs X (as rows) and their targets y. XᵀX is then diagonal, counting each
+// word's examples, so ŵ = (XᵀX)⁻¹Xᵀy averages each word's targets, and 𝓛's
+// level sets are ellipses about ŵ along the axes, with radii(L) their two
+// semi-axes; 𝓛 bottoms out at low, above zero when examples contradict.
+// Levels at or under low have no ring and are dropped.
+function bowl(X, y, levels = LEVELS) {
+  const n = X.length;
+  const count = [0, 1].map((j) => X.reduce((s, x) => s + x[j], 0));
+  const what = [0, 1].map((j) => X.reduce((s, x, i) => s + x[j] * y[i], 0) / count[j]);
+  const f = (w) => X.reduce((s, x, i) => s + sq(y[i] - dot(w, x)), 0) / n;
+  const low = f(what);
+  return {
+    what, low, loss: f,
+    levels: levels.filter((L) => L > low + 1e-9),
+    radii: (L) => count.map((c) => Math.sqrt((n * (L - low)) / c)),
+  };
+}
+// The chapter's two examples: ŵ = y, low = 0, and circles of radius √(2L).
+const BOWL = bowl(POINTS.map((p) => p.x), TARGETS);
 
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
@@ -707,41 +728,43 @@ const syncSliders = (sliders, w) =>
   });
 
 // The bowl from above. Everything but w is drawn once: the dataset is fixed,
-// so the loss is too, and only where w stands on it moves.
-function buildLossPlot(fig) {
+// so the loss is too, and only where w stands on it moves. model is a bowl()
+// (by default the chapter's two examples'), kept on the plot for its render.
+function buildLossPlot(fig, model = BOWL) {
   const svg = el("svg", { viewBox: `0 0 ${PX} ${PX}`, class: "gdot-plot", role: "img" });
   fig.textContent = ""; // in the page from the start: the labels are measured as they go
   fig.appendChild(svg);
   const clipId = "gdot-lclip-" + Math.random().toString(36).slice(2, 8);
   el("rect", { x: sx(-LIM), y: sy(LIM), width: 2 * LIM * K, height: 2 * LIM * K }, el("clipPath", { id: clipId }, el("defs", {}, svg)));
-  const g = { svg };
+  const g = { svg, model };
+  const { what, levels, radii } = model;
 
   // Filled bands, lightest at the bottom of the bowl: a disc per level, the
   // widest first, over a square in the color beyond the last level.
   const bands = el("g", { "clip-path": `url(#${clipId})` }, svg);
-  const shade = (k) => `--p: ${Math.round((100 * k) / LEVELS.length)}%`;
-  el("rect", { class: "gdot-band", style: shade(LEVELS.length), x: sx(-LIM), y: sy(LIM), width: 2 * LIM * K, height: 2 * LIM * K }, bands);
-  const ring = (L) => Math.sqrt(2 * L); // 𝓛 = ½|w - ŵ|², so the level-L set is a circle of this radius
-  for (let k = LEVELS.length - 1; k >= 0; k--) {
-    el("circle", { class: "gdot-band", style: shade(k), cx: sx(W_HAT[0]), cy: sy(W_HAT[1]), r: ring(LEVELS[k]) * K }, bands);
-  }
-  for (const L of LEVELS) {
-    el("circle", { class: "gdot-level", cx: sx(W_HAT[0]), cy: sy(W_HAT[1]), r: ring(L) * K }, bands);
-  }
+  const shade = (k) => `--p: ${Math.round((100 * k) / levels.length)}%`;
+  el("rect", { class: "gdot-band", style: shade(levels.length), x: sx(-LIM), y: sy(LIM), width: 2 * LIM * K, height: 2 * LIM * K }, bands);
+  const ring = (cls, L, attrs = {}) => {
+    const [rx, ry] = radii(L);
+    el("ellipse", { class: cls, cx: sx(what[0]), cy: sy(what[1]), rx: rx * K, ry: ry * K, ...attrs }, bands);
+  };
+  for (let k = levels.length - 1; k >= 0; k--) ring("gdot-band", levels[k], { style: shade(k) });
+  for (const L of levels) ring("gdot-level", L);
 
   const [a1, a2] = axes(svg, "w", "gdot-axlabel gdot-waxis");
   g.fixed = [a1, a2].map((t) => t.getBBox());
 
   // Each ring's value, where it crosses the ray from ŵ up and to the left (the
   // way the bowl rises within the square), nudged round its ring off an axis.
-  LEVELS.forEach((L, k) => {
-    const r = ring(L);
+  levels.forEach((L, k) => {
+    const [rx, ry] = radii(L);
     const tries = [0, -6, 6, -12, 12, -18, 18, -24, 24, -30, 30].map((d) => ((135 + d) * Math.PI) / 180);
     for (const a of tries) {
-      const c = [W_HAT[0] + r * Math.cos(a), W_HAT[1] + r * Math.sin(a)];
+      const c = [what[0] + rx * Math.cos(a), what[1] + ry * Math.sin(a)];
       if (Math.abs(c[0]) > LIM - 0.12 || Math.abs(c[1]) > LIM - 0.12) continue;
       if (Math.abs(c[0]) * K < 10 || Math.abs(c[1]) * K < 10) continue;
-      const deg = ((-(a + Math.PI / 2) * 180) / Math.PI + 360) % 180; // along the ring, read left to right
+      // along the ring (its tangent, on screen), read left to right
+      const deg = (((Math.atan2(-ry * Math.cos(a), -rx * Math.sin(a)) * 180) / Math.PI) % 180 + 180) % 180;
       const t = el("text", {
         class: "gdot-level-label",
         style: shade(k),
@@ -759,11 +782,11 @@ function buildLossPlot(fig) {
   });
 
   // ŵ, the bottom of the bowl.
-  el("circle", { class: "gdot-what", cx: sx(W_HAT[0]), cy: sy(W_HAT[1]), r: 3.2 }, svg);
-  const hat = el("text", { class: "gdot-whatlabel", x: sx(W_HAT[0]) + 8, y: sy(W_HAT[1]) + 16 }, svg);
+  el("circle", { class: "gdot-what", cx: sx(what[0]), cy: sy(what[1]), r: 3.2 }, svg);
+  const hat = el("text", { class: "gdot-whatlabel", x: sx(what[0]) + 8, y: sy(what[1]) + 16 }, svg);
   tspans(hat, [["w", "gdot-t-bold"], ["\u02c6", "gdot-t-hat"]]);
   hat.lastChild.setAttribute("dx", "-0.6em"); // back over the w
-  g.fixed.push(hat.getBBox(), { x: sx(W_HAT[0]) - 5, y: sy(W_HAT[1]) - 5, width: 10, height: 10 });
+  g.fixed.push(hat.getBBox(), { x: sx(what[0]) - 5, y: sy(what[1]) - 5, width: 10, height: 10 });
 
   // w: dashed down to each axis, the point, its handle, and 𝓛(w).
   g.proj = [el("line", { class: "gdot-proj" }, svg), el("line", { class: "gdot-proj" }, svg)];
@@ -790,7 +813,8 @@ function renderLossPlot(g, w) {
 
   // 𝓛(w) beside the point: eight ways round it, up and to the right preferred,
   // clear of the fixed labels and of its own projections, and inside the plot.
-  const L = loss(w);
+  const { what, low } = g.model;
+  const L = g.model.loss(w);
   const lines = [
     { x: px - 1, width: 2, y: Math.min(py, sy(0)), height: Math.abs(sy(0) - py) },
     { x: Math.min(px, sx(0)), width: Math.abs(sx(0) - px), y: py - 1, height: 2 },
@@ -838,7 +862,7 @@ function renderLossPlot(g, w) {
 
   g.svg.setAttribute(
     "aria-label",
-    `The mean squared error over the plane of weight vectors, lowest (zero) at w = (1, -1). ` +
+    `The mean squared error over the plane of weight vectors, lowest (${low ? short(low) : "zero"}) at w = (${what.map(short).join(", ")}). ` +
       `At w = (${short(w[0])}, ${short(w[1])}) it is ${fixed(L)}.`,
   );
 }
@@ -904,4 +928,5 @@ export {
   PX, K, LIM, WLIM, AX, sx, sy, POINTS, TARGETS,
   store, setW, snap, short, fixed, el, tspans, overlapArea, axes,
   buildControls, draggable, slots, onFrame, syncSliders,
+  buildPlot, renderPlot, bowl, buildLossPlot, renderLossPlot,
 };
