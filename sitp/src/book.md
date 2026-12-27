@@ -1350,7 +1350,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 Neural networks although artificial, are biologically inspired by the brain in the same way that the plane is inspired by the bird.
 The brain's neurons have dendrites to receive incoming signals from other neurons, synapses that strengthen or dampen such signal, and axons to carry outgoing signals to the other neurons. While the dendrites and axons serve as input and output, it is the synapses that determine the actual strength of signal. The biological neuron's synapses are mathematically modeled as a **perceptron**<span class="defnote" data-refine="perceptron">**perceptron**</span>'s **weights**<span class="defnote">**weights**</span> and **biases**<span class="defnote">**biases**</span>, and moreover,
 because these weights and biases *characterize* or *determine* the function, they are called **parameters**<span class="defnote" data-refine="parameters">**parameters**</span>.
-We now transition from counting the relative frequency estimate of non-parametric histograms like the Ngram to optimizing the **maximum likelihood estimate**<span class="defnote">**maximum likelihood estimation**</span> of parametric models like the Perceptron,
+We now transition from counting the relative frequency estimate of non-parametric histograms like the Ngram to optimizing the **maximum likelihood estimate** of parametric models like the Perceptron,
 known as **parameter estimation**<span class="defnote">**parameter estimation**</span>. This provides the foundation necessary for training models with millions, billions, and trillions of parameters.
 
 </div>
@@ -1553,7 +1553,7 @@ That is, artificial intelligence is closer to the aspiration of a science by req
 Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
 *Parameterizing* the architecture with a *Perceptron* is the first of three steps in a process we call the Design Recipe 2.0. The second step, is to score it's parameters. And the third, to optimize the score. However, before we proceed to step two,
 let us understand even *with* a good set of estimated parameters (that is after scoring and optimizing them),
-*what* does the perceptron even do? For that, we need to expand our vocabulary of continuous mathematics which only consists of probability theory to also include *linear algebra*.
+*what* does the perceptron even do? For that, we need to expand our vocabulary of continuous mathematics which only consists of probability theory to also include *analytic geometry*<span class="sidenote-number"></span><span class="sidenote">*Historically, <https://en.wikipedia.org/wiki/Analytic_geometry>*</span>, a concrete instance of the abstract language of *linear algebra*.
 
 </div>
 
@@ -1563,12 +1563,6 @@ let us understand even *with* a good set of estimated parameters (that is after 
 Recall that in [§1.1.2 Probability as Array Programming](#112-probability-as-array-programming) we introduced the notion of <span class="mod">Vector</span> *as* a list — similar to the vector data structure in Scheme, C++, and Rust —
 and saw how probability could be viewed *as* array programming, namely with flat arrays (i.e <span class="mod">Tensor</span><sup>1</sup>'s)
 as long as it's numbers were non-negative and normalized to 1.
-Viewed from the data-oriented perspective, a distribution is a list,
-and from the function-oriented perspective, a list is a container that maps indices to values.
-Moreover, the distribution was generalized into a joint distribution of an arbitrary number of random variables.
-In the context of language, we saw a bigram represented with a <span class="mod">Matrix</span> or <span class="mod">Tensor</span><sup>2</sup>
-which can be viewed as 2D array containing vectors, or equally, a function that mapped the indices of two word indices to their probability.
-That is, the following two sets of notations are equivalent:
 
 <div class="dual">
 
@@ -1806,7 +1800,7 @@ $$
 Although the Perceptron was motivated by it's biological inspiration, the dimensionality of linear algebra used to model the Perceptron is far from accidental — it is deeply fundamental to software 2.0.
 After generalizing discrete variables to random variables, the second core pillar of **software 2.0**<span class="defnote" data-refine="software20">**software 2.0**</span> is to generalize discrete data to dimensional data. We will soon see how the Multilayer Perceptron are *grown* and *automatically* learn a vector representation for word meaning.
 
-Now that we understand the first step of the Design Recipe 2.0 that the Perceptron creates a discriminative function by constructing a decision boundary with the dot product between one hot input vectors and weight parameter vector,
+Now that we understand the Step One <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 that the Perceptron creates a discriminative function by constructing a decision boundary with the dot product between one hot input vectors and weight parameter vector,
 we are ready to *find* a good weight vector with steps two and three.
 
 #### 1.3.3 The Scoring and Optimizing of Software 2.0
@@ -1817,13 +1811,11 @@ we are ready to *find* a good weight vector with steps two and three.
 
 
 Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
-Step  <span class="okabe-red recipe-step">①</span>  of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
-Doing so with a Perceptron means producing a *similarity* score by evaluating the *dot product* — algebraically, as a *weighted sum* of coordinates, and geometrically, as the product of length and angle — of the given one hot input vector with the *parameterized weight vector*, followed by separating the output space $\R^|V|$ into $|V|$ *decision regions* with a *decision boundary* via Iverson bracket. Let us now proceed to step <span class="okabe-red recipe-step">②</span> of the Design Recipe 2.0. That is, *scoring* the weight vector parameter $w$.
+Step <span class="okabe-red recipe-step">①</span>  of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
+Doing so with a Perceptron means producing a *similarity* score by evaluating the *dot product* — algebraically, as a *weighted sum* of coordinates, and geometrically, as the product of length and angle — of the given one hot input vector with the *parameterized weight vector*, followed by separating the output space $\R^|V|$ into $|V|$ *decision regions* with a *decision boundary* via Iverson bracket. Let us now proceed to Step <span class="okabe-red recipe-step">②</span> and Step <span class="okabe-red recipe-step">③</span> of the Design Recipe 2.0. That is, *scoring* the weight vector parameter $w$ followed by *optimizing* the score.
 
-(todo, better bridge).
-
-
-We have completed step one by parameterizing next-token prediction with similarity via the Perceptron's dot product, in which we maintain the algebraic formulation. That is,
+Recall that we completed Step <span class="okabe-red recipe-step">①</span> of the Design Recipe
+by parameterizing next-token prediction with similarity via the Perceptron's dot product, in which we maintain the algebraic formulation. That is,
 
 <div class="dual">
 
@@ -1841,7 +1833,7 @@ $$
 where $\theta:=\{\mathbf{w}\}$.
 But currently our Perceptron produces random outputs.
 We *could* manually set the weight vector parameter to $(1,-1)^{\top}$ based off visual inspection, however, this is clearly intractable in higher dimensional spaces in which we cannot easily see.
-For this, we need to move on to step two of Design Recipe 2.0, namely, scoring the quality or goodness of the Perceptron's weight vector $\cparam{\mathbf{w}}$.
+For this, we need to move on to step <span class="okabe-red recipe-step">②</span> of Design Recipe 2.0, namely, scoring the quality or goodness of the Perceptron's weight vector $\cparam{\mathbf{w}}$.
 However, recall that the entire classifier from input space to output space $f: V^{*} \to V$
 had the following form:
 
@@ -1874,7 +1866,7 @@ $$
 </div>
 
 where the per-example score $\ell(y, \hat{y})$ is a function that maps the expected output and the actual output to a real number, and the overall-dataset score $\mathscr{L}$ is the function that maps the singular parameter $\theta$ to a real number, which we take to be the *average of the per-example score*.
-Since we have chosen to parameterize the architecture with a Perceptron with step one of the Design Recipe, we have
+Since we have chosen to parameterize the architecture with a Perceptron with Step One <span class="okabe-red recipe-step">①</span> of the Design Recipe, we have
 that
 
 <div class="dual">
@@ -1918,7 +1910,7 @@ $$
 </div>
 
 Before we understand *why* per-exmaple squared error and thus mean squared error for the entire data,
-let us first understand *what* step two of the Design Recipe is even doing in the first place.
+let us first understand *what* Step <span class="okabe-red recipe-step">②</span> of the Design Recipe is even doing in the first place.
 Consider Interactive Figure 1.3.3.1:
 
 <div class="gdot" data-h1="york" data-h2="york">
@@ -1962,9 +1954,9 @@ $$
 </div>
 <div class="gdot-note">
 
-From the first step of the Design Recipe we know parameterizing the architecture with a Perceptron evaluates the similarity between the ont-hot input vectors and the parameter weight vector with the dot product. Because the input and output pair $(\cin{x^{(i)}},\cout{y^{(i)}})$ is *fixed*, the only value that *varies* is the *parameter* $\cparam{\mathbf{w}}$ — this is also why the loss is only a function of the parameters, *not* the data.
+From Step <span class="okabe-red recipe-step">①</span> of the Design Recipe we know parameterizing the architecture with a Perceptron evaluates the similarity between the ont-hot input vectors and the parameter weight vector with the dot product. Because the input and output pair $(\cin{x^{(i)}},\cout{y^{(i)}})$ is *fixed*, the only value that *varies* is the *parameter* $\cparam{\mathbf{w}}$ — this is also why the loss is only a function of the parameters, *not* the data.
 
-With the second step of the Design recipe which measures the quality of the parameters with a scoring function, a loss space *on* the parameter space is constructed. Notice how varying $\cparam{\mathbf{w}}$ also changes the *loss*.
+With Step <span class="okabe-red recipe-step">②</span> of the Design Recipe which measures the quality of the parameters with a scoring function, a loss space *on* the parameter space is constructed. Notice how varying $\cparam{\mathbf{w}}$ also changes the *loss*.
 
 </div>
 <div class="gdot-lossbox">
@@ -2117,7 +2109,7 @@ Because the example trivial, we know that the similarity score that $g_{\theta}$
 However, rather than solving for parameters
 we need to derive a *systematic algorithm* for finding the optimal parameters.
 
-The key idea which will help us in our efforts to derive a systematic algorithm for Step Three of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we expand the dot products of the weight vectors with the input vectors back into weighted sums of their coordinates, we can view both evaluations as a single <span class="defnote">**system of linear equations**</span>**system of two linear equations** with two unknowns.
+The key idea which will help us in our efforts to derive a systematic algorithm for Step <span class="okabe-red recipe-step">③</span> of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we expand the dot products of the weight vectors with the input vectors back into weighted sums of their coordinates, we can view both evaluations as a single <span class="defnote">**system of linear equations**</span>**system of two linear equations** with two unknowns.
 
 $$
 \begin{aligned}
@@ -2187,7 +2179,7 @@ $$
 \end{aligned}
 $$
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of lienar equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!**<br>A the matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector. <br style="clear: both;">
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of lienar equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!<br>The matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector.** <br style="clear: both;">
 
 While we can indeed and need to commit the algebraic row-oriented perspective of matrix-vector multiplication to memory, we can also view and define the matrix-vector multiplication from the geometric column-oriented perspective.
 Viewing the matrix-vector multiplication under this light will provide much insight.
@@ -2196,11 +2188,22 @@ Viewing the matrix-vector multiplication under this light will provide much insi
 
 <small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-evaluation-with-bias-variance-tradeoff)</small>
 
-(recap)
+<div class="dropcap">
 
-Similar to how we *expanded* the notion <span class="mod">Vector</span> (<span class="mod">Tensor</span><sup>1</sup>)
-from a list to coordinates and arrows,
-we now *expand* the notion of <span class="mod">Matrix</span> or <span class="mod">Tensor</span><sup>2</sup> to not only be viewed as rank-2 list, but also as a <span class="defnote" data-refine="matrix">**matrix**</span>**linear transformation**. For this, we will need to transition from the algebraic and row-oriented perspective of <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication** to the geometric and column-oriented perspective:
+Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
+Step <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
+Doing so with a Perceptron means producing a *similarity* score by evaluating the *dot product* — algebraically, as a *weighted sum* of coordinates, and geometrically, as the product of length and angle — of the given one hot input vector with the *parameterized weight vector*, followed by separating the output space $\R^{|V|}$ into $|V|$ *decision regions* with a *decision boundary* via Iverson bracket.
+Step <span class="okabe-red recipe-step">②</span> and Step <span class="okabe-red recipe-step">③</span> of the Design Recipe 2.0 is to
+*score* the parameters and optimize the score.
+Modeling the Perceptron with a Gaussian-distributed noise model means the *likelihood* of parameters is the *mean squared error*,
+and optimizing each evaluation of the overall dataset reduces to solving a *linear system of equations* which can also be viewed as a *matrix-vector multiplication*.
+We now *expand* the notion of <span class="mod">Matrix</span> or <span class="mod">Tensor</span><sup>2</sup> to not only be viewed as rank-2 list, but also as a <span class="defnote" data-refine="matrix">**matrix**</span>**linear transformation**.
+
+</div>
+
+For this, we will need to transition from the algebraic and row-oriented perspective of <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication** to the geometric and <span class="defnote">**column-oriented perspective**</span>**column-oriented perspective**,
+which produces an output vector which is a <span class="defnote">**linear combination**</span>**linear combination**
+of the *column vectors* of $\cin{\mathbf{X}}$. That is, a vector of the form
 
 $$
 \begin{aligned}
@@ -2221,45 +2224,95 @@ $$
 \end{aligned}
 $$
 
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
+using two new vector operations of <span class="defnote">**vector addition**</span>**vector addition**
+and <span class="defnote">**scalar multiplication**</span>**scalar multiplication**,
+which are both evaluated entry-wise. That is,
+
+<div class="dual">
+
+$$
+\begin{aligned}
+\operatorname{add}: \R^{n} \times \R^{n} &\to \R^{n} \\
+(\cin{\begin{bmatrix} x^{(1)}_1 \\ x^{(1)}_2 \\ \vdots \\ x^{(1)}_n \end{bmatrix}},
+\cin{\begin{bmatrix} x^{(2)}_1 \\ x^{(2)}_2 \\ \vdots \\ x^{(2)}_n \end{bmatrix}})
+&\mapsto \cin{\begin{bmatrix} x^{(1)}_1 + x^{(2)}_1 \\ x^{(1)}_2 + x^{(2)}_2 \\ \vdots \\ x^{(1)}_n + x^{(2)}_n \end{bmatrix}}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\operatorname{scale}: \R \times \R^{n} &\to \R^{n} \\
+(\cparam{w_1}, \cin{\begin{bmatrix} x^{(1)}_1 \\ x^{(1)}_2 \\ \vdots \\ x^{(1)}_n \end{bmatrix}})
+&\mapsto \begin{bmatrix} \cparam{w_1}\cin{x^{(1)}_1} \\ \cparam{w_1}\cin{x^{(1)}_2} \\ \vdots \\ \cparam{w_1}\cin{x^{(1)}_n} \end{bmatrix}
+\end{aligned}
+$$
+
+</div>
+
+whose evaluations are denoted as $\mathbf{x^{(1)}}+\mathbf{x^{(2)}}$ and $w_i\mathbf{x^{(1)}}$ respectively.
+Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
+which stands in contrast to the earlier defined dot product for $\R^d$,
+recalling that $n$ is the number of examples in our dataset, and $d$ is the size of the vocabulary.
+
+Although all three operations are defined more generally for any vector with support in Euclidean space,
+we emphasize that in the context of the Perceptron, we use the dot product to evaluate the similarity between
+a one-hot input vector and a parameterized weight vector. That is, adding two one-hot vectors was meaningless because they were localist representations that encoded the index of a word in d-dimensional space.
+However, in the case of evaluating the matrix-vector product of the $n$ evaluations from the column-oriented perspective,
+adding the two of the column vectors *is* meaningful.
+
+
+The matrix-vector product's linear combination then is nothing more than
+$d$ scalar multiplications $\cparam{w_j}\cin{\mathbf{x}_j}$ of the column vectors of $\cin{\mathbf{X}}$ by the coordinates of $\cparam{\mathbf{w}}$,
+followed by $d-1$ vector additions of the results.
+Notice that the final matrix-vector product is the *same* as (1.2.1).
+However, the evaluation was different. Rather than take the dot product
+of the row vectors of $\cin{\mathbf{X}}$, we are taking what is
+known as the <span class="defnote">**linear combination**</span>**linear combination** of it's column vectors.
+
+<span class="defnote">**span**</span>**span**
+<span class="defnote">**basis**</span>**basis**
+<span class="defnote">**linear transformation**</span>**linear transformation**
+
+<div class="full-bleed">
+<div class="dual">
+
+<div>
+<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/k7RM-ot2NWY?si=nsAft2sM8h0ubkjA"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 [Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
 
+</div>
+
+<div>
+
+<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/kYB8IZa5AuE?si=y6hYygQsO7iZgSJl"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 [Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
 
-[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
+</div>
 
-However, we can also lean in to the geometric perspective of vectors as points of arrows
-and define the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span> in terms of
-**length**<span class="defnote">**length**</span> and **angle**<span class="defnote">**angle**</span>:
 
-$$
-w \cdot x \stackrel{\triangle}{=} \|w\|\|x\|\cos\theta
-$$
+</div>
+</div>
 
-$$
-\|\bm w\|^2 = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\|\texttt{new}\|\|\texttt{york}\|\cos\theta
-            = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\langle\texttt{new},\texttt{york}\rangle,
-\quad\text{so } 2 = 1 + 1 - 0.
-$$
+(derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov))
 
----
-
+('26 dec  28 mon)
 ('26 dec 23 wed)
-- USE ch 1.3.3 scoring and optimizing of sw2.0
-  - so then we can use those notions in solving lienar system
+- USE defs
+  - basis
+  - matrix vector multiplication
+  - linear transformation
+  - projection
+  - orthogonal
+
+- geometric perspective lay (kolmogorov).
   - First, batch to $X\mathbf{w}$=$\mathbf{y}$.
   - Then, min $\|\mathbf{y}-X\mathbf{w}\|$
   - are the y's indices or similarity scores?
   - least squares lost per $x$ $\mathscr{L}(\mathbf{w}) := \sum\limits_{i=1}^{n}(y^{(i)} - \mathbf{w}^{\top}{\mathbf{x}}^{(i)})^2$
 
-maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
-
-(derive normal equations via geometric perspective (lay) legendre/gauss)
-
-<div class="gdot gdot-ne" data-dim="2">
+<div class="gdot gdot-ne" data-dim="3">
 <div class="gdot-ne-grid">
 <div class="gdot-ne-math">
 <div class="gdot-dim2">
@@ -2308,6 +2361,29 @@ $$
 </div>
 </div>
 <script type="module" src="assets/gdot/normal-widget.js"></script>
+
+---
+
+
+[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
+
+However, we can also lean in to the geometric perspective of vectors as points of arrows
+and define the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span> in terms of
+**length**<span class="defnote">**length**</span> and **angle**<span class="defnote">**angle**</span>:
+
+$$
+w \cdot x \stackrel{\triangle}{=} \|w\|\|x\|\cos\theta
+$$
+
+$$
+\|\bm w\|^2 = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\|\texttt{new}\|\|\texttt{york}\|\cos\theta
+            = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\langle\texttt{new},\texttt{york}\rangle,
+\quad\text{so } 2 = 1 + 1 - 0.
+$$
+
+---
+
+maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
 
 More generally, for vocabularies and thus dataset sizes larger than the toy dataset of length 2 say $n$,
 the matrix $X$ has support in $\R^{n\times d}$. We can view the geometry of the batched evaluations by taking the column-oriented perspective of the matrix-vector multiplication.
@@ -2377,13 +2453,6 @@ $$
 </div>
 </div>
 <script type="module" src="assets/gdot/ortho-widget.js"></script>
-
-geometric perspective lay (kolmogorov)
-- basis
-- matrix vector multiplication
-- linear transformation
-- projection
-- orthogonal
 
 
 
