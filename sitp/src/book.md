@@ -2161,7 +2161,7 @@ the unknown in this case is the parameter $\cparam{\mathbf{w}}$.
 Before we solve for $\cparam{\mathbf{w}}$ however, let us view these systems of equations under an additional light.
 
 If we squint our eyes and view the *entire* right hand side of scalars $\cout{y^{(i)}}$'s as a *single* column vector with support in $\R^n$, we can view the system of linear equations
-as a <span class="defnote">**matrix-vector multiplication**</span>**matrix-vector multiplication**
+as a <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication**
 (that is, a <span class="mod">Tensor</span><sup>2</sup> and a <span class="mod">Tensor</span><sup>1</sup>)
 asking whether $\cin{\mathbf{X}}\cparam{\mathbf{w}}\stackrel{?}{=}\cout{\mathbf{y}}$.
 This is because, from the algebraic or <span class="defnote">**row-oriented perspective**</span>**row-oriented perspective**, a matrix-vector multiplication produces an output vector
@@ -2187,7 +2187,7 @@ $$
 \end{aligned}
 $$
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of lienar equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!** <br style="clear: both;">
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of lienar equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!**<br>A the matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector. <br style="clear: both;">
 
 While we can indeed and need to commit the algebraic row-oriented perspective of matrix-vector multiplication to memory, we can also view and define the matrix-vector multiplication from the geometric column-oriented perspective.
 Viewing the matrix-vector multiplication under this light will provide much insight.
@@ -2196,35 +2196,66 @@ Viewing the matrix-vector multiplication under this light will provide much insi
 
 <small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-evaluation-with-bias-variance-tradeoff)</small>
 
-that is, when the entire right hand side is viewed as a column vector,
-the linear system of equations is a matrix-vector multiplication (row-oriented perspective) by definition.
+(recap)
 
- of a *matrix-vector multiplication* $\cin{\mathbf{X}}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$. Recall from the *row-oriented perspective* that the entries of the output vector is the dot product of the rows of $\cin{\mathbf{X}}$ and the single column of $\cparam{\mathbf{w}}$. In this case however, $\cin{\mathbf{X}}$ is no longer the single denegerative row vector tilted on it's side, but now two of them.
+Similar to how we *expanded* the notion <span class="mod">Vector</span> (<span class="mod">Tensor</span><sup>1</sup>)
+from a list to coordinates and arrows,
+we now *expand* the notion of <span class="mod">Matrix</span> or <span class="mod">Tensor</span><sup>2</sup> to not only be viewed as rank-2 list, but also as a <span class="defnote" data-refine="matrix">**matrix**</span>**linear transformation**. For this, we will need to transition from the algebraic and row-oriented perspective of <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication** to the geometric and column-oriented perspective:
 
 $$
 \begin{aligned}
-\begin{aligned}
-\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} &\stackrel{?}{=} \cout{y^{(1)}} \\
-\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} &\stackrel{?}{=} \cout{y^{(2)}}
-\end{aligned}
-&\iff
-\begin{bmatrix} \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \\ \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \end{bmatrix}
-\stackrel{?}{=} \cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}} \\
-&\iff
-\begin{bmatrix} \cin{\mathbf{x}^{(1)}}^{\top}\cparam{\mathbf{w}} \\ \cin{\mathbf{x}^{(2)}}^{\top}\cparam{\mathbf{w}} \end{bmatrix}
-\stackrel{?}{=} \cout{\mathbf{y}} \\
-&\iff
-\cin{\begin{bmatrix} \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(1)\top} \;\rule[0.5ex]{1em}{0.4pt} \\ \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(2)\top} \;\rule[0.5ex]{1em}{0.4pt} \end{bmatrix}}
-\cparam{\mathbf{w}}
-\stackrel{?}{=} \cout{\mathbf{y}} \\
-&\iff
-\cin{\mathbf{X}}\cparam{\mathbf{w}} \stackrel{?}{=} \cout{\mathbf{y}}
+\operatorname{matvec}: \cin{\R^{n \times d}} \times \cparam{\R^{d}} &\to \cout{\R^{n}} \\
+\cin{\begin{bmatrix}
+\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} & & \rule[-0.25em]{0.4pt}{1em} \\
+\mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_d \\
+\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} & & \rule[-0.25em]{0.4pt}{1em}
+\end{bmatrix}}
+\cparam{\begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_d \end{bmatrix}}
+&\stackrel{?}{\mapsto}
+\cparam{w_1}\cin{\begin{bmatrix} x^{(1)}_1 \\ x^{(2)}_1 \\ \vdots \\ x^{(n)}_1 \end{bmatrix}}
++ \cparam{w_2}\cin{\begin{bmatrix} x^{(1)}_2 \\ x^{(2)}_2 \\ \vdots \\ x^{(n)}_2 \end{bmatrix}}
++ \cdots
++ \cparam{w_d}\cin{\begin{bmatrix} x^{(1)}_d \\ x^{(2)}_d \\ \vdots \\ x^{(n)}_d \end{bmatrix}}
+\stackrel{?}{=}
+\cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \\ \vdots \\ y^{(n)} \end{bmatrix}}
 \end{aligned}
 $$
 
-Then, the optimization reduces to a system of linear equations.
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
+
+[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
+
+[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
+
+[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
+
+However, we can also lean in to the geometric perspective of vectors as points of arrows
+and define the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span> in terms of
+**length**<span class="defnote">**length**</span> and **angle**<span class="defnote">**angle**</span>:
+
+$$
+w \cdot x \stackrel{\triangle}{=} \|w\|\|x\|\cos\theta
+$$
+
+$$
+\|\bm w\|^2 = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\|\texttt{new}\|\|\texttt{york}\|\cos\theta
+            = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\langle\texttt{new},\texttt{york}\rangle,
+\quad\text{so } 2 = 1 + 1 - 0.
+$$
 
 ---
+
+('26 dec 23 wed)
+- USE ch 1.3.3 scoring and optimizing of sw2.0
+  - so then we can use those notions in solving lienar system
+  - First, batch to $X\mathbf{w}$=$\mathbf{y}$.
+  - Then, min $\|\mathbf{y}-X\mathbf{w}\|$
+  - are the y's indices or similarity scores?
+  - least squares lost per $x$ $\mathscr{L}(\mathbf{w}) := \sum\limits_{i=1}^{n}(y^{(i)} - \mathbf{w}^{\top}{\mathbf{x}}^{(i)})^2$
+
+maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
 
 (derive normal equations via geometric perspective (lay) legendre/gauss)
 
@@ -2354,59 +2385,6 @@ geometric perspective lay (kolmogorov)
 - projection
 - orthogonal
 
-('26 dec 23 wed)
-- USE ch 1.3.3 scoring and optimizing of sw2.0
-  - so then we can use those notions in solving lienar system
-  - First, batch to $X\mathbf{w}$=$\mathbf{y}$.
-  - Then, min $\|\mathbf{y}-X\mathbf{w}\|$
-  - are the y's indices or similarity scores?
-  - least squares lost per $x$ $\mathscr{L}(\mathbf{w}) := \sum\limits_{i=1}^{n}(y^{(i)} - \mathbf{w}^{\top}{\mathbf{x}}^{(i)})^2$
-
-maximum likelihood estimation<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS109 Probability for Computer Scientists | M.L.E. | Lecture 21](https://www.youtube.com/watch?v=utFEufMXHgw&list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg&index=21)*</span>
-
-
----
-
-('26 dec 23 wed)
-- DEFINE ch 1.3.4 linear algebra as array programming
-  - (also more geometry above?): length, distance, angle?
-  - will definite linear algebra 101
-  - duality of dot product.
-  - as a linear transformation (matrix vector multiplication)
-  - in order to introduce vocabulary necessary for solving linear system of equations (approximately minimizing lst squares reducing to exact solution normal equations) in 1.3.3
-  - column space. rank of a matrix. norm, etc.
-
-However, we can also lean in to the geometric perspective of vectors as points of arrows
-and define the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span> in terms of
-**length**<span class="defnote">**length**</span> and **angle**<span class="defnote">**angle**</span>:
-
-$$
-w \cdot x \stackrel{\triangle}{=} \|w\|\|x\|\cos\theta
-$$
-
-$$
-\|\bm w\|^2 = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\|\texttt{new}\|\|\texttt{york}\|\cos\theta
-            = \|\texttt{new}\|^2 + \|\texttt{york}\|^2 - 2\langle\texttt{new},\texttt{york}\rangle,
-\quad\text{so } 2 = 1 + 1 - 0.
-$$
-
-Before proving
-
-length(norm) = sqrt[angle(inner/dot product)]
-
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 5]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 6]()*</span>
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Lecture 7]()*</span>
-
-[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
-
-[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
-
-<div class="full-bleed">
-<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-[Dot products and duality | Chapter 9, Essence of linear algebra](https://youtu.be/LyGKycYT2v0?si=0P8dvoVnd5XK_Idq)
 
 
 #### 1.3.5 Evaluation with Bias Variance Tradeoff
