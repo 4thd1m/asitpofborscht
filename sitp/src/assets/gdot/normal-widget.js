@@ -14,26 +14,23 @@
 // the plane, and for any other w, y − Xw is the hypotenuse of a right triangle
 // with it, so longer.
 //
-// The figure is laid out as §1.3.3's design recipe is (gdot-widget.js): the
-// pipeline, its circled g_θ opening into a panel. At the top of the panel,
-// the dataset shown and the toggle. Then the algebraic perspective: 𝓛
-// defined, and step three's argmin of the mean of the per-example squared
-// errors, written out an example at a time, beside the chapter's first plot
-// for the same w and the sliders under it: the input plane, its decision
-// regions and w (the inputs are the same two one-hot vectors either way,
-// york just carrying two examples in ℝ³). Under it, the geometric
-// variational perspective: the examples batched into X and y, and the same
-// argmin taken from the per-example sum to the squared length of one
-// vector. The n per-example residuals are its entries, y minus the n dot
-// products wᵀx⁽ⁱ⁾, and those stacked are one matrix-vector product, X's rows
-// with w (§1.3.3's row-oriented perspective), so 𝓛 = (1/n)‖y − Xw‖²; then Xw
-// as X's columns combined (the column-oriented one), worked through for the
-// reader's w; and the normal equations. Under the math, side by side, the
-// bowl of the dataset shown, whose bottom ŵ is the w the normal equations
-// pick (in ℝ², 𝓛 reaches 0 there; in ℝ³, its rings are ellipses, york's two
-// examples counting double along w₂, about ŵ = (1, 0), and it bottoms out
-// at 2/3, the contradiction no w can fit), and the plot of ℝⁿ described
-// above.
+// The figure is laid out as §1.3.3's design recipe is (gdot-widget.js), full
+// bleed: the pipeline, its circled g_θ opening into a panel. At the top of
+// the panel, the dataset shown and the toggle. Then the recipe: 𝓛 defined,
+// and step three, one derivation from the argmin of the mean of the per-
+// example squared errors to the same over the whole dataset at once, the
+// squared length of one vector, (1/n)‖y − Xw‖², its n evaluations batched
+// into one matrix-vector product; then Xw as X's columns combined, worked
+// through for the reader's w to 𝓛. Beside it, its plots for the same w, each
+// captioned with its space in the markup: by 𝓛's definition, the input plane
+// ("output space": its decision regions and w; the inputs are the same two
+// one-hot vectors either way, york just carrying two examples in ℝ³) and the
+// sliders under it; and by step three, side by side, the bowl of the dataset
+// shown ("loss space"), whose bottom ŵ is the w the normal equations pick
+// (in ℝ², 𝓛 reaches 0 there; in ℝ³, its rings are ellipses, york's two
+// examples counting double along w₂, about ŵ = (1, ), and it bottoms out at
+// 2/3, the contradiction no w can fit), and the plot of ℝⁿ ("observation
+// space") described above. Under the recipe, the normal equations.
 //
 // Markup: a <div class="gdot gdot-ne" data-dim="2"> holding a .gdot-main of
 // the pipeline's display math and a .gdot-inside, the panel, holding
@@ -311,7 +308,7 @@ function renderPlane(g, w) {
 // marked. What lies behind the plane (from where the eye is) shows through it,
 // dimmed; labels go on top of everything.
 
-const K3 = 54; // px per unit, so the patch fits whichever way it is turned
+const K3 = 68; // px per unit: the patch nearly fills the square as it starts (clipped to it, turned)
 const C3 = PX / 2;
 const AX3 = 2;
 // The view turns about y⁽²⁾, kept upright, with y⁽³⁾ and y⁽¹⁾ the other two
@@ -623,15 +620,25 @@ function mountNormal(root) {
   // Each row of the panel holds its math as wide as any w makes it (w at its
   // most negative, every sign and parenthesis shown), so that dragging w
   // never wraps the plots beside it under it, or back; but no wider than the
-  // row, where the two are stacked anyway. Measured with the numbers swapped
-  // in and out before the browser paints.
+  // row, where the two are stacked anyway. So does each centered formula
+  // with live numbers in it, set from the left of that width, so that it
+  // does not slide as its widest line grows and shrinks. Measured with the
+  // numbers swapped in and out before the browser paints, and held in em, so
+  // that it holds when CSS sets the math smaller in a narrower panel.
   const cells = [...root.querySelectorAll(".gdot-inside > .dual > :first-child")];
+  const liveSlots = [...W1, ...W2, ...[2, 3].flatMap((d) => Object.values(live[d]).flat(2))];
+  const formulas = [...new Set(liveSlots.map((e) => e.closest(".katex-html")))]
+    .filter((h) => h && h.children.length === 1)
+    .map((h) => h.firstElementChild);
   const pin = () => {
-    cells.forEach((c) => (c.style.minWidth = ""));
+    const boxes = [...cells, ...formulas];
+    boxes.forEach((c) => (c.style.minWidth = ""));
     fill([-WLIM, -WLIM]);
-    const widths = cells.map((c) => Math.ceil(c.getBoundingClientRect().width));
+    // (and 0.15em more: KaTeX's vlists reach a pixel or two past its boxes)
+    const ems = boxes.map((c) => c.getBoundingClientRect().width / parseFloat(getComputedStyle(c).fontSize) + 0.15);
     fill(store.w);
-    cells.forEach((c, i) => (c.style.minWidth = `min(${widths[i]}px, 100%)`));
+    boxes.forEach((c, i) => (c.style.minWidth = `min(${ems[i].toFixed(3)}em, 100%)`));
+    formulas.forEach((f) => (f.style.textAlign = "left"));
   };
   const draw = onFrame(() => {
     const w = store.w;

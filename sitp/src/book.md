@@ -2179,10 +2179,9 @@ $$
 \end{aligned}
 $$
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of lienar equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!<br>The matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector.** <br style="clear: both;">
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!<br>The matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector.** <br style="clear: both;">
 
-While we can indeed and need to commit the algebraic row-oriented perspective of matrix-vector multiplication to memory, we can also view and define the matrix-vector multiplication from the geometric column-oriented perspective.
-Viewing the matrix-vector multiplication under this light will provide much insight.
+While we can indeed and need to commit the algebraic row-oriented perspective of matrix-vector multiplication to memory, we can also view and define the matrix-vector multiplication from the column-oriented geometric perspective, which provides a second perspective to Step Three of the Design Recipe in addition to the earlier plot in loss space.
 
 #### 1.3.4 Linear Algebra as Array Programming
 
@@ -2296,22 +2295,16 @@ then, matrix-vector multiplication is multiplying a vector (which describes scal
 </div>
 </div>
 
-(derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov))
+Returning to the original goal that is Step Three of the Design Recipe,
+when we *batch* the $n$ evaluations of our chosen loss function of mean squared error from Step Two composed of our chosen architecture of the Perceptron from Step One into a single matrix-vector multiplication,
+**minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space.
 
-('26 dec  28 mon)
-('26 dec 23 wed)
-- geometric perspective lay (kolmogorov).
-  - batch to $X\mathbf{w}$=$\mathbf{y}$.
-  - contrast this plot (n input-output space) from the first plot (input-output space) and second plot (loss space)
-  - analogize to programming with loops (iterating over coordinates i.e indices) vs more abstract iterators
-  - Then, min $\|\mathbf{y}-X\mathbf{w}\|$
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space!** <br style="clear: both;">
 
-<span class="defnote">**gaussian elimination**</span>**gaussian elimination**
-<span class="defnote">**row reduction**</span>**row reduction**
+- analogize to programming with loops (iterating over coordinates i.e indices) vs more abstract iterators
+- derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
 
-More generally, for vocabularies and thus dataset sizes larger than the toy dataset of length 2 say $n$,
-the matrix $X$ has support in $\R^{n\times d}$. We can view the geometry of the batched evaluations by taking the column-oriented perspective of the matrix-vector multiplication.
-
+<div class="full-bleed">
 <div class="gdot gdot-ne" data-dim="3">
 <div class="gdot-main">
 
@@ -2342,7 +2335,10 @@ $$
 \begin{aligned}
 \mathscr{L}(\theta) &:= \htmlClass{lead-dst-L}{\frac{1}{n}\sum_{i=1}^{n}} \overbrace{\ell(\hat{y}^{(i)}, y^{(i)})}^{\substack{\mathclap{\displaystyle \htmlClass{lead-dst-ell}{(\cout{y} - \hat{y})^2}} \\[0.3em] \text{step two}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}}}} \circ \underbrace{g_{\theta}(x^{(i)})}_{\substack{\text{step one}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}} \\[0.3em] \mathclap{\displaystyle \htmlClass{lead-dst-g}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}}} \rule[-0.8em]{0pt}{0pt}}} \\
 \underbrace{ \underset{\theta} \argmin}_{\htmlClass{lead-src-w lead-orange}{\text{step three}\mathrlap{\,\htmlClass{recipe-mark mark-pending}{\textbf{?}}}} \rule[-0.6em]{0pt}{0pt}} \, \mathscr{L}(\theta) &= \htmlClass{lead-src-L lead-green}{\frac{1}{n}\sum_{i=1}^{n}} \htmlClass{lead-src-ell lead-green}{\big(\cout{y^{(i)}} - \htmlClass{lead-src-g lead-green}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}}\big)^2} \\
-&= \tfrac{1}{2}\Bigl[\bigl(\cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}}\bigr)^2 + \bigl(\cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}}\bigr)^2\Bigr]
+&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2 \\
+&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - (\cparam{w_1}\cin{\mathbf{x}_1} + \cparam{w_2}\cin{\mathbf{x}_2})\bigr\|^2 \\
+&= \tfrac{1}{2}\left\|\cout{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} - \left(\cparam{\htmlClass{gdot-w1}{1.00}}\cin{\begin{bmatrix} 1 \\ 0 \end{bmatrix}} + \cparam{\htmlClass{gdot-lw2}{1.00}}\cin{\begin{bmatrix} 0 \\ 1 \end{bmatrix}}\right)\right\|^2 \\
+&= \tfrac{1}{2}\left\|\begin{bmatrix} \htmlClass{gdot-r1}{0.00} \\ \htmlClass{gdot-r2}{-2.00} \end{bmatrix}\right\|^2 = \cfun{\htmlClass{gdot-ltot}{2.00}}
 \end{aligned}
 $$
 
@@ -2353,38 +2349,35 @@ $$
 \begin{aligned}
 \mathscr{L}(\theta) &:= \htmlClass{lead-dst-L}{\frac{1}{n}\sum_{i=1}^{n}} \overbrace{\ell(\hat{y}^{(i)}, y^{(i)})}^{\substack{\mathclap{\displaystyle \htmlClass{lead-dst-ell}{(\cout{y} - \hat{y})^2}} \\[0.3em] \text{step two}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}}}} \circ \underbrace{g_{\theta}(x^{(i)})}_{\substack{\text{step one}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}} \\[0.3em] \mathclap{\displaystyle \htmlClass{lead-dst-g}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}}} \rule[-0.8em]{0pt}{0pt}}} \\
 \underbrace{ \underset{\theta} \argmin}_{\htmlClass{lead-src-w lead-orange}{\text{step three}\mathrlap{\,\htmlClass{recipe-mark mark-pending}{\textbf{?}}}} \rule[-0.6em]{0pt}{0pt}} \, \mathscr{L}(\theta) &= \htmlClass{lead-src-L lead-green}{\frac{1}{n}\sum_{i=1}^{n}} \htmlClass{lead-src-ell lead-green}{\big(\cout{y^{(i)}} - \htmlClass{lead-src-g lead-green}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}}\big)^2} \\
-&= \tfrac{1}{3}\Bigl[\bigl(\cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}}\bigr)^2 + \bigl(\cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}}\bigr)^2 \\
-&\qquad + \bigl(\cout{y^{(3)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(3)}}\bigr)^2\Bigr]
+&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2 \\
+&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - (\cparam{w_1}\cin{\mathbf{x}_1} + \cparam{w_2}\cin{\mathbf{x}_2})\bigr\|^2 \\
+&= \tfrac{1}{3}\left\|\cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} - \left(\cparam{\htmlClass{gdot-w1}{1.00}}\cin{\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}} + \cparam{\htmlClass{gdot-lw2}{1.00}}\cin{\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}}\right)\right\|^2 \\
+&= \tfrac{1}{3}\left\|\begin{bmatrix} \htmlClass{gdot-r1}{0.00} \\ \htmlClass{gdot-r2}{-2.00} \\ \htmlClass{gdot-r3}{0.00} \end{bmatrix}\right\|^2 = \cfun{\htmlClass{gdot-ltot}{1.33}}
 \end{aligned}
 $$
 
 </div>
 </div>
 <div class="gdot-plots">
+<figure class="gdot-ne-plot gdot-ne-xplot">
 <div class="gdot-fig gdot-xfig"></div>
+<figcaption>output space</figcaption>
+</figure>
 <div class="gdot-ctl lead-dst-w"></div>
+<div class="gdot-ne-pair">
+<figure class="gdot-ne-plot">
+<div class="gdot-fig gdot-lfig"></div>
+<figcaption>loss space</figcaption>
+</figure>
+<figure class="gdot-ne-plot">
+<div class="gdot-fig gdot-cfig"></div>
+<figcaption>observation space</figcaption>
+</figure>
+</div>
 </div>
 </div>
 <div class="gdot-ne-geo">
 <div class="gdot-dim2">
-
-$$
-\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}, \quad
-\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \end{array}
-$$
-
-$$
-\begin{aligned}
-\underset{\theta}{\argmin}\, \mathscr{L}(\theta) &= \frac{1}{n}\sum_{i=1}^{n}\bigl(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\bigr)^2 \\
-&= \tfrac{1}{2}\left\|\begin{bmatrix} \cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \\ \cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \end{bmatrix}\right\|^2 \\
-&= \tfrac{1}{2}\left\|\cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}} - \begin{bmatrix} \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \\ \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \end{bmatrix}\right\|^2 \\
-&= \tfrac{1}{2}\left\|\cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}} - \cin{\begin{bmatrix} \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(1)\top} \;\rule[0.5ex]{1em}{0.4pt} \\ \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(2)\top} \;\rule[0.5ex]{1em}{0.4pt} \end{bmatrix}} \cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}}\right\|^2 \\
-&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2 \\
-&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - (\cparam{w_1}\cin{\mathbf{x}_1} + \cparam{w_2}\cin{\mathbf{x}_2})\bigr\|^2 \\
-&= \tfrac{1}{2}\left\|\cout{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} - \left(\cparam{\htmlClass{gdot-w1}{1.00}}\cin{\begin{bmatrix} 1 \\ 0 \end{bmatrix}} + \cparam{\htmlClass{gdot-lw2}{1.00}}\cin{\begin{bmatrix} 0 \\ 1 \end{bmatrix}}\right)\right\|^2 \\
-&= \tfrac{1}{2}\left\|\begin{bmatrix} \htmlClass{gdot-r1}{0.00} \\ \htmlClass{gdot-r2}{-2.00} \end{bmatrix}\right\|^2 = \cfun{\htmlClass{gdot-ltot}{2.00}}
-\end{aligned}
-$$
 
 $$
 \begin{aligned}
@@ -2397,24 +2390,6 @@ $$
 <div class="gdot-dim3">
 
 $$
-\cin{X} = \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \\ \scriptstyle\texttt{york} \end{array}, \quad
-\cout{\mathbf{y}} = \cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} \!\!\begin{array}{l} \scriptstyle\texttt{york} \\ \scriptstyle\texttt{new} \\ \scriptstyle\texttt{york} \end{array}
-$$
-
-$$
-\begin{aligned}
-\underset{\theta}{\argmin}\, \mathscr{L}(\theta) &= \frac{1}{n}\sum_{i=1}^{n}\bigl(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\bigr)^2 \\
-&= \tfrac{1}{3}\left\|\begin{bmatrix} \cout{y^{(1)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \\ \cout{y^{(2)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \\ \cout{y^{(3)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(3)}} \end{bmatrix}\right\|^2 \\
-&= \tfrac{1}{3}\left\|\cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \\ y^{(3)} \end{bmatrix}} - \begin{bmatrix} \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(1)}} \\ \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(2)}} \\ \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(3)}} \end{bmatrix}\right\|^2 \\
-&= \tfrac{1}{3}\left\|\cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \\ y^{(3)} \end{bmatrix}} - \cin{\begin{bmatrix} \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(1)\top} \;\rule[0.5ex]{1em}{0.4pt} \\ \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(2)\top} \;\rule[0.5ex]{1em}{0.4pt} \\ \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(3)\top} \;\rule[0.5ex]{1em}{0.4pt} \end{bmatrix}} \cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}}\right\|^2 \\
-&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2 \\
-&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - (\cparam{w_1}\cin{\mathbf{x}_1} + \cparam{w_2}\cin{\mathbf{x}_2})\bigr\|^2 \\
-&= \tfrac{1}{3}\left\|\cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} - \left(\cparam{\htmlClass{gdot-w1}{1.00}}\cin{\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}} + \cparam{\htmlClass{gdot-lw2}{1.00}}\cin{\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}}\right)\right\|^2 \\
-&= \tfrac{1}{3}\left\|\begin{bmatrix} \htmlClass{gdot-r1}{0.00} \\ \htmlClass{gdot-r2}{-2.00} \\ \htmlClass{gdot-r3}{0.00} \end{bmatrix}\right\|^2 = \cfun{\htmlClass{gdot-ltot}{1.33}}
-\end{aligned}
-$$
-
-$$
 \begin{aligned}
 \cin{X}^{\top}\cin{X}\cparam{\mathbf{w}} &= \cin{X}^{\top}\cout{\mathbf{y}} \\
 \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix} \cparam{\begin{bmatrix} \htmlClass{gdot-w1}{1.00} \\ \htmlClass{gdot-w2}{1.00} \end{bmatrix}} &\mathrel{\htmlClass{gdot-neq}{=}\htmlClass{gdot-nne}{\neq}} \begin{bmatrix} 1 \\ 0 \end{bmatrix} \htmlClass{gdot-nok}{\;\htmlClass{recipe-mark mark-good}{\checkmark}}
@@ -2422,9 +2397,6 @@ $$
 $$
 
 </div>
-<div class="gdot-ne-pair">
-<div class="gdot-fig gdot-lfig"></div>
-<div class="gdot-fig gdot-cfig"></div>
 <p class="gdot-hint gdot-ne-hint"></p>
 </div>
 </div>
@@ -2434,6 +2406,9 @@ $$
 <script type="module" src="assets/gdot/normal-widget.js"></script>
 
 **Deriving Gaussian Elimination**
+
+<span class="defnote">**gaussian elimination**</span>**gaussian elimination**
+<span class="defnote">**row reduction**</span>**row reduction**
 
 ---
 

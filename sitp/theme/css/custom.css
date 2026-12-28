@@ -4058,19 +4058,19 @@ html.ayu .dsx {
    scrollbar in the way. From 620px up an open sidebar narrows the page by its
    width and its resize strip. The selectors are mdBook's own, from chrome.css. */
 @media (width >=620px) {
-  #mdbook-sidebar-toggle-anchor:checked~.page-wrapper .dsx {
+  #mdbook-sidebar-toggle-anchor:checked~.page-wrapper :is(.dsx, .gdot-ne) {
     --dsx-s: calc(var(--sidebar-width) + var(--sidebar-resize-indicator-width));
   }
 }
 
 @media (width > 1080px) {
-  .dsx {
+  :is(.dsx, .gdot.gdot-ne) {
     --dsx-g: 120px;
   }
 }
 
 @media (1080px < width <=1380px) {
-  #mdbook-sidebar-toggle-anchor:checked~.page-wrapper .dsx {
+  #mdbook-sidebar-toggle-anchor:checked~.page-wrapper :is(.dsx, .gdot.gdot-ne) {
     --dsx-g: 5vw;
   }
 }
@@ -4079,7 +4079,7 @@ html.ayu .dsx {
    `.full-bleed` rule under `@media (740px < width < 1345px)`). With the
    sidebar open, the page's middle is half the sidebar's width further right. */
 @media (740px < width < 1345px) {
-  .dsx {
+  :is(.dsx, .gdot-ne) {
     translate: calc(var(--dsx-s) / 2);
   }
 }
@@ -4985,6 +4985,12 @@ circle.gdot-link-out {
     flex-basis: 14em;
   }
 
+  /* The normal equations' recipe works step three through to 𝓛 (about 31em
+     wide in ℝ³), so its input plane takes a little less to stay beside it. */
+  .gdot-ne .gdot-inside > .dual-fit> :not(:first-child) {
+    flex-basis: 12em;
+  }
+
   /* Its rows' math, once the plots have wrapped under it, gives way to the
      panel's width rather than overhang it, and its lines scroll (as on a
      phone). */
@@ -5216,9 +5222,9 @@ circle.gdot-link-out {
    out as §1.3.3's design recipe (.gdot-main, .gdot-inside and .gdot-plots,
    above), its g_θ opening into a panel that holds, in rows, the dataset
    shown with a toggle in the top right between two datasets (targets in ℝ²
-   or ℝ³); the algebraic perspective beside the input plane and the sliders;
-   and the geometric variational perspective, its math across the panel and
-   under it the bowl and the plot of ℝⁿ side by side. The residual against X's columns (.gdot-ortho,
+   or ℝ³); the design recipe, step three worked through to 𝓛, beside the
+   input plane and the sliders; and the normal equations, under them the
+   bowl and the plot of ℝⁿ side by side. The residual against X's columns (.gdot-ortho,
    src/assets/gdot/ortho-widget.js) is a boxed panel of its own: its math on
    the left, its plot and sliders on the right, stacked where they no longer
    fit side by side.
@@ -5273,6 +5279,26 @@ circle.gdot-link-out {
   }
 }
 
+/* In a .full-bleed, sized as the datasets figure (.dsx) is, to the page
+   that's visible and clear of the chapter arrows (its --dsx-s and --dsx-g,
+   set for both by the rules after .dsx's), and centered there. */
+.gdot-ne {
+  --dsx-s: 0px;
+  --dsx-g: 5vw;
+}
+
+.gdot.gdot-ne {
+  box-sizing: border-box;
+  max-width: calc(100vw - var(--dsx-s) - 2 * var(--dsx-g));
+  margin-inline: auto;
+}
+
+/* ℝ³'s plot fills its square at the start; turned, it may reach past it,
+   onto the plot beside it, so it is clipped to it. */
+.gdot-plot3 {
+  overflow: hidden;
+}
+
 .gdot-ne:not([data-dim="3"]) .gdot-dim3,
 .gdot-ne[data-dim="3"] .gdot-dim2 {
   display: none;
@@ -5308,10 +5334,26 @@ circle.gdot-link-out {
   margin-left: auto;
 }
 
-/* Its rows, the algebraic perspective and the geometric one under it. */
+/* Its rows: the design recipe beside its plots, the input plane at the top
+   (by 𝓛's definition), the sliders, and the bowl and the plot of ℝⁿ by step
+   three; and the normal equations under it. */
 .gdot-ne .gdot-inside > .dual {
   margin: 0.4rem 0 0;
-  align-items: center;
+  align-items: start;
+  container-type: inline-size;
+}
+
+/* Step three's widest line (X's columns combined, at w's most negative) is
+   about 31em: where the panel is narrower (the sidebar open, a tablet) the
+   recipe is set just small enough to fit rather than cut off, down to the
+   phone's 0.72em, past which it scrolls. Set on the cell, which the script
+   holds as wide as that line in em, so the two shrink together. */
+.gdot-ne .gdot-inside > .dual > :first-child {
+  font-size: clamp(0.72em, 3.1cqi, 1em);
+}
+
+.gdot-ne .gdot-inside > .dual > :first-child .katex-display {
+  font-size: 1em;
 }
 
 .gdot-ne .gdot-ne-geo {
@@ -5320,20 +5362,47 @@ circle.gdot-link-out {
   border-top: 1px dashed color-mix(in srgb, var(--fg) 18%, transparent);
 }
 
-/* The bowl over w and the plot of ℝⁿ, the same w in each, side by side and
-   the same size (each at most the 30rem of the plots above), one under the
-   other where two no longer fit; the hint under both. */
-.gdot-ne-pair {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem 1.6rem;
-  margin-top: 0.8rem;
+/* The figure is full bleed, so its plots' column has room: the bowl over w
+   and the plot of ℝⁿ, the same w in each, side by side (one under the other
+   where the column is too narrow for two), each up to 38rem; above them, by
+   𝓛's definition, the input plane and the sliders, 12em wide, so that the
+   two start by step three. All flush left, each plot over a caption naming
+   its space. */
+.gdot-ne .gdot-plots {
+  align-items: flex-start;
 }
 
-.gdot-ne-pair > .gdot-fig {
+.gdot-plots > .gdot-ne-pair {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.8rem 1.6rem;
+}
+
+.gdot-ne-pair > .gdot-ne-plot {
   flex: 1 1 13em;
-  max-width: 30rem;
+  max-width: 38rem;
+}
+
+.gdot-ne .gdot-plots > :is(.gdot-ne-xplot, .gdot-ctl) {
+  width: min(100%, 12em);
+}
+
+.gdot-ne-plot {
+  margin: 0;
+}
+
+.gdot-ne-plot > .gdot-fig {
+  width: 100%;
+}
+
+.gdot-ne-plot > figcaption {
+  margin-top: 0.2rem;
+  text-align: center;
+  font-family: KaTeX_Main, serif;
+  font-size: 0.9em;
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
 }
 
 /* The normal equations' sides are related by = and by ≠, a ✓ after them;
@@ -5358,6 +5427,10 @@ circle.gdot-link-out {
   margin: 0;
   text-align: center;
   font-size: 0.85em;
+}
+
+.gdot-ne-geo .gdot-ne-hint {
+  margin-top: 0.6rem;
 }
 
 /* Two buttons joined into one control, the pressed one in w's purple. */
