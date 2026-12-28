@@ -2268,6 +2268,9 @@ document.addEventListener("DOMContentLoaded", function () {
 // arriving at its target vertically (if steep enough); for a target off to one side, straight
 // out of the source sideways and then an S-bend into the target, begun as
 // soon as it clears; and a loop around the right (failing that, left) of both.
+// A source that is not shown (display: none) gets no line, and its line goes
+// to the first target of its name that is shown. A figure can ask for every
+// line to be redrawn by dispatching "lead:redraw" on the document.
 document.addEventListener("DOMContentLoaded", function () {
   var NS = "http://www.w3.org/2000/svg";
   var GAP = 4;  // px between a piece's ink and a line's end, as in the figure
@@ -2411,10 +2414,14 @@ document.addEventListener("DOMContentLoaded", function () {
     svg.setAttribute("height", o.height);
     var all = inks(scope);
 
+    // Only what is shown: a figure may typeset its math more than once and
+    // show one copy (the normal equations' figure, a copy per dataset).
+    function shown(e) { return e.getClientRects().length > 0; }
     scope.querySelectorAll(SRC).forEach(function (src) {
+      if (!shown(src)) return;
       var cls = src.getAttribute("class");
       var m = /(?:^|\s)lead-src-(\S+)/.exec(cls);
-      var dst = m && scope.querySelector(".lead-dst-" + CSS.escape(m[1]));
+      var dst = m && Array.prototype.find.call(scope.querySelectorAll(".lead-dst-" + CSS.escape(m[1])), shown);
       if (!dst) return;
       var walls = all.filter(function (q) { return !src.contains(q.n) && !dst.contains(q.n); })
         .map(function (q) {
@@ -2449,4 +2456,6 @@ document.addEventListener("DOMContentLoaded", function () {
   drawAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
   window.addEventListener("load", drawAll);
+  // A figure that swaps what it shows without resizing asks for this.
+  document.addEventListener("lead:redraw", drawAll);
 });

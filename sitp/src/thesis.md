@@ -172,6 +172,24 @@ Now that we understand *what* the goal of the textbook is, *how* do we achieve s
 - although it's impossible to completely orthogonalize the graph of concepts into a linear format, i've tried my best to topologically sort it.
 - one unifying thread of autoregressive language modeling intelligence -> energy toks/s flops/w
 
+- The structure of the book, unifying thread of language modeling woven into the fabric of the text
+is a shaped like an hourglass, similar to a (Jurafsky) or (Coterell)
+- most of the bulk is in the first third (lots of conceptual math) and last third (lots of programming)
+- claim: these are the declarative concepts and procedural skills a learner needs to succeed in deep learning
+- the middle is the experimental approach which people can only learn through experimentation
+
+structure
+- Chapters 1 and 2 correspond are preliminary chapters.
+  - Presenting the continuous mathematics for machine learning, treating mathematics as a programming language's standard library.
+  - all unified using the multidimensional array data structure (Tensor).
+  - probability is presented from an inference perspective from the get-go, following a similar approach of (Wasserman)
+  - linear algebra is presented from a variational perspective from the get-go, following a similar approach of (Strang), or a modern numerical linear algebra textbook such as (Solomon) or (Darve)
+  - differential calculus
+
+- Chapter 3 and 4
+
+- Chapter 5 and 6 correspond to scaling chapters
+
 **Evaluation**
 
 

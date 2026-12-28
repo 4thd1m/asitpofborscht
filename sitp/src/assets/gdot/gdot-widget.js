@@ -48,8 +48,8 @@
 //
 // A <div class="gdot gdot-ne"> is the normal equations' figure instead,
 // mounted by normal-widget.js, which imports what it shares from here (the
-// reader's w among it, and both plots, the bowl made for either of its
-// datasets by bowl()) at the end of this file; a <div class="gdot gdot-ortho">,
+// reader's w among it, both plots, the bowl made for either of its datasets
+// by bowl(), and the callout) at the end of this file; a <div class="gdot gdot-ortho">,
 // the residual against X's columns, is mounted by ortho-widget.js likewise.
 //
 // Hovering an example links it to its evaluation (see buildLinks): the
@@ -927,6 +927,6 @@ document.querySelectorAll(".gdot:not(.gdot-ne, .gdot-ortho)").forEach(mount);
 export {
   PX, K, LIM, WLIM, AX, sx, sy, POINTS, TARGETS,
   store, setW, snap, short, fixed, el, tspans, overlapArea, axes,
-  buildControls, draggable, slots, onFrame, syncSliders,
+  buildControls, buildCallout, draggable, slots, onFrame, syncSliders,
   buildPlot, renderPlot, bowl, buildLossPlot, renderLossPlot,
 };

@@ -4981,8 +4981,16 @@ circle.gdot-link-out {
    wrap under 𝓛 unless their cell may start below .dual-fit's 16em. They
    take what the formula leaves, a little under their 16em, and keep beside it. */
 @media (min-width: 741px) {
-  .gdot-inside.dual-fit> :not(:first-child) {
+  :is(.gdot-inside.dual-fit, .gdot-inside > .dual-fit)> :not(:first-child) {
     flex-basis: 14em;
+  }
+
+  /* Its rows' math, once the plots have wrapped under it, gives way to the
+     panel's width rather than overhang it, and its lines scroll (as on a
+     phone). */
+  .gdot-inside > .dual-fit> :first-child {
+    flex-shrink: 1;
+    min-width: 0;
   }
 }
 
@@ -5204,14 +5212,17 @@ circle.gdot-link-out {
 
 /* --------------------------------------------------------------------------
    The normal equations' figure (§1.3.4, src/book.md), built by
-   src/assets/gdot/normal-widget.js into a <div class="gdot gdot-ne">: a panel
-   with a toggle in its top right between two datasets (targets in ℝ² or
-   ℝ³), the dataset's math on the left, its plot and sliders for w on the
-   right, stacked where they no longer fit side by side. The residual against
-   X's columns (.gdot-ortho, src/assets/gdot/ortho-widget.js) is laid out the
-   same, without the toggle.
+   src/assets/gdot/normal-widget.js into a <div class="gdot gdot-ne">: laid
+   out as §1.3.3's design recipe (.gdot-main, .gdot-inside and .gdot-plots,
+   above), its g_θ opening into a panel that holds, in rows, the dataset
+   shown with a toggle in the top right between two datasets (targets in ℝ²
+   or ℝ³); the algebraic perspective beside the input plane and the sliders;
+   and the geometric variational perspective, its math across the panel and
+   under it the bowl and the plot of ℝⁿ side by side. The residual against X's columns (.gdot-ortho,
+   src/assets/gdot/ortho-widget.js) is a boxed panel of its own: its math on
+   the left, its plot and sliders on the right, stacked where they no longer
+   fit side by side.
    -------------------------------------------------------------------------- */
-.gdot-ne,
 .gdot-ortho {
   box-sizing: border-box;
   padding: 0.6rem 1.2rem 1rem;
@@ -5279,27 +5290,50 @@ circle.gdot-link-out {
   width: 100%;
 }
 
-/* Under them, the chapter's first two plots for the same w, the input plane
-   and the bowl, side by side at the size of the plot above, stacked where
-   two no longer fit. They are a grid of their own, so they leave the
-   .gdot-grid's areas behind. */
+/* The panel's first row: the dataset shown, and the toggle at the right. */
+.gdot-ne-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.2rem 1.2rem;
+  margin-top: 0.6rem;
+}
+
+.gdot-ne-head > :not(.gdot-dimtoggle) {
+  min-width: 0;
+}
+
+.gdot-ne-head .gdot-dimtoggle {
+  margin-left: auto;
+}
+
+/* Its rows, the algebraic perspective and the geometric one under it. */
+.gdot-ne .gdot-inside > .dual {
+  margin: 0.4rem 0 0;
+  align-items: center;
+}
+
+.gdot-ne .gdot-ne-geo {
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px dashed color-mix(in srgb, var(--fg) 18%, transparent);
+}
+
+/* The bowl over w and the plot of ℝⁿ, the same w in each, side by side and
+   the same size (each at most the 30rem of the plots above), one under the
+   other where two no longer fit; the hint under both. */
 .gdot-ne-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem 2rem;
-  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.6rem;
+  margin-top: 0.8rem;
 }
 
-.gdot-ne-pair .gdot-fig {
-  grid-area: auto;
-  justify-self: center;
-  width: min(30rem, 100%);
-}
-
-@container (width < 48rem) {
-  .gdot-ne-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.gdot-ne-pair > .gdot-fig {
+  flex: 1 1 13em;
+  max-width: 30rem;
 }
 
 /* The normal equations' sides are related by = and by ≠, a ✓ after them;
