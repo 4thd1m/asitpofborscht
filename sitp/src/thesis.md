@@ -206,7 +206,7 @@ structure
   // blockquotes the parser has already reached.
   (function () {
     var t = document.documentElement.classList;
-    if (!t.contains("coal") && !t.contains("navy") && !t.contains("ayu")) return;
+    if (!t.contains("coal") && !t.contains("navy") && !t.contains("ayu") && !t.contains("tibet")) return;
     document.querySelectorAll(".defnote-embed .twitter-tweet").forEach(function (q) {
       q.setAttribute("data-theme", "dark");
     });

@@ -631,6 +631,7 @@ img.icon {
 
 html.coal,
 html.navy,
+html.tibet,
 html.ayu {
   --nb-prompt: #6bb3d6;
   --nb-in-bg: #1f2733;
@@ -785,6 +786,7 @@ html.ayu {
 
 html.coal .nb-in-code,
 html.navy .nb-in-code,
+html.tibet .nb-in-code,
 html.ayu .nb-in-code {
   --nb-c-fg: #cccccc;
   --nb-c-kw: #569cd6;
@@ -940,12 +942,14 @@ html.ayu .nb-in-code {
 
 html.coal .nb-out-img .nb-img-dark,
 html.navy .nb-out-img .nb-img-dark,
+html.tibet .nb-out-img .nb-img-dark,
 html.ayu .nb-out-img .nb-img-dark {
   display: block;
 }
 
 html.coal .nb-out-img .nb-img-light,
 html.navy .nb-out-img .nb-img-light,
+html.tibet .nb-out-img .nb-img-light,
 html.ayu .nb-out-img .nb-img-light {
   display: none;
 }
@@ -2125,59 +2129,69 @@ html.coal img.owl {
 }
 
 html.navy img.owl,
+html.tibet img.owl,
 html.ayu img.owl {
   content: url("../../assets/owl3.webp");
 }
 
-n html.navy img.hipowl,
+html.navy img.hipowl,
+html.tibet img.hipowl,
 html.ayu img.hipowl,
 html.coal img.hipowl {
   content: url("../../assets/hipowl_dark.webp");
 }
 
 html.navy img.die,
+html.tibet img.die,
 html.ayu img.die,
 html.coal img.die {
   content: url("../../assets/die_dark.webp");
 }
 
 html.navy img.die_matrix_hug,
+html.tibet img.die_matrix_hug,
 html.ayu img.die_matrix_hug,
 html.coal img.die_matrix_hug {
   content: url("../../assets/die_matrix_hug_dark.webp");
 }
 
 html.navy img.mat,
+html.tibet img.mat,
 html.ayu img.mat,
 html.coal img.mat {
   content: url("../../assets/mat_dark.webp");
 }
 
 html.navy img.borscht_mascot,
+html.tibet img.borscht_mascot,
 html.ayu img.borscht_mascot,
 html.coal img.borscht_mascot {
   content: url("../../assets/borscht_mascot_dark.webp");
 }
 
 html.navy img.perp_ant,
+html.tibet img.perp_ant,
 html.ayu img.perp_ant,
 html.coal img.perp_ant {
   content: url("../../assets/perp_ant_dark.webp");
 }
 
 html.navy img.perp_oai,
+html.tibet img.perp_oai,
 html.ayu img.perp_oai,
 html.coal img.perp_oai {
   content: url("../../assets/perp_oai_dark.webp");
 }
 
 html.navy img.die_matrix_nabla,
+html.tibet img.die_matrix_nabla,
 html.ayu img.die_matrix_nabla,
 html.coal img.die_matrix_nabla {
   content: url("../../assets/die_matrix_nabla_dark.webp");
 }
 
 html.navy img.mat_returns_to_die,
+html.tibet img.mat_returns_to_die,
 html.ayu img.mat_returns_to_die,
 html.coal img.mat_returns_to_die {
   content: url("../../assets/mat_returns_to_die_dark.webp");
@@ -2186,144 +2200,168 @@ html.coal img.mat_returns_to_die {
 /* Theme-dependent probability-space diagram, mirroring the owl swap above. */
 html.coal img.probspace,
 html.navy img.probspace,
+html.tibet img.probspace,
 html.ayu img.probspace {
   content: url("../../assets/probspace_dark.webp");
 }
 
 html.coal img.vector,
 html.navy img.vector,
+html.tibet img.vector,
 html.ayu img.vector {
   content: url("../../assets/vector_dark.webp");
 }
 
 html.coal img.tensors,
 html.navy img.tensors,
+html.tibet img.tensors,
 html.ayu img.tensors {
   content: url("../../assets/tensors_dark.webp");
 }
 
 html.coal img.spaces,
 html.navy img.spaces,
+html.tibet img.spaces,
 html.ayu img.spaces {
   content: url("../../assets/spaces_dark.webp");
 }
 
 html.coal img.randvar,
 html.navy img.randvar,
+html.tibet img.randvar,
 html.ayu img.randvar {
   content: url("../../assets/randvar_dark.webp");
 }
 
 html.coal img.randproc,
 html.navy img.randproc,
+html.tibet img.randproc,
 html.ayu img.randproc {
   content: url("../../assets/randproc_dark.webp");
 }
 
 html.coal img.chain,
 html.navy img.chain,
+html.tibet img.chain,
 html.ayu img.chain {
   content: url("../../assets/chain_dark.webp");
 }
 
 html.coal img.conditional,
 html.navy img.conditional,
+html.tibet img.conditional,
 html.ayu img.conditional {
   content: url("../../assets/conditional_dark.webp");
 }
 
 html.coal img.jointbars,
 html.navy img.jointbars,
+html.tibet img.jointbars,
 html.ayu img.jointbars {
   content: url("../../assets/jointbars_dark.webp");
 }
 
 html.coal img.jointmatrix,
 html.navy img.jointmatrix,
+html.tibet img.jointmatrix,
 html.ayu img.jointmatrix {
   content: url("../../assets/jointmatrix_dark.webp");
 }
 
 html.coal img.jointmatrixmarginal,
 html.navy img.jointmatrixmarginal,
+html.tibet img.jointmatrixmarginal,
 html.ayu img.jointmatrixmarginal {
   content: url("../../assets/jointmatrixmarginal_dark.webp");
 }
 
 html.coal img.hand-flame,
 html.navy img.hand-flame,
+html.tibet img.hand-flame,
 html.ayu img.hand-flame {
   content: url("../../assets/hand-flame_dark.webp");
 }
 
 html.coal img.berouilli_logreg,
 html.navy img.berouilli_logreg,
+html.tibet img.berouilli_logreg,
 html.ayu img.berouilli_logreg {
   content: url("../../assets/bernoulli_logreg_dark.webp");
 }
 
 html.coal img.losscurve,
 html.navy img.losscurve,
+html.tibet img.losscurve,
 html.ayu img.losscurve {
   content: url("../../assets/losscurve_dark.webp");
 }
 
 html.coal img.neuron,
 html.navy img.neuron,
+html.tibet img.neuron,
 html.ayu img.neuron {
   content: url("../../assets/neuron_dark.webp");
 }
 
 html.coal img.multiclass_logisticregression,
 html.navy img.multiclass_logisticregression,
+html.tibet img.multiclass_logisticregression,
 html.ayu img.multiclass_logisticregression {
   content: url("../../assets/multiclass_logisticregression_dark.webp");
 }
 
 html.coal img.multiclass_logisticregression_circuit,
 html.navy img.multiclass_logisticregression_circuit,
+html.tibet img.multiclass_logisticregression_circuit,
 html.ayu img.multiclass_logisticregression_circuit {
   content: url("../../assets/multiclass_logisticregression_circuit_dark.webp");
 }
 
 html.coal img.ffn,
 html.navy img.ffn,
+html.tibet img.ffn,
 html.ayu img.ffn {
   content: url("../../assets/ffn_dark.webp");
 }
 
 html.coal img.transformer,
 html.navy img.transformer,
+html.tibet img.transformer,
 html.ayu img.transformer {
   content: url("../../assets/transformer_dark.webp");
 }
 
 html.coal img.cpugpu,
 html.navy img.cpugpu,
+html.tibet img.cpugpu,
 html.ayu img.cpugpu {
   content: url("../../assets/cpugpu_dark.svg");
 }
 
 html.coal img.sm90,
 html.navy img.sm90,
+html.tibet img.sm90,
 html.ayu img.sm90 {
   content: url("../../assets/sm90_dark.svg");
 }
 
 html.coal img.ffn_circuit,
 html.navy img.ffn_circuit,
+html.tibet img.ffn_circuit,
 html.ayu img.ffn_circuit {
   content: url("../../assets/ffn_circuit_dark.webp");
 }
 
 html.coal img.ffn_matmul,
 html.navy img.ffn_matmul,
+html.tibet img.ffn_matmul,
 html.ayu img.ffn_matmul {
   content: url("../../assets/ffn_matmul_dark.webp");
 }
 
 html.coal img.neuron_linreg,
 html.navy img.neuron_linreg,
+html.tibet img.neuron_linreg,
 html.ayu img.neuron_linreg {
   content: url("../../assets/neuron_linreg_dark.webp");
 }
@@ -2356,54 +2394,63 @@ html.ayu img.neuron_linreg {
 
 html.coal img.vocabindexmap,
 html.navy img.vocabindexmap,
+html.tibet img.vocabindexmap,
 html.ayu img.vocabindexmap {
   content: url("../../assets/vocabindexmap_dark.webp");
 }
 
 html.coal img.onehot,
 html.navy img.onehot,
+html.tibet img.onehot,
 html.ayu img.onehot {
   content: url("../../assets/onehot_dark.webp");
 }
 
 html.coal img.discriminant_decisionbad,
 html.navy img.discriminant_decisionbad,
+html.tibet img.discriminant_decisionbad,
 html.ayu img.discriminant_decisionbad {
   content: url("../../assets/discriminant_decisionbad_dark.webp");
 }
 
 html.coal img.discriminant_decision,
 html.navy img.discriminant_decision,
+html.tibet img.discriminant_decision,
 html.ayu img.discriminant_decision {
   content: url("../../assets/discriminant_decision_dark.webp");
 }
 
 html.coal img.discriminant_weight_bad,
 html.navy img.discriminant_weight_bad,
+html.tibet img.discriminant_weight_bad,
 html.ayu img.discriminant_weight_bad {
   content: url("../../assets/discriminant_weight_bad_dark.webp");
 }
 
 html.coal img.discriminant_weight,
 html.navy img.discriminant_weight,
+html.tibet img.discriminant_weight,
 html.ayu img.discriminant_weight {
   content: url("../../assets/discriminant_weight_dark.webp");
 }
 
 html.coal img.lawcos_triangle,
 html.navy img.lawcos_triangle,
+html.tibet img.lawcos_triangle,
 html.ayu img.lawcos_triangle {
   content: url("../../assets/lawcos_triangle_dark.webp");
 }
 
 html.coal img.venn,
 html.navy img.venn,
+html.tibet img.venn,
 html.ayu img.venn {
   content: url("../../assets/venn_dark.webp");
 }
 
 html.coal img.venn_disjoint,
 html.navy img.venn_disjoint,
+html.tibet img.venn_disjoint,
 html.ayu img.venn_disjoint {
   content: url("../../assets/venn_disjoint_dark.webp");
 }
@@ -2427,6 +2474,7 @@ html.ayu img.venn_disjoint {
 
 html.coal,
 html.navy,
+html.tibet,
 html.ayu {
   --okabe-orange: #e69f00;
   --okabe-blue: #56b4e9;
@@ -2545,6 +2593,7 @@ html[data-colorkey="off"] {
 
 html.coal,
 html.navy,
+html.tibet,
 html.ayu {
   --mark-bad: #ff6b6b;
   --mark-good: #35c79a;
@@ -2588,7 +2637,7 @@ html.ayu {
   position: relative;
 }
 
-.content li > input[type="checkbox"][disabled]:first-child {
+.content li>input[type="checkbox"][disabled]:first-child {
   appearance: none;
   -webkit-appearance: none;
   display: grid;
@@ -2606,7 +2655,7 @@ html.ayu {
   cursor: default;
 }
 
-.content li > input[type="checkbox"][disabled]:first-child::before {
+.content li>input[type="checkbox"][disabled]:first-child::before {
   content: "?";
   color: var(--mark-pending);
   font-size: 0.8em;
@@ -2614,11 +2663,11 @@ html.ayu {
   line-height: 1;
 }
 
-.content li > input[type="checkbox"][disabled]:first-child:checked {
+.content li>input[type="checkbox"][disabled]:first-child:checked {
   border-color: var(--mark-good);
 }
 
-.content li > input[type="checkbox"][disabled]:first-child:checked::before {
+.content li>input[type="checkbox"][disabled]:first-child:checked::before {
   content: "\2713";
   color: var(--mark-good);
 }
@@ -2634,6 +2683,7 @@ html.ayu {
 
 html.coal,
 html.navy,
+html.tibet,
 html.ayu {
   --blockquote-question-color: #e0a458;
 }
@@ -2793,6 +2843,7 @@ a.url-mono code {
 /* Dark themes: dim the tints so they read as panels, not glare. */
 html.coal .definition,
 html.navy .definition,
+html.tibet .definition,
 html.ayu .definition {
   --snack-accent: #7fb3bf;
   --snack-title-bg: #22333a;
@@ -2801,6 +2852,7 @@ html.ayu .definition {
 
 html.coal .theorem,
 html.navy .theorem,
+html.tibet .theorem,
 html.ayu .theorem {
   --snack-accent: #e2707e;
   --snack-title-color: #f6d3d7;
@@ -2810,6 +2862,7 @@ html.ayu .theorem {
 
 html.coal .lemma,
 html.navy .lemma,
+html.tibet .lemma,
 html.ayu .lemma {
   --snack-accent: #e0975a;
   --snack-title-color: #f0d3b4;
@@ -2819,6 +2872,7 @@ html.ayu .lemma {
 
 html.coal .example,
 html.navy .example,
+html.tibet .example,
 html.ayu .example {
   --snack-accent: #d0a94e;
   --snack-title-color: #e8d9b0;
@@ -2828,6 +2882,7 @@ html.ayu .example {
 
 html.coal :is(.definition, .theorem, .lemma, .example)[data-title]::before,
 html.navy :is(.definition, .theorem, .lemma, .example)[data-title]::before,
+html.tibet :is(.definition, .theorem, .lemma, .example)[data-title]::before,
 html.ayu :is(.definition, .theorem, .lemma, .example)[data-title]::before {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
@@ -2879,6 +2934,7 @@ html.ayu :is(.definition, .theorem, .lemma, .example)[data-title]::before {
 
 html.coal .box-notes,
 html.navy .box-notes,
+html.tibet .box-notes,
 html.ayu .box-notes {
   border-top-color: rgba(255, 255, 255, 0.18);
 }
@@ -2987,6 +3043,7 @@ a.refine-dot:hover {
 
 html.coal :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box,
 html.navy :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box,
+html.tibet :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box,
 html.ayu :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box {
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -3101,6 +3158,7 @@ html.ayu :is(.definition, .theorem, .lemma, .example)>.refine-ladder-box {
 /* Dark themes: the black Wikipedia W would vanish — flip it to white. */
 html.coal .ref-item a[href*="wikipedia.org"]::before,
 html.navy .ref-item a[href*="wikipedia.org"]::before,
+html.tibet .ref-item a[href*="wikipedia.org"]::before,
 html.ayu .ref-item a[href*="wikipedia.org"]::before {
   filter: invert(1) brightness(1.7);
 }
@@ -3659,6 +3717,7 @@ html.ayu .ref-item a[href*="wikipedia.org"]::before {
 
 html.coal,
 html.navy,
+html.tibet,
 html.ayu {
   --play-blue: #56b4e9;
   --play-orange: #e69f00;
@@ -4045,6 +4104,7 @@ main a.play-card:hover {
 
 html.coal .dsx,
 html.navy .dsx,
+html.tibet .dsx,
 html.ayu .dsx {
   --dsx-x: #56b4e9;
   --dsx-y: #e69f00;
@@ -4565,6 +4625,7 @@ html.ayu .dsx {
     display: none;
   }
 }
+
 /* --------------------------------------------------------------------------
    g_θ pulled out of the Perceptron, and the loss of its w (Interactive
    Figure 1.3.3.1, src/book.md), built by src/assets/gdot/gdot-widget.js into
@@ -4604,6 +4665,7 @@ html.ayu .dsx {
 
 html.coal .gdot,
 html.navy .gdot,
+html.tibet .gdot,
 html.ayu .gdot {
   --gdot-x: #56b4e9;
   --gdot-w: #e4a0c8;
@@ -4656,14 +4718,15 @@ html.ayu .gdot {
 
 .gdot-note {
   grid-area: note;
-  position: relative; /* paints over the hover links that cross it */
+  position: relative;
+  /* paints over the hover links that cross it */
 }
 
-.gdot-note > :first-child {
+.gdot-note> :first-child {
   margin-top: 0;
 }
 
-.gdot-note > :last-child {
+.gdot-note> :last-child {
   margin-bottom: 0;
 }
 
@@ -4675,7 +4738,7 @@ html.ayu .gdot {
   grid-area: lplot;
 }
 
-.gdot-data > p {
+.gdot-data>p {
   margin: 0;
 }
 
@@ -4713,11 +4776,11 @@ html.ayu .gdot {
   min-width: 0;
 }
 
-.gdot-main > :not(.gdot-callout, .gdot-links) {
+.gdot-main> :not(.gdot-callout, .gdot-links) {
   position: relative;
 }
 
-.gdot-main > p:first-of-type .katex-display {
+.gdot-main>p:first-of-type .katex-display {
   margin: 0.4em 0 0;
 }
 
@@ -4811,7 +4874,8 @@ circle.gdot-link-out {
 
 .gdot-inside .katex-display {
   margin: 0.6em 0 0.5em;
-  overflow-x: auto; /* a very narrow phone scrolls the sums, not the page */
+  overflow-x: auto;
+  /* a very narrow phone scrolls the sums, not the page */
   overflow-y: hidden;
 }
 
@@ -4987,14 +5051,14 @@ circle.gdot-link-out {
 
   /* The normal equations' recipe works step three through to 𝓛 (about 31em
      wide in ℝ³), so its input plane takes a little less to stay beside it. */
-  .gdot-ne .gdot-inside > .dual-fit> :not(:first-child) {
+  .gdot-ne .gdot-inside>.dual-fit> :not(:first-child) {
     flex-basis: 12em;
   }
 
   /* Its rows' math, once the plots have wrapped under it, gives way to the
      panel's width rather than overhang it, and its lines scroll (as on a
      phone). */
-  .gdot-inside > .dual-fit> :first-child {
+  .gdot-inside>.dual-fit> :first-child {
     flex-shrink: 1;
     min-width: 0;
   }
@@ -5163,7 +5227,7 @@ circle.gdot-link-out {
     font-size: 0.72em;
   }
 
-  .gdot-main > p:first-of-type .katex-display {
+  .gdot-main>p:first-of-type .katex-display {
     font-size: 0.9em;
   }
 }
@@ -5326,7 +5390,7 @@ circle.gdot-link-out {
   margin-top: 0.6rem;
 }
 
-.gdot-ne-head > :not(.gdot-dimtoggle) {
+.gdot-ne-head> :not(.gdot-dimtoggle) {
   min-width: 0;
 }
 
@@ -5337,7 +5401,7 @@ circle.gdot-link-out {
 /* Its rows: the design recipe beside its plots, the input plane at the top
    (by 𝓛's definition), the sliders, and the bowl and the plot of ℝⁿ by step
    three; and the normal equations under it. */
-.gdot-ne .gdot-inside > .dual {
+.gdot-ne .gdot-inside>.dual {
   margin: 0.4rem 0 0;
   align-items: start;
   container-type: inline-size;
@@ -5348,11 +5412,11 @@ circle.gdot-link-out {
    recipe is set just small enough to fit rather than cut off, down to the
    phone's 0.72em, past which it scrolls. Set on the cell, which the script
    holds as wide as that line in em, so the two shrink together. */
-.gdot-ne .gdot-inside > .dual > :first-child {
+.gdot-ne .gdot-inside>.dual> :first-child {
   font-size: clamp(0.72em, 3.1cqi, 1em);
 }
 
-.gdot-ne .gdot-inside > .dual > :first-child .katex-display {
+.gdot-ne .gdot-inside>.dual> :first-child .katex-display {
   font-size: 1em;
 }
 
@@ -5372,7 +5436,7 @@ circle.gdot-link-out {
   align-items: flex-start;
 }
 
-.gdot-plots > .gdot-ne-pair {
+.gdot-plots>.gdot-ne-pair {
   align-self: stretch;
   display: flex;
   flex-wrap: wrap;
@@ -5380,12 +5444,12 @@ circle.gdot-link-out {
   gap: 0.8rem 1.6rem;
 }
 
-.gdot-ne-pair > .gdot-ne-plot {
+.gdot-ne-pair>.gdot-ne-plot {
   flex: 1 1 13em;
   max-width: 38rem;
 }
 
-.gdot-ne .gdot-plots > :is(.gdot-ne-xplot, .gdot-ctl) {
+.gdot-ne .gdot-plots> :is(.gdot-ne-xplot, .gdot-ctl) {
   width: min(100%, 12em);
 }
 
@@ -5393,11 +5457,11 @@ circle.gdot-link-out {
   margin: 0;
 }
 
-.gdot-ne-plot > .gdot-fig {
+.gdot-ne-plot>.gdot-fig {
   width: 100%;
 }
 
-.gdot-ne-plot > figcaption {
+.gdot-ne-plot>figcaption {
   margin-top: 0.2rem;
   text-align: center;
   font-family: KaTeX_Main, serif;
@@ -5455,7 +5519,7 @@ circle.gdot-link-out {
   border-radius: 4px 0 0 4px;
 }
 
-.gdot-dimtoggle button + button {
+.gdot-dimtoggle button+button {
   margin-left: -1px;
   border-radius: 0 4px 4px 0;
 }

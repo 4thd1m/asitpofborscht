@@ -1,0 +1,201 @@
+/* Tibet: an mdBook theme in the colors of the VS Code theme Blazing Red
+   (https://marketplace.visualstudio.com/items?itemName=xynny.blazing-red).
+   Comments name the VS Code color key or token scope a value comes from.
+
+   mdBook's theme list is fixed, so the rest of the wiring is by hand: the menu
+   entry in theme/index.hbs, and `tibet` next to `ayu` wherever the book
+   lists its dark themes (custom.css, lean.css, custom.js, giscus.js,
+   src/thesis.md, src/assets/*.html). What those shared dark rules set and this
+   file does not override (the figure swaps, the blue/green/purple color keys)
+   is meant to be the same as in the other dark themes. Must load after
+   custom.css and lean.css; see additional-css in book.toml. */
+
+html.tibet {
+  --bg: #380e10;                          /* editor.background */
+  --fg: #d4ac36;                          /* editor.foreground */
+
+  --sidebar-bg: #561518;                  /* activityBar.background */
+  --sidebar-fg: #ff9292;                  /* sideBar.foreground */
+  --sidebar-non-existant: #a55959;        /* editorSuggestWidget.border */
+  --sidebar-active: #ffffff;              /* list.activeSelectionForeground */
+  --sidebar-spacer: #945b5b;              /* sideBar.border */
+  --sidebar-header-border-color: #f78888; /* focusBorder */
+
+  --scrollbar: #945b5b;
+
+  --icons: #f78888;                       /* icon.foreground */
+  --icons-hover: #ffffff;
+
+  --links: #ff9292;                       /* editorLink.activeForeground */
+  --inline-code-color: #c9c9c9;           /* markup.inline.raw */
+
+  --theme-popup-bg: #561518;              /* menu.background */
+  --theme-popup-border: #945b5b;
+  --theme-hover: #823636;                 /* menu.selectionBackground */
+
+  --quote-bg: #4f0c0c;                    /* panel.background */
+  --quote-border: #945b5b;
+  --warning-border: #ff7d01;              /* constant */
+
+  --table-border-color: #6f1e1e;          /* tab.activeBackground */
+  --table-header-bg: #6f1e1e;
+  --table-alternate-bg: #450707;          /* editorSuggestWidget.background */
+
+  --searchbar-border-color: #945b5b;
+  --searchbar-bg: #4d2222;                /* listFilterWidget.background */
+  --searchbar-fg: #ffffff;
+  --searchbar-shadow-color: #f78888;
+  --searchresults-header-fg: #ff9292;
+  --searchresults-border-color: #945b5b;
+  --searchresults-li-bg: #450707;
+  --search-mark-bg: #ff9292;              /* editor.findMatchHighlightBackground */
+
+  --color-scheme: dark;
+
+  /* Approximately --icons, and white. */
+  --copy-button-filter: invert(68%) sepia(42%) saturate(1200%) hue-rotate(313deg) brightness(102%) contrast(94%);
+  --copy-button-filter-hover: invert(100%);
+
+  --footnote-highlight: #cf3131;          /* scrollbar.shadow */
+  --overlay-bg: rgba(46, 5, 5, 0.5);      /* peekViewTitle.background */
+
+  --blockquote-note-color: #3794ff;       /* textLink.foreground */
+  --blockquote-tip-color: #23d18b;        /* terminal.ansiBrightGreen */
+  --blockquote-important-color: #d670d6;  /* terminal.ansiBrightMagenta */
+  --blockquote-warning-color: #ff7d01;
+  --blockquote-caution-color: #f14c4c;    /* terminal.ansiBrightRed */
+  --blockquote-question-color: #cfab67;   /* entity.name.type */
+
+  /* The orange color key is nearly --fg, and the red one is dim on this
+     background, so both move to the theme's own orange and red. */
+  --okabe-orange: #ff7d01;
+  --okabe-red: #ff4319;                   /* keyword.operator */
+
+  /* Notebook cells */
+  --nb-prompt: #ff9292;
+  --nb-in-bg: #2e0505;                    /* peekViewTitle.background */
+  --nb-in-border: #945b5b;
+  --nb-out-color: #cfab67;
+  --nb-error-bg: #5a0000;                 /* editorMarkerNavigation.background */
+  --nb-error-color: #ff9292;
+  --nb-stderr-bg: #510e0e;                /* merge.commonHeaderBackground */
+  --nb-hl-bg: rgba(212, 172, 54, 0.2);
+}
+
+/* The droplet still has to switch the two keys above off: the rule for it in
+   custom.css ties with the block above and comes earlier. */
+html.tibet[data-colorkey="off"] {
+  --okabe-orange: inherit;
+  --okabe-red: inherit;
+}
+
+/* markup.heading */
+html.tibet main :is(h1, h2, h3, h4, h5, h6),
+html.tibet main :is(h1, h2, h3, h4, h5, h6) > a.header:is(:link, :visited) {
+  color: #ef6161;
+}
+
+/* A sidenote hung off a heading is still body text. */
+html.tibet main :is(h1, h2, h3, h4, h5, h6) .sidenote {
+  color: var(--fg);
+}
+
+/* Definition, theorem, lemma and example boxes: the shared dark tints are
+   either blue-gray or too close to the page, so step them through the reds. */
+html.tibet .definition {
+  --snack-accent: #ff9292;
+  --snack-title-bg: #6f1e1e;
+  --snack-body-bg: #4a1517;
+}
+
+html.tibet .theorem {
+  --snack-accent: #e02533;                /* variable */
+  --snack-title-bg: #733636;              /* merge.currentHeaderBackground */
+  --snack-body-bg: #4b2828;               /* merge.incomingContentBackground */
+}
+
+html.tibet .lemma {
+  --snack-accent: #ff7d01;
+  --snack-title-bg: #64300f;
+  --snack-body-bg: #46200e;
+}
+
+html.tibet .example {
+  --snack-accent: #d9a200;                /* keyword */
+  --snack-title-bg: #5c4212;
+  --snack-body-bg: #412a10;
+}
+
+/* Python cells. Brackets keep the shared VS Code pair colors, which Blazing Red
+   does not override either. */
+html.tibet .nb-in-code {
+  --nb-c-fg: #d4ac36;
+  --nb-c-kw: #d9a200;                     /* storage */
+  --nb-c-ctrl: #d9a200;                   /* keyword.control */
+  --nb-c-fn: #ef6161;                     /* entity.name.function */
+  --nb-c-var: #e02533;                    /* variable */
+  --nb-c-type: #cfab67;                   /* entity.name.type */
+  --nb-c-str: #c9c9c9;                    /* string */
+  --nb-c-num: #ff7d01;                    /* constant.numeric */
+  --nb-c-com: #9f8670;                    /* comment */
+}
+
+/* highlight.js. mdBook gives a theme it does not know its light stylesheet, so
+   every class that one colors is set again here. :where() keeps these at that
+   stylesheet's specificity, below the notebook cells' own rules. */
+:where(html.tibet) .hljs {
+  background: #2e0505;
+  color: #d4ac36;
+}
+
+:where(html.tibet) :is(.hljs-comment, .hljs-quote) {
+  color: #9f8670;
+  font-style: italic;
+}
+
+:where(html.tibet) :is(.hljs-variable, .hljs-template-variable, .hljs-tag, .hljs-name, .hljs-regexp, .hljs-link) {
+  color: #e02533;
+}
+
+:where(html.tibet) :is(.hljs-number, .hljs-literal, .hljs-params, .hljs-attribute, .hljs-attr, .hljs-selector-class) {
+  color: #ff7d01;
+}
+
+:where(html.tibet) :is(.hljs-built_in, .hljs-builtin-name, .hljs-symbol) {
+  color: #ff4319;                         /* support.function */
+}
+
+:where(html.tibet) :is(.hljs-type, .hljs-meta) {
+  color: #cfab67;
+}
+
+:where(html.tibet) :is(.hljs-string, .hljs-bullet) {
+  color: #c9c9c9;
+}
+
+:where(html.tibet) :is(.hljs-title, .hljs-section, .hljs-selector-id) {
+  color: #ef6161;
+}
+
+:where(html.tibet) :is(.hljs-keyword, .hljs-selector-tag) {
+  color: #d9a200;
+}
+
+:where(html.tibet) .hljs-addition {
+  color: #c9c9c9;                         /* markup.inserted.diff */
+  background-color: #d4ac3658;            /* diffEditor.insertedTextBackground */
+}
+
+:where(html.tibet) .hljs-deletion {
+  color: #ef6161;
+  background-color: #db000033;            /* diffEditor.removedTextBackground */
+}
+
+/* Lean */
+html.tibet pre.lean :is(.keyword, .built-in.delim) { color: #d9a200; }
+html.tibet pre.lean .const { color: #ef6161; }
+html.tibet pre.lean .var { color: #e02533; }
+html.tibet pre.lean .sort { color: #cfab67; }
+html.tibet pre.lean .literal.string { color: #c9c9c9; }
+html.tibet pre.lean .literal.number { color: #ff7d01; }
+html.tibet pre.lean :is(.comment, .doc-comment) { color: #9f8670; }

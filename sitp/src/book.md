@@ -131,9 +131,9 @@ Down the rabbit hole we go.<br>
     - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
   - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
     - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
-    - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
+    - [1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product)
     - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
-    - [1.3.4 Linear Algebra as Array Programming](#134-linear-algebra-as-array-programming)
+    - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
     - [1.3.5 Evaluation with Bias Variance Tradeoff]()
     - [1.3.6 History, Summary, and Further Reading]()
   - [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
@@ -1333,9 +1333,9 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 
 - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
   - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
-  - [1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming)
+  - [1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product)
   - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
-  - [1.3.4 Linear Algebra as Array Programming](#134-linear-algebra-as-array-programming)
+  - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
   - [1.3.5 Evaluation with Bias Variance Tradeoff](#135-evaluation-with-bias-variance-tradeoff)
   - [1.3.6 History, Summary, and Further Reading](#136-history-summary-and-further-reading)
 
@@ -1343,7 +1343,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 
 #### 1.3.1 Parameter Estimation of Software 2.0
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.2 $\rightarrow$](#132-analytic-geometry-as-array-programming)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.2 $\rightarrow$](#132-the-perceptrons-dot-product)</small>
 
 <div class="dropcap">
 
@@ -1392,7 +1392,7 @@ and is referred to as a **generative probabilistic model**<span class="defnote">
 
 In this chapter and the next, we implement the Perceptron model using all three different methods of classification
 to highlight their pros and cons.
-As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [§1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming).
+As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [§1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product).
 As discriminative probabilistic models, referred to by **logistic regression**<span class="defnote">**logistic regression**</span>, in [§1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models).
 As generative probabilistic models, referred to by **naive bayes**<span class="defnote">**naive bayes**</span>, in [§1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models).
 Before that, we introduce the definition of the Perceptron model along with the a general three step process for **differentiable programming**<span class="defnote">**differentiable programming**</span><span class="sidenote-number"></span><span class="sidenote">*See [(Plotkin 2018)](https://www.youtube.com/watch?v=xdINqzLNnwo) and [(Lecun 2018)](https://www.facebook.com/yann.lecun/posts/10155003011462143)*</span> of neural networks
@@ -1423,7 +1423,7 @@ This then begs the question:
 
 <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{d}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
 
-We answer that shortly in [§1.3.2 Analytic Geometry as Array Programming](#132-analytic-geometry-as-array-programming),
+We answer that shortly in [§1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product),
 expanding the use of the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`
 from programming with *stochasticity* to programming with *dimensionality* as well.
 For now, as a discriminant function, the Perceptron is a weighted sum of $x_{i}$'s and $w_{i}$'s,
@@ -1545,7 +1545,7 @@ namely that progress isn't made by implementing more and more lines of code, but
 finding better and better approximations of the function for the phenomena of intelligence.
 That is, artificial intelligence is closer to the aspiration of a science by requiring many **experiments**<span class="defnote">**experimental science**</span> and **theory**<span class="defnote">**theoretical science**</span> building.
 
-#### 1.3.2 Analytic Geometry as Array Programming
+#### 1.3.2 The Perceptron's Dot Product
 <small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-the-scoring-and-optimizing-of-software-20)</small>
 
 <div class="dropcap">
@@ -1805,7 +1805,7 @@ we are ready to *find* a good weight vector with steps two and three.
 
 #### 1.3.3 The Scoring and Optimizing of Software 2.0
 
-<small class="secnav">[$\leftarrow$ §1.3.2](#132-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-linear-algebra-as-array-programming)</small>
+<small class="secnav">[$\leftarrow$ §1.3.2](#132-the-perceptrons-dot-product) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-linear-algebra-and-analytic-geometry-as-array-programming)</small>
 
 <div class="dropcap">
 
@@ -2181,9 +2181,34 @@ $$
 
 <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!<br>The matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector.** <br style="clear: both;">
 
+Specifically, for our toy language model with a vocabulary of 2,
+evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{w}}:=(1,-1)^{\top}$, we have:
+
+$$
+\begin{aligned}
+\cin{\mathbf{X}}\cparam{\mathbf{w}}
+&= \cin{\begin{bmatrix}
+\rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(1)\top} \;\rule[0.5ex]{1em}{0.4pt} \\
+\rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(2)\top} \;\rule[0.5ex]{1em}{0.4pt}
+\end{bmatrix}}
+\cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}} \\
+&= \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}}
+\cparam{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \\
+&= \begin{bmatrix}
+\cparam{(1)}\cin{(1)} + \cparam{(-1)}\cin{(0)} \\
+\cparam{(1)}\cin{(0)} + \cparam{(-1)}\cin{(1)}
+\end{bmatrix} && \text{[by def]} \\
+&= \begin{bmatrix} 1 \\ -1 \end{bmatrix}
+\stackrel{\checkmark}{=} \cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}}
+= \cout{\mathbf{y}}
+\end{aligned}
+$$
+
+
+
 While we can indeed and need to commit the algebraic row-oriented perspective of matrix-vector multiplication to memory, we can also view and define the matrix-vector multiplication from the column-oriented geometric perspective, which provides a second perspective to Step Three of the Design Recipe in addition to the earlier plot in loss space.
 
-#### 1.3.4 Linear Algebra as Array Programming
+#### 1.3.4 Linear Algebra and Analytic Geometry as Array Programming
 
 <small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-evaluation-with-bias-variance-tradeoff)</small>
 
@@ -2261,6 +2286,32 @@ a one-hot input vector and a parameterized weight vector. That is, adding two on
 However, in the case of evaluating the matrix-vector product of the $n$ evaluations from the column-oriented perspective,
 adding the two of the column vectors *is* meaningful.
 
+Specifically, for our toy language model with a vocabulary of 2,
+evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{w}}:=(1,-1)^{\top}$, we have:
+
+$$
+\begin{aligned}
+\cin{\mathbf{X}}\cparam{\mathbf{w}}
+&= \cin{\begin{bmatrix}
+\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} \\
+\mathbf{x}_1 & \mathbf{x}_2 \\
+\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em}
+\end{bmatrix}}
+\cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}} \\
+&= \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}}
+\cparam{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \\
+&= \cparam{(1)}\cin{\begin{bmatrix} 1 \\ 0 \end{bmatrix}}
++ \cparam{(-1)}\cin{\begin{bmatrix} 0 \\ 1 \end{bmatrix}} && \text{[by def]} \\
+&= \begin{bmatrix} 1 \\ 0 \end{bmatrix}
++ \begin{bmatrix} 0 \\ -1 \end{bmatrix} && \text{[by scale]} \\
+&= \begin{bmatrix} 1 \\ -1 \end{bmatrix}
+\stackrel{\checkmark}{=} \cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}}
+= \cout{\mathbf{y}} && \text{[by add]}
+\end{aligned}
+$$
+
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The matrix-vector product is defined as the vector that is the linear combination of the matrice's column vectors with the scalar entries of the weight vector.** <br style="clear: both;">
+
 coordinate system is scaling basis vectors
 describing vectors numerically depends implicitly on the choice of basis vectors
 <span class="defnote">**basis**</span>**basis**
@@ -2299,10 +2350,7 @@ Returning to the original goal that is Step Three of the Design Recipe,
 when we *batch* the $n$ evaluations of our chosen loss function of mean squared error from Step Two composed of our chosen architecture of the Perceptron from Step One into a single matrix-vector multiplication,
 **minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space.
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space!** <br style="clear: both;">
-
-- analogize to programming with loops (iterating over coordinates i.e indices) vs more abstract iterators
-- derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **minimizing the per-example loss is *equivalent* to minimizing the *distance* between $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space!** <br style="clear: both;">
 
 <div class="full-bleed">
 <div class="gdot gdot-ne" data-dim="3">
@@ -2405,7 +2453,22 @@ $$
 </div>
 <script type="module" src="assets/gdot/normal-widget.js"></script>
 
+linalg
+- subspace of R^n without generic vector space?
+- column space: set of all linear combinations of a matrice's column vectors
+- null space: set of vectors
+
+- norms (via inner product)
+- orthogonal
+- projection
+- derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
+
+
 **Deriving Gaussian Elimination**
+
+wed dec 30
+- derive row reduction
+- point to NLA in chapter 2.3 (LU, QR)
 
 <span class="defnote">**gaussian elimination**</span>**gaussian elimination**
 <span class="defnote">**row reduction**</span>**row reduction**
@@ -2434,7 +2497,7 @@ $$
 
 
 #### 1.3.5 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ §1.3.4](#134-linear-algebra-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.3.4](#134-linear-algebra-and-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-history-summary-and-further-reading)</small>
 
 
 #### 1.3.6 History, Summary, and Further Reading

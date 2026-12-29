@@ -65,7 +65,7 @@ Dark-mode images: an image output may carry a dark-styled variant as a MIME
 bundle under its `metadata["dark"]` (e.g. {"image/png": "<base64>"}). When
 present, both images are emitted and the theme-swap CSS (`.nb-img-light` /
 `.nb-img-dark` in custom.css) shows the light one by default and the dark one on
-the coal/navy/ayu themes. Outputs without a dark variant render a single image.
+the coal/navy/ayu/tibet themes. Outputs without a dark variant render a single image.
 Generate these variants with `preprocessors/retheme-figures.py` after executing
 a notebook (it makes both the light and dark PNGs transparent and themed).
 

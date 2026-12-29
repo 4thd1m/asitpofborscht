@@ -24,12 +24,13 @@
   :root[data-theme="coal"] { --fg: #98a3ad; --axis: #98a3ad; --grid: rgba(255,255,255,.08); --est: #56b4e9; }
   :root[data-theme="navy"] { --fg: #bcbdd0; --axis: #bcbdd0; --grid: rgba(255,255,255,.09); --est: #56b4e9; }
   :root[data-theme="ayu"]  { --fg: #c5c5c5; --axis: #c5c5c5; --grid: rgba(255,255,255,.09); --est: #56b4e9; }
-  /* mdbook sets `color-scheme: dark` on the page for coal/navy/ayu. When an
+  :root[data-theme="tibet"] { --fg: #d4ac36; --axis: #d4ac36; --grid: rgba(255,255,255,.09); --est: #56b4e9; }
+  /* mdbook sets `color-scheme: dark` on the page for the dark themes. When an
      iframe's color-scheme differs from its embedder's, the browser paints an
      opaque canvas (white) behind it no matter how transparent its background
      is, so the frame has to declare the same scheme as the theme it follows. */
   :root, :root[data-theme="light"], :root[data-theme="rust"] { color-scheme: light; }
-  :root[data-theme="coal"], :root[data-theme="navy"], :root[data-theme="ayu"] { color-scheme: dark; }
+  :root[data-theme="coal"], :root[data-theme="navy"], :root[data-theme="ayu"], :root[data-theme="tibet"] { color-scheme: dark; }
   html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
   body, svg text { color: var(--fg); font-family: "New Computer Modern", "CMU Serif", "Latin Modern Roman", "Times New Roman", serif; }
   svg { display: block; width: 100%; height: auto; cursor: pointer; user-select: none; -webkit-user-select: none; }
@@ -71,7 +72,7 @@
   // Read the parent's theme class when same-origin; otherwise use the theme the
   // book posts in (theme/js/custom.js); standalone, follow the OS (dark -> ayu,
   // the book's preferred_dark_theme).
-  const THEMES = ["light", "rust", "coal", "navy", "ayu"];
+  const THEMES = ["light", "rust", "coal", "navy", "ayu", "tibet"];
   let posted = null;
   const applyTheme = () => {
     let theme = null;

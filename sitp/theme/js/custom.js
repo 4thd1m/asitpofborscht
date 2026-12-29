@@ -2200,7 +2200,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // where the iframe is treated as cross-origin (file:// builds, some hosts), so
 // the current mdbook theme is also posted to them: on load, on every switch.
 (function () {
-  var THEMES = ["light", "rust", "coal", "navy", "ayu"];
+  var THEMES = ["light", "rust", "coal", "navy", "ayu", "tibet"];
   var html = document.documentElement;
   function current() {
     for (var i = 0; i < THEMES.length; i++) if (html.classList.contains(THEMES[i])) return THEMES[i];

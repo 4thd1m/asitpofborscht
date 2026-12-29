@@ -187,10 +187,10 @@
   }
 
   // giscus's `light` for mdBook's light and rust, and `transparent_dark` for
-  // the three dark themes, so the page's own background shows through.
+  // the dark themes, so the page's own background shows through.
   function theme() {
     var cl = document.documentElement.classList;
-    return cl.contains("coal") || cl.contains("navy") || cl.contains("ayu") ? "transparent_dark" : "light";
+    return cl.contains("coal") || cl.contains("navy") || cl.contains("ayu") || cl.contains("tibet") ? "transparent_dark" : "light";
   }
 
   // A heading's words without any sidenote hung off it.
