@@ -1694,7 +1694,7 @@ X_BV = F.one_hot(X)
 
 Because of the inherent difficulty to visualize vectors $\mathbf{x}$ that have support in high dimensional spaces $\R^d$ where $d$ is greater than 3, we will start with an example of vectors in $\R^2$.
 Let us consider a simplified language model setting where the goal is to perform binary classification
-with a [*context*]() or history of length 1 on a vocabulary of length 2 where $V:=[new, york]$.
+with a *context* or history of length 1 on a vocabulary of length 2 where $V:=[new, york]$.
 When we map our words $v \in V$ to their one-hot vector representations $\cin{\mathbf{x}} \in \reals^2$ with the earlier constructed hashmap `c2i`,
 the point $\cin{(1,0)^{\top}}$ for the word $\cin{\text{new}}$ is located on the $x_1$-axis and the point $\cin{(1,0)^{\top}}$ for the word $\cin{\text{york}}$ on the $x_2$-axis.
 This can be seen in Figure 1.1.3.2
@@ -1978,13 +1978,13 @@ $$
 <script type="module" src="assets/gdot/gdot-widget.js"></script>
 <small>Interactive Figure 1.3.3.1</small>
 
-<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
+> <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
 
 Moreover, the loss is minimized when the input's are successfully linearly separated.
 Said once again, we are able to find a suitable parameter based on visual inspection because the input space and parameter space are $\R^2$, but this becomes more difficult with $\R^3$, and intractable in higher dimensional spaces $\R^d$.
 For a systematic procedure, we will need to proceed to step three of the Design recipe.
 
-<img class="nabla" src="./assets/nabla.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The loss is minimized when the input's are succesffully linearly separated!** <br style="clear: both;">
+> <img class="nabla" src="./assets/nabla.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The loss is minimized when the input's are succesffully linearly separated!** <br style="clear: both;">
 
 While we could go right on ahead to step three,
 before that, let us understand *why* we specifically use the mean squared error to score the parameter $\mathbf{w}$.
@@ -2016,7 +2016,7 @@ $$
 \end{alignedat}
 $$
 
-<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **Modeling the Perceptron's noise as a random variable distributed according to a Gaussian is uniquely determined by the Central Limit Theorem!** <br style="clear: both;">
+> <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **Modeling the Perceptron's noise as a random variable distributed according to a Gaussian is uniquely determined by the Central Limit Theorem!** <br style="clear: both;">
 
 Then, the log likelihood is:
 
@@ -2033,7 +2033,7 @@ which turns out to be the mean squared errors.
 
 **todo sat dec 26: negative log likelihood?**
 
-<img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **The likelihood of the Perceptron with Gaussian-distributed noise *is* the mean squared error!** <br style="clear: both;">
+> <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **The likelihood of the Perceptron with Gaussian-distributed noise *is* the mean squared error!** <br style="clear: both;">
 
 Also notice how these algebraic derivations do not have a corresponding numerical computations.
 We *could* use a symbolic computation system to verify our derivation,
@@ -2144,7 +2144,7 @@ $$
 \end{array}
 $$
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Minimizing a Perceptron used as a discriminant function scored with the mean squared error is equivalent to solving a system of linear equations of $n$ equations and $d$ unknowns!** <br style="clear: both;">
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Minimizing a Perceptron used as a discriminant function scored with the mean squared error is equivalent to solving a system of linear equations of $n$ equations and $d$ unknowns!** <br style="clear: both;">
 
 Although the unknown that is solve for is often denoted as $x$,
 because the goal is function approximation of the Perceptron $g_{\theta}$
@@ -2179,7 +2179,7 @@ $$
 \end{aligned}
 $$
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!<br>The matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector.** <br style="clear: both;">
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!<br>The matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector.** <br style="clear: both;">
 
 Specifically, for our toy language model with a vocabulary of 2,
 evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{w}}:=(1,-1)^{\top}$, we have:
@@ -2276,7 +2276,7 @@ $$
 
 whose evaluations are denoted as $\cin{\mathbf{x^{(1)}}}+\cin{\mathbf{x^{(2)}}}$ and $\cparam{w_i}\cin{\mathbf{x^{(1)}}}$ respectively.
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A linear combination is defined as a sum of scalar multiples!<br>The matrix-vector product is defined as the linear combination of the matrice's column vectors with the scalar entries of the weight vector.** <br style="clear: both;">
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A linear combination is defined as a sum of scalar multiples!<br>The matrix-vector product is defined as the linear combination of the matrice's column vectors with the scalar entries of the weight vector.** <br style="clear: both;">
 
 Specifically, for our toy language model with a vocabulary of 2,
 evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{\hat{w}}}:=(1,-1)^{\top}$, we have:
@@ -2315,7 +2315,7 @@ we can say something interesting about the original system of linear equations
 that is Step 3 of the Design Recipe:
 There is a *solution* when $\cout{\mathbf{y}}$ is in the $\operatorname{span}(\cin{\mathbf{x}^{(i)}_1}, \cin{\mathbf{x}^{(i)}_2})$!
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is also equivalent to a matrix-vector multiplication under the column-oriented perspective!<br>Under this perspective, the system $\cin{\mathbf{X}}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$ has a solution when<br> $\cout{\mathbf{y}} \in \operatorname{span}(\cin{\mathbf{x}^{(i)}_1}, \cin{\mathbf{x}^{(i)}_2})$!** <br style="clear: both;">
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is also equivalent to a matrix-vector multiplication under the column-oriented perspective!<br>Under this perspective, the system $\cin{\mathbf{X}}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$ has a solution when<br> $\cout{\mathbf{y}} \in \operatorname{span}(\cin{\mathbf{x}^{(i)}_1}, \cin{\mathbf{x}^{(i)}_2})$!** <br style="clear: both;">
 
 <div class="full-bleed">
 <iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/k7RM-ot2NWY?si=nsAft2sM8h0ubkjA"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -2349,10 +2349,13 @@ $$
 $$
 
 Notice how with the column-oriented perspective of matrix-vector multiplication,
-there is one step of indirection in which we $\operatorname{scale}$ $\cin{\mathbf{X}}$'s column vector's $\cin{\mathbf{x}^{(i)}_1}$ and $\cin{\mathbf{x}^{(i)}_2}$ with the scalar entries of weight vector $\cparam{\mathbf{w}}$, but after evaluating their linear combination with $\operatorname{add}$, we find that the entries of the final output vector are the **equivalent** to the row-oriented matrix-vector product.
-If the column-oriented perspective of $\operatorname{matvec}$ produces the same vector as the row-oriented perspective — and even with an extra step of evaluation mind at that — what is the benefit of viewing the operation under such a light?
+there is one step of indirection in which we $\operatorname{scale}$ $\cin{\mathbf{X}}$'s column vector's $\cin{\mathbf{x}^{(i)}_1}$ and $\cin{\mathbf{x}^{(i)}_2}$ with the scalar entries of weight vector $\cparam{\mathbf{w}}$, but after evaluating their linear combination with $\operatorname{add}$, we find that the entries of the final output vector are *equivalent* to the row-oriented matrix-vector product.
+If the column-oriented perspective of $\operatorname{matvec}$ produces the same vector as the row-oriented perspective — and even with an extra step of evaluation mind at that — then
 
-The benefit is that we are invited to take a geometric perspective, which will add a third space we call the <span class="defnote">**observation space**</span>**observation space** in addition to our *output space* and *loss space*.
+**What is the benefit of viewing the operation under such a light?**<br>
+***The benefit is that we are invited to take on a more geometric perspective.***<br>
+
+Taking the geometric perspective adds a third space we call the <span class="defnote">**observation space**</span>**observation space** in addition to our *output space* and *loss space*.
 We do this by *expanding* the notion of <span class="defnote" data-refine="matrix">**matrix**</span><span class="mod">Matrix</span> to not only be viewed as a rank-2 array (i.e a <span class="mod">Tensor</span><sup>2</sup>), but also as a <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformation**
 which is a function that maps vectors from one <span class="defnote">**coordinate system**</span>**coordinate system** to another.
 
@@ -2375,35 +2378,35 @@ $$
 \end{alignedat}
 $$
 
-in which we then *partially apply* with the matrix $\cin{\mathbf{X}}\in\cin{\R^{n\times d}}$. Then, we are left with a function that maps a parameterized weight vector to a batched-output vector. That is, $f:\cparam{\R^d} \to \cout{\R^n}$
+in which we then *partially apply* with the matrix $\cin{\mathbf{X}}\in\cin{\R^{n\times d}}$. Then, we are left with a function that maps a parameterized weight vector to a batched-output vector — still via matrix-vector multiplication, simply with the matrix $\cin{\mathbf{X}}$ already applied. That is, we can view the matrix $\cin{\mathbf{X}}$ *as* a mapping $f:\cparam{\R^d} \to \cout{\R^n}$
 
 Pause for a moment to really internalize what just happened.
-
-What just happened was similar to viewing <span class="mod">Vector</span>
+Similar to viewing <span class="mod">Vector</span>
 in [§1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
 to not only from the data-oriented perspective as a rank-1 array (i.e a <span class="mod">Tensor</span><sup>1</sup>)
 but also the function-oriented perspective with the operation $\operatorname{index}$.
-
 Now, <span class="mod">Matrix</span>
 can also be viewed from the functional perspective with curried and partially applied $\operatorname{matvec}$! That is, the difference in the row-oriented and column-oriented perspective is also the same as the data-oriented an function-oriented ones!
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!** <br style="clear: both;">
+While the types for viewing a matrix *as* a function indeed type check, the key geometric idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations** is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
 
+- coordinate system is scaling basis vectors. describing vectors numerically depends implicitly on the choice of basis vectors
+- <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
+- <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
+
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A matrix defines a linear transformation<br>by specifying where standard basis vectors map *to*.** <br style="clear: both;">
 
 Intuitively, similar to how we view a mapping that passes the <span class="defnote">**vertical line test**</span>**vertical line test** as a valid function, we view any mapping that passes the <span class="defnote">**parallel-and-evenly-spaced grid test**</span>**parallel-and-evenly-spaced grid test** as a valid linear transformation.
 
- that moves a coordinate system while maintaining that the grid lines are **parallel** and **evenly spaced** — these linear transformations are *encoded* by specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!** <br style="clear: both;">
 
-coordinate system is scaling basis vectors
-describing vectors numerically depends implicitly on the choice of basis vectors
+<div class="full-bleed">
 
-- <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
-- <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
-<span class="defnote">**basis**</span>**basis**
+<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/kYB8IZa5AuE?si=y6hYygQsO7iZgSJl"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-then, matrix-vector multiplication is multiplying a vector (which describes scaling in the standard basis) by the new basis
+[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!** <br style="clear: both;">
+</div>
 
 Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
 which stands in contrast to the earlier defined dot product for $\R^d$,
@@ -2532,16 +2535,6 @@ linalg
 - orthogonal
 - projection
 - derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
-
-<div class="full-bleed">
-<div>
-
-<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/kYB8IZa5AuE?si=y6hYygQsO7iZgSJl"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-[Linear transformations and matrices | Chapter 3, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/kYB8IZa5AuE)
-
-</div>
-
 
 **Deriving Gaussian Elimination**
 
