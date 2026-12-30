@@ -410,7 +410,7 @@ Linear algebra and vector calculus come later!
 <img class="die_matrix_nabla" src="./assets/die_matrix_nabla.webp">
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A distribution is a <span class="mod">List</span> of numbers between zero and one *and* sum to one!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A distribution is a <span class="mod">List</span> of numbers between zero and one *and* sum to one!** <br style="clear: both;">
 
 However, rather than produce a distribution with two outcomes like a coin,
 six outcomes like a die, or fifty two outcomes like a deck of cards,
@@ -429,7 +429,7 @@ we'd like to emphasize that the conditional probability distribution is _the_ ce
 for the same reason that functions are central in mathematics and computer science, they both maps inputs to outputs.
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Conditional probability is a distribution<br> of the output random variable given the input random variable!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Conditional probability is a distribution<br> of the output random variable given the input random variable!** <br style="clear: both;">
 
 Returning to GPT-2, **language models**<span class="defnote" data-refine="language-models">**language models**</span> are *next-token predictors* modeled by conditional distributions.
 More accurately, each number in that list of probabilities
@@ -478,7 +478,7 @@ that sends states of indices to their probabilities, such that for all $n\in \N,
 and $\sum\limits_{n \in \N}=1$.
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Random variables are *not* explicitly coded!**<br>**Random variables being conditioned *on* are *no* longer random!**<br>**Random variables generalize deterministic variables!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Random variables are *not* explicitly coded!**<br>**Random variables being conditioned *on* are *no* longer random!**<br>**Random variables generalize deterministic variables!** <br style="clear: both;">
 
 In general, any list of values between 0-1 and normalizes to 1 is a valid distribution.
 These properties are referred to as *non-negativity* and *normalization* respectively.
@@ -552,7 +552,7 @@ The two notations and objects are equivalent!
 </div>
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Probability can be viewed as array programming!**<span class="sidenote-number"></span><span class="sidenote">*We will also come to understand how linear algebra can also be viewed as array programming (which is more obvious) but also that of vector and matrix calculus. All continuous mathematics is programmed using the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`*</span> <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Probability can be viewed as array programming!**<span class="sidenote-number"></span><span class="sidenote">*We will also come to understand how linear algebra can also be viewed as array programming (which is more obvious) but also that of vector and matrix calculus. All continuous mathematics is programmed using the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`*</span> <br style="clear: both;">
 
 
 <!-- Another important attribute is `borscht.Tensor.ndim`<span class="defnote">**`.ndim`**</span>, which is `len(borscht.Tensor.shape)` and reports the rank of an array. Since `probs.ndim` evaluates to 1, it has a rank of 1, or equivalently, is a vector.**row major (todo)**<span class="defnote">**row major (todo)**</span>
@@ -684,7 +684,7 @@ print(x)
 ```
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Probability with many random variables can be viewed as multidimensional array programming!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Probability with many random variables can be viewed as multidimensional array programming!** <br style="clear: both;">
 
 (todo, warning on dimension vs rank)
 
@@ -707,7 +707,7 @@ In Figure 1.1.2.3, the surface on the left and the matrix on the right represent
 
 <small>Figure I.2.3</small>
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In SITP, we will incrementally increase the expressivity of our next-token predictors or classifiers in order to model language more accurately. Throughout the book, we will maintain a visual language of color in addition to an algebraic one to indicate a consistent purpose or role regardless of what space an object is represented with. For instance, input sentences will be coded with <span class="okabe-blue">blue</span> whether they are strings <span class="okabe-blue">$x \in V$</span> indices <span class="okabe-blue">$i \in \N$</span> one hot vectors <span class="okabe-blue">$\mathbf{x} \in \R^{|V|}$</span>, or soon to be embeddings <span class="okabe-blue">$\mathbf{x} \in \R^{|E|}$</span>. Without loss of generality, the same holds for output tokens except coded with <span class="okabe-orange">orange</span>. More colors will also be introduced later on. This can be toggled at anytime by clicking the <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) --><path d="M192 496c97.2 0 176-78.8 176-176c0-74.1-102.3-230.6-150.9-300.7c-12.3-17.7-37.8-17.7-50.1 0C118.3 89.4 16 245.9 16 320c0 97.2 78.8 176 176 176zM112 320c0 44.2 35.8 80 80 80c8.8 0 16 7.2 16 16s-7.2 16-16 16c-61.9 0-112-50.1-112-112c0-8.8 7.2-16 16-16s16 7.2 16 16z"/></svg></span> located in the top left corner next to the theme picker.
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> In SITP, we will incrementally increase the expressivity of our next-token predictors or classifiers in order to model language more accurately. Throughout the book, we will maintain a visual language of color in addition to an algebraic one to indicate a consistent purpose or role regardless of what space an object is represented with. For instance, input sentences will be coded with <span class="okabe-blue">blue</span> whether they are strings <span class="okabe-blue">$x \in V$</span> indices <span class="okabe-blue">$i \in \N$</span> one hot vectors <span class="okabe-blue">$\mathbf{x} \in \R^{|V|}$</span>, or soon to be embeddings <span class="okabe-blue">$\mathbf{x} \in \R^{|E|}$</span>. Without loss of generality, the same holds for output tokens except coded with <span class="okabe-orange">orange</span>. More colors will also be introduced later on. This can be toggled at anytime by clicking the <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) --><path d="M192 496c97.2 0 176-78.8 176-176c0-74.1-102.3-230.6-150.9-300.7c-12.3-17.7-37.8-17.7-50.1 0C118.3 89.4 16 245.9 16 320c0 97.2 78.8 176 176 176zM112 320c0 44.2 35.8 80 80 80c8.8 0 16 7.2 16 16s-7.2 16-16 16c-61.9 0-112-50.1-112-112c0-8.8 7.2-16 16-16s16 7.2 16 16z"/></svg></span> located in the top left corner next to the theme picker.
 <br style="clear: both;">
 
 - modify left figure to highlight the 0.15 and 0.16s
@@ -899,7 +899,7 @@ Another useful method of statistical inference is *hypothesis testing*<span clas
 deciding whether observed data provide sufficient evidence to reject a null hypothesis.
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Software 1.0 makes *deductive* inferences,<br>software 2.0 makes *inductive* inferences!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Software 1.0 makes *deductive* inferences,<br>software 2.0 makes *inductive* inferences!** <br style="clear: both;">
 
 Estimation however is *the* primary statistical method of inference used in machine learning
 because we'd like to model complex phenomena that is intractable for software 1.0
@@ -961,7 +961,7 @@ Throughout the book, we will incrementally explore increasingly expressive langu
 that can do a better job at inferring $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})$ from data.
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Statistics *estimates* distributions,<br>probability *evaluates* them!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Statistics *estimates* distributions,<br>probability *evaluates* them!** <br style="clear: both;">
 
 Lastly, the availibility of said data determines the regime of statistical learning.
 That is, if sample data is available in the form of input-output pairs
@@ -1001,7 +1001,7 @@ since it is classifying the next most likely token $y \in \mathscr{Y}=V$ given a
 This stands in contrast to the case when the output that the estimated function is predicting is *quantitative*, which is known as **regression**<span class="defnote" data-refine="regression">**regression**</span>.
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Language modeling is self-supervised classification!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Language modeling is self-supervised classification!** <br style="clear: both;">
 
 Somewhat more confusingly, depending on the domain or context of statistical modeling,
 the terminology for inputs $x$ and outputs $y$ might be further refined.
@@ -1070,7 +1070,7 @@ While tractable in scenarios where the assumptions of the model held up (namely,
 it soon becomes intractable once such assumptions no longer hold. The clearest example is the unfair coin, die, or card, while the more practical extension of the theory outside of gambling is that of finding probabilities from populations of interest. i.e the probability of a certain cancer, salary, etc. The distribution of the English language's next word is absolutely not one with equally likely outcomes.<br><br>
 **So intuitively speaking, how would we go about finding<br>the distribution for any gambling device that was rigged?**
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Pause and think!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Pause and think!** <br style="clear: both;">
 
 The simple idea known as the **frequentist**<span class="defnote">**frequentist**</span> interpretation is to carry out the **experiment**<span class="defnote">**experiment**</span> a large number of times $n$,
 *counting* the number of **trials**<span class="defnote">**trials**</span> each outcome $x$ occurs.
@@ -1095,7 +1095,7 @@ All to say that probabilities can come from various places!
 <small>Interactive Figure 1.2.3</small>
 
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Probability is the ratio of trials that result in the outcome *to*<br> the number of trials carried out! (1.2.1.1)** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Probability is the ratio of trials that result in the outcome *to*<br> the number of trials carried out! (1.2.1.1)** <br style="clear: both;">
 
 Armed with the relative frequency estimate of a single random variable's distribution $p_X(x)$,
 let us now do the same for the random variable of interest to language modeling —
@@ -1143,7 +1143,7 @@ For instance, people are not **surprised**<span class="defnote">**surprised**</s
 However, when told that the weather has a high chance of a hurricane, people are surprised perhaps even shocked — this is because an outcome with a *traditionally* (or, **prior**<span class="defnote">**prior**</span><span class="sidenote-number"></span><span class="sidenote">*These prior probabilities come from a different place than empirical probabilities. We'll learn more about this soon.*</span>) low chance is occuring.
 Lots of information is shared when surprise happens!
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Information is inverse probability! (1.2.3.1)** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Information is inverse probability! (1.2.3.1)** <br style="clear: both;">
 
 Applying this notion of information as surprise to the phenomena of intelligence, we are inexorably drawn to the idea of **compression**.
 For example, consider reading any given textbook.
@@ -1200,7 +1200,7 @@ ASCII-encoding does *nothing* to take advantage of the *distribution* of charact
 **prefix code**<span class="defnote">**prefix code**</span>
 Intuitively speaking, **perfect compression**<span class="defnote">**perfect compression**</span> *should* look like **random noise**<span class="defnote">**random noise**</span>!
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Perfect compression *is* (equally likely) random noise!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Perfect compression *is* (equally likely) random noise!** <br style="clear: both;">
 
 Then, starting with the fact the distribution assigns an equally likely probability to each outcome
 in a sample space of $2^n$ possible encodings (by the step rule of counting) we can isolate and derive for the number of bits $n$:
@@ -1218,7 +1218,7 @@ We first introduced the notion of the *bit* as the discrete 1 or 0 we as program
 However, this derivation explains *why* the unit of information $h(x)$ is *in* **bits**<span class="defnote" data-refine="bit">**bit**</span>,
 which when defined as the inverse log probability, *can* be generalized as a continuous value rather than simply being a discrete 1 or 0!
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The logarithm of the probability *is* the *continuous number* of bits needed to encode an outcome! (1.2.3.2)** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The logarithm of the probability *is* the *continuous number* of bits needed to encode an outcome! (1.2.3.2)** <br style="clear: both;">
 
 Motivating the logarithm from perfect compression is visualized excellently in Video Figure 1.2.5
 
@@ -1252,7 +1252,7 @@ $$
 
 </div>
 
-<img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Entropy is the limit of compression!** <br style="clear: both;">
+> <img class="die" src="./assets/die.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Entropy is the limit of compression!** <br style="clear: both;">
 
 **perplexity**<span class="defnote">**perplexity**</span>
 
@@ -1423,7 +1423,7 @@ This is an example of using the perceptron as a *discriminative probabilistic mo
 which produces a real-valued scalar <span class="okabe-orange">$y$</span>.
 This then begs the question:
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{d}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{d}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
 
 We answer that shortly in [§1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries),
 expanding the use of the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`
