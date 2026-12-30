@@ -2162,6 +2162,13 @@ html.coal img.mat {
   content: url("../../assets/mat_dark.webp");
 }
 
+html.navy img.nabla,
+html.tibet img.nabla,
+html.ayu img.nabla,
+html.coal img.nabla {
+  content: url("../../assets/nabla_dark.webp");
+}
+
 html.navy img.borscht_mascot,
 html.tibet img.borscht_mascot,
 html.ayu img.borscht_mascot,
