@@ -1,9 +1,8 @@
 # asitpofborscht <img src="sitp/src/assets/borscht.webp" width="32">
 
-This repository hosts the https://sitp.ai textbook under [./sitp](./sitp) where you will train [`nanogpt`](https://github.com/karpathy/nanogpt)
-*using* the `borscht` teaching deep learning framework and then *implement* the framework itself.
+This repository hosts the https://sitp.ai textbook under [./sitp](./sitp) where you will train various models including [`nanogpt`](https://github.com/karpathy/nanogpt) (located under [`./models`](./models)) *using* the `borscht` teaching deep learning framework and then *implement* the framework itself (located under [`./borscht`](./borscht))
 
-While the SITP textbook spends a lot more time on intuition and motivation via visualizations, figures, and prose,
+<!-- While the SITP textbook spends a lot more time on intuition and motivation via visualizations, figures, and prose,
 you can get a condensed "just show me the code" version of the textbook by reading the [literary programmed](http://www.literateprogramming.com/)
 source below.
 
@@ -20,9 +19,11 @@ In which we learn the elements of differentiable neural-based programming of spe
 
 **Part II Age of Research (2012-2019). From Static to Dynamic Embeddings**<br>
 In which we rediscover the various inductive biases explored during the resurgence of neural networks following [(Krizhevsky et al., 2012)()](), and internalizing the Bitter Lesson [(Sutton 2019)](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)
-by seeing how truly *simple* the equations for model architectures of recurrence, convolution, and attention are.
+by seeing how truly *simple* the equations for model architectures of recurrence, convolution, and attention are. -->
+
+
 <!-- We implement the same character-level networks from `karpathy/makemore`, presented in the [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) course. -->
-- Model 5: Hello Recurrence (RNN)  [(Mikolov et al., 2010)]()
+<!-- - Model 5: Hello Recurrence (RNN)  [(Mikolov et al., 2010)]()
 - Model 6: Hello Long Short-Term Memory (LSTM) [(Graves et al., 2014)]()
 - Model 7: Hello Gated Recurrence (GRU) [(Cho 2014)]()
 - Model 8: Hello Convolution (CNN) [(van den Oord et al., 2016)]()
@@ -40,7 +41,7 @@ In which we rediscover the post-training during the age of scale following [(Hes
 ![](./sitp/src/assets/gpu_banner.webp)
 ## Deep Learning Framework
 Deep neural framework you both use and implement throughout the SITP textbook, located in [`./borscht`](./borscht):
-Ensure you have Python and Rust toolchains on your machine by running [`borscht/setup.sh`](./borscht/setup.sh) in your shell.
+Ensure you have Python and Rust toolchains on your machine by running [`borscht/setup.sh`](./borscht/setup.sh) in your shell. -->
 
 <!-- ```sh
 docker ps
@@ -49,7 +50,7 @@ cuda oxide doctor
 cuda oxide run
 ``` -->
 
-**Part I: From Arrays to NDArrays (`borscht.Tensor`)**<br>
+<!-- **Part I: From Arrays to NDArrays (`borscht.Tensor`)**<br>
 In which we transition from software 1.0 arrays to software 2.0 ndarrays.<br>
 Want to read the textbook? See SITP [Chapter 2. The Massively Parallel Tensor](https://sitp.ai/book.html#2-the-massively-parallel-multidimensional-tensor)
 - File 1. Hello borscht ([`__init__.py`](./borscht/python/borscht/__init__.py))
@@ -103,7 +104,7 @@ Want to read the textbook? See SITP [Chapter 5. The Speed of Light]()
 
 **Part V: Runtimes (`bllm`)**<br>
 - File ??. Hello Inference Engine
-- File ??. From `bllm` to [`vllm`](https://github.com/vllm-project/vllm)
+- File ??. From `bllm` to [`vllm`](https://github.com/vllm-project/vllm) -->
 
 
 <!-- After Model 12, you might be interested in the second and third research blog series From SITP to SOTA
