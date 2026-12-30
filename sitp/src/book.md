@@ -130,12 +130,13 @@ Down the rabbit hole we go.<br>
     - [1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20)
     - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
   - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
-    - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
-    - [1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product)
+    - [1.3.1 Parameter Estimation and Design Recipe of Software 2.0](#131-parameter-estimation-and-design-recipe-of-software-20)
+    - [1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary)
     - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
     - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
-    - [1.3.5 Evaluation with Bias Variance Tradeoff]()
-    - [1.3.6 History, Summary, and Further Reading]()
+    - [1.3.5 Deriving the Gaussian Elimination Algorithm](#135-deriving-the-gaussian-elimination-algorithm)
+    - [1.3.6 Evaluation with Bias Variance Tradeoff]()
+    - [1.3.7 History, Summary, and Further Reading]()
   - [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
     - [1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models)
     - [1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models)
@@ -1332,18 +1333,19 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 <div class="toc">
 
 - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
-  - [1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20)
-  - [1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product)
+  - [1.3.1 Parameter Estimation and Design Recipe of Software 2.0](#131-parameter-estimation-and-design-recipe-of-software-20)
+  - [1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary)
   - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
   - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
-  - [1.3.5 Evaluation with Bias Variance Tradeoff](#135-evaluation-with-bias-variance-tradeoff)
-  - [1.3.6 History, Summary, and Further Reading](#136-history-summary-and-further-reading)
+  - [1.3.5 Deriving the Gaussian Elimination Algorithm](#135-deriving-the-gaussian-elimination-algorithm)
+  - [1.3.6 Evaluation with Bias Variance Tradeoff](#136-evaluation-with-bias-variance-tradeoff)
+  - [1.3.7 History, Summary, and Further Reading](#137-history-summary-and-further-reading)
 
 </div>
 
-#### 1.3.1 Parameter Estimation of Software 2.0
+#### 1.3.1 Parameter Estimation and Design Recipe of Software 2.0
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.2 $\rightarrow$](#132-the-perceptrons-dot-product)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.2 $\rightarrow$](#132-the-perceptron-is-a-linear-decision-boundary)</small>
 
 <div class="dropcap">
 
@@ -1392,11 +1394,11 @@ and is referred to as a **generative probabilistic model**<span class="defnote">
 
 In this chapter and the next, we implement the Perceptron model using all three different methods of classification
 to highlight their pros and cons.
-As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [§1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product).
+As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [§1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary).
 As discriminative probabilistic models, referred to by **logistic regression**<span class="defnote">**logistic regression**</span>, in [§1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models).
 As generative probabilistic models, referred to by **naive bayes**<span class="defnote">**naive bayes**</span>, in [§1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models).
 Before that, we introduce the definition of the Perceptron model along with the a general three step process for **differentiable programming**<span class="defnote">**differentiable programming**</span><span class="sidenote-number"></span><span class="sidenote">*See [(Plotkin 2018)](https://www.youtube.com/watch?v=xdINqzLNnwo) and [(Lecun 2018)](https://www.facebook.com/yann.lecun/posts/10155003011462143)*</span> of neural networks
-here in [§1.3.1 Parameter Estimation of Software 2.0](#131-parameter-estimation-of-software-20).
+here in [§1.3.1 Parameter Estimation and Design Recipe of Software 2.0](#131-parameter-estimation-and-design-recipe-of-software-20).
 This process will be reused throughout our incremental complexification of model architecture from perceptrons all the way to transformers.
 
 Let us now introduce the biologically inspired artificial neuron more carefully. A circuit for the **perceptron** <span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [Stanford CS229: Machine Learning Lecture 3](https://www.youtube.com/watch?v=HZ4cvaztQEs&list=PLA89DCFA6ADACE599&index=3)*</span><span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free --><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [CMU 10-715 Machine Learning Lecture 2 Perceptron](https://www.youtube.com/watch?v=ekZ9MoOOiR4&list=PL4YhK0pT0ZhWBzSBkMGzpnPw6sf6Ma0IX&index=2)*</span> is illustrated in Figure 1.1.3.1. Now, *rather* than produce the <span class="okabe-orange">output $p(y|x^{(1)}, \dots, x^{(t)})$</span> with a stochastic matrix containing probabilities estimated by *counting relative frequencies* like the Ngram on the left, the perceptron produces it by passing the <span class="okabe-blue">input $\mathbf{x}$</span> into the <span class="okabe-green">sum $\sum$ and squashing functions $\sigma$</span> with the sum being configured — in this case weighted — with <span class="okabe-purple">parameters $w$ and $b$</span> that are *scored and optimized*.
@@ -1423,7 +1425,7 @@ This then begs the question:
 
 <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{d}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
 
-We answer that shortly in [§1.3.2 The Perceptron's Dot Product](#132-the-perceptrons-dot-product),
+We answer that shortly in [§1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary),
 expanding the use of the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`
 from programming with *stochasticity* to programming with *dimensionality* as well.
 For now, as a discriminant function, the Perceptron is a weighted sum of $x_{i}$'s and $w_{i}$'s,
@@ -1545,8 +1547,8 @@ namely that progress isn't made by implementing more and more lines of code, but
 finding better and better approximations of the function for the phenomena of intelligence.
 That is, artificial intelligence is closer to the aspiration of a science by requiring many **experiments**<span class="defnote">**experimental science**</span> and **theory**<span class="defnote">**theoretical science**</span> building.
 
-#### 1.3.2 The Perceptron's Dot Product
-<small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-the-scoring-and-optimizing-of-software-20)</small>
+#### 1.3.2 The Perceptron is a Linear Decision Boundary
+<small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-and-design-recipe-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-the-scoring-and-optimizing-of-software-20)</small>
 
 <div class="dropcap">
 
@@ -1805,7 +1807,7 @@ we are ready to *find* a good weight vector with steps two and three.
 
 #### 1.3.3 The Scoring and Optimizing of Software 2.0
 
-<small class="secnav">[$\leftarrow$ §1.3.2](#132-the-perceptrons-dot-product) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-linear-algebra-and-analytic-geometry-as-array-programming)</small>
+<small class="secnav">[$\leftarrow$ §1.3.2](#132-the-perceptron-is-a-linear-decision-boundary) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-linear-algebra-and-analytic-geometry-as-array-programming)</small>
 
 <div class="dropcap">
 
@@ -2210,7 +2212,7 @@ While we can indeed and need to commit the algebraic row-oriented perspective of
 
 #### 1.3.4 Linear Algebra and Analytic Geometry as Array Programming
 
-<small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-evaluation-with-bias-variance-tradeoff)</small>
+<small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-deriving-the-gaussian-elimination-algorithm)</small>
 
 <div class="dropcap">
 
@@ -2360,7 +2362,7 @@ We do this by *expanding* the notion of <span class="defnote" data-refine="matri
 which is a function that maps vectors from one <span class="defnote">**coordinate system**</span>**coordinate system** to another.
 
 Starting with the types, similarly to the parameterized model,
-we can curry the type of $\operatorname{matvec}$ into a higher order function:
+we can curry the type of $\operatorname{matvec}$ into a higher order function which we then partially apply with the matrix $\cin{\mathbf{X}}\in\cin{\R^{n\times d}}$:
 
 $$
 \begin{alignedat}{2}
@@ -2378,7 +2380,7 @@ $$
 \end{alignedat}
 $$
 
-in which we then *partially apply* with the matrix $\cin{\mathbf{X}}\in\cin{\R^{n\times d}}$. Then, we are left with a function that maps a parameterized weight vector to a batched-output vector — still via matrix-vector multiplication, simply with the matrix $\cin{\mathbf{X}}$ already applied. That is, we can view the matrix $\cin{\mathbf{X}}$ *as* a mapping $f:\cparam{\R^d} \to \cout{\R^n}$
+Then, we are left with a function that maps a parameterized weight vector to a batched-output vector — still via matrix-vector multiplication, simply with the matrix $\cin{\mathbf{X}}$ already applied. That is, we can view the matrix $\cin{\mathbf{X}}$ *as* a mapping $f:\cparam{\R^d} \to \cout{\R^n}$
 
 Pause for a moment to really internalize what just happened.
 Similar to viewing <span class="mod">Vector</span>
@@ -2388,13 +2390,14 @@ but also the function-oriented perspective with the operation $\operatorname{ind
 Now, <span class="mod">Matrix</span>
 can also be viewed from the functional perspective with curried and partially applied $\operatorname{matvec}$! That is, the difference in the row-oriented and column-oriented perspective is also the same as the data-oriented an function-oriented ones!
 
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A matrix defines a linear transformation<br>by specifying where standard basis vectors map *to*.** <br style="clear: both;">
+
 While the types for viewing a matrix *as* a function indeed type check, the key geometric idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations** is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
+For our toy language model, this means specifying where the basis vectors of *parameter space* $\cparam{\R^d}$ map to the *observation space* $\cout{\R^n}$
 
 - coordinate system is scaling basis vectors. describing vectors numerically depends implicitly on the choice of basis vectors
 - <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
 - <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
-
-> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A matrix defines a linear transformation<br>by specifying where standard basis vectors map *to*.** <br style="clear: both;">
 
 Intuitively, similar to how we view a mapping that passes the <span class="defnote">**vertical line test**</span>**vertical line test** as a valid function, we view any mapping that passes the <span class="defnote">**parallel-and-evenly-spaced grid test**</span>**parallel-and-evenly-spaced grid test** as a valid linear transformation.
 
@@ -2408,20 +2411,28 @@ Intuitively, similar to how we view a mapping that passes the <span class="defno
 
 </div>
 
-Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
+use $\R^2$ as an example for a consistent system of linear equation
+- subspace of R^n without generic vector space?
+- column space: set of all linear combinations of a matrice's column vectors
+- null space: set of vectors
+- split the interactive figure apart. display only the $R^2$ here
+- Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
 which stands in contrast to the earlier defined dot product for $\R^d$,
 recalling that $n$ is the number of examples in our dataset, and $d$ is the size of the vocabulary.
-
-Although all three operations are defined more generally for any vector with support in Euclidean space,
+- Although all three operations are defined more generally for any vector with support in Euclidean space,
 we emphasize that in the context of the Perceptron, we use the dot product to evaluate the similarity between
 a one-hot input vector and a parameterized weight vector. That is, adding two one-hot vectors was meaningless because they were localist representations that encoded the index of a word in d-dimensional space.
 However, in the case of evaluating the matrix-vector product of the $n$ evaluations from the column-oriented perspective,
 adding the two of the column vectors *is* meaningful.
-
-
-Returning to the original goal that is Step Three of the Design Recipe,
+- Returning to the original goal that is Step Three of the Design Recipe,
 when we *batch* the $n$ evaluations of our chosen loss function of mean squared error from Step Two composed of our chosen architecture of the Perceptron from Step One into a single matrix-vector multiplication,
 **minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space.
+
+use $\R^3$ as an example for a inconsistent system of linear equation
+- norms (via inner product)
+- orthogonal
+- projection
+- derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
 
 <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **minimizing the per-example loss is *equivalent* to minimizing the *distance* between $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space!** <br style="clear: both;">
 
@@ -2526,25 +2537,6 @@ $$
 </div>
 <script type="module" src="assets/gdot/normal-widget.js"></script>
 
-linalg
-- subspace of R^n without generic vector space?
-- column space: set of all linear combinations of a matrice's column vectors
-- null space: set of vectors
-
-- norms (via inner product)
-- orthogonal
-- projection
-- derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
-
-**Deriving Gaussian Elimination**
-
-wed dec 30
-- derive row reduction
-- point to NLA in chapter 2.3 (LU, QR)
-
-<span class="defnote">**gaussian elimination**</span>**gaussian elimination**
-<span class="defnote">**row reduction**</span>**row reduction**
-
 ---
 
 
@@ -2568,13 +2560,24 @@ $$
 
 
 
-#### 1.3.5 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ §1.3.4](#134-linear-algebra-and-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-history-summary-and-further-reading)</small>
+#### 1.3.5 Deriving the Gaussian Elimination Algorithm
+
+<small class="secnav">[$\leftarrow$ §1.3.4](#134-linear-algebra-and-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-evaluation-with-bias-variance-tradeoff)</small>
+
+wed dec 30
+- derive row reduction
+- point to NLA in chapter 2.3 (LU, QR)
+
+<span class="defnote">**gaussian elimination**</span>**gaussian elimination**
+<span class="defnote">**row reduction**</span>**row reduction**
+
+#### 1.3.6 Evaluation with Bias Variance Tradeoff
+<small class="secnav">[$\leftarrow$ §1.3.5](#135-deriving-the-gaussian-elimination-algorithm) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
 
 
-#### 1.3.6 History, Summary, and Further Reading
+#### 1.3.7 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ §1.3.5](#135-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
+<small class="secnav">[$\leftarrow$ §1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
 For more on the **discriminative perceptron** corresponding to **single layer networks**,
 see [Elements of Statistical Learning (Hastie et al. 2009)](https://hastie.su.domains/ElemStatLearn/) Chapter 3. Linear Methods for Regression, [Deep Learning (Goodfellow et al. 2016)]() Chapter 5. Machine Learning Basics, and [Deep Learning (Bishop 2023)]() Chapter 4. Single Layer Networks: Regression. For more of a reference-type of reading, see [Probabilistic Machine Learning (Murphy 2022)](https://probml.github.io/pml-book/book1.html) Chapter 11. Linear Regression, and [Mathematics for Machine Learning (Deisenroth et al., 2020)]() Chapter 9. Linear Regression.
