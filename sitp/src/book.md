@@ -2197,7 +2197,7 @@ $$
 &= \begin{bmatrix}
 \cparam{(1)}\cin{(1)} + \cparam{(-1)}\cin{(0)} \\
 \cparam{(1)}\cin{(0)} + \cparam{(-1)}\cin{(1)}
-\end{bmatrix} && \text{[by def]} \\
+\end{bmatrix} && \text{[by matvec]} \\
 &= \begin{bmatrix} 1 \\ -1 \end{bmatrix}
 \stackrel{\checkmark}{=} \cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}}
 = \cout{\mathbf{y}}
@@ -2221,7 +2221,6 @@ Step <span class="okabe-red recipe-step">②</span> and Step <span class="okabe-
 *score* the parameters and optimize the score.
 Modeling the Perceptron with a Gaussian-distributed noise model means the *likelihood* of parameters is the *mean squared error*,
 and optimizing each evaluation of the overall dataset reduces to solving a *linear system of equations* which can also be viewed as a *matrix-vector multiplication*.
-We now *expand* the notion of <span class="mod">Matrix</span> or <span class="mod">Tensor</span><sup>2</sup> to not only be viewed as rank-2 list, but also as a <span class="defnote" data-refine="matrix">**matrix**</span>**linear transformation**.
 
 </div>
 
@@ -2252,7 +2251,7 @@ $$
 
 whose evaluation is denoted as $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ using two new vector operations of <span class="defnote">**vector addition**</span>**vector addition**
 and <span class="defnote">**scalar multiplication**</span>**scalar multiplication**,
-which are both evaluated entry-wise. That is,
+which are both defined and evaluated entry-wise. That is, a linear combination is a vector that is produced by the sum of scalar multiples where
 
 <div class="dual">
 
@@ -2275,7 +2274,56 @@ $$
 
 </div>
 
-whose evaluations are denoted as $\mathbf{x^{(1)}}+\mathbf{x^{(2)}}$ and $w_i\mathbf{x^{(1)}}$ respectively.
+whose evaluations are denoted as $\cin{\mathbf{x^{(1)}}}+\cin{\mathbf{x^{(2)}}}$ and $\cparam{w_i}\cin{\mathbf{x^{(1)}}}$ respectively.
+
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A linear combination is defined as a sum of scalar multiples!<br>The matrix-vector product is defined as the linear combination of the matrice's column vectors with the scalar entries of the weight vector.** <br style="clear: both;">
+
+Specifically, for our toy language model with a vocabulary of 2,
+evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{\hat{w}}}:=(1,-1)^{\top}$, we have:
+
+$$
+\begin{aligned}
+\cin{\mathbf{X}}\cparam{\mathbf{w}}
+&= \cin{\begin{bmatrix}
+\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} \\
+\mathbf{x}^{(i)}_1 & \mathbf{x}^{(i)}_2 \\
+\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em}
+\end{bmatrix}}
+\cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}} \\
+&= \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}}
+\cparam{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \\
+&= \cparam{(1)}\cin{\begin{bmatrix} 1 \\ 0 \end{bmatrix}}
++ \cparam{(-1)}\cin{\begin{bmatrix} 0 \\ 1 \end{bmatrix}} && \text{[by matvec]} \\
+&= \begin{bmatrix} 1 \\ 0 \end{bmatrix}
++ \begin{bmatrix} 0 \\ -1 \end{bmatrix} && \text{[by scale]} \\
+&= \begin{bmatrix} 1 \\ -1 \end{bmatrix}
+\stackrel{\checkmark}{=} \cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}}
+= \cout{\mathbf{y}} && \text{[by add]}
+\end{aligned}
+$$
+
+Because we have evaluated $\cin{\mathbf{X}}\cparam{\mathbf{w}}$
+with the hand-selected $\cparam{\mathbf{\hat{w}}}:=\cparam{[1,-1]}^{\top}$,
+under the column-oriented view, there indeed *exists* a linear combination of $\cin{\mathbf{X}}'s$ column vectors $=\cin{[1,0]}^{\top}$ and $=\cin{[0,1]}^{\top}$
+that produces the batched output target vector $\cout{\mathbf{y}}=\cout{[1,-1]}$,
+namely with $\cparam{\mathbf{w}}_0:=1$ and $\cparam{\mathbf{w}}_1:=-1$.
+In short, we say that $\cout{\mathbf{y}}$ is in the <span class="defnote">**span**</span> $\operatorname{span}(\cin{\mathbf{x}^{(i)}_1}, \cin{\mathbf{x}^{(i)}_2})$,
+where the $\operatorname{span}$ of a list of vectors is the set of all linear combinations.
+
+Notice now that with the column-oriented perspective of matrix-vector multiplication,
+we can say something interesting about the original system of linear equations
+that is Step 3 of the Design Recipe:
+There is a *solution* when $\cout{\mathbf{y}}$ is in the $\operatorname{span}(\cin{\mathbf{x}^{(i)}_1}, \cin{\mathbf{x}^{(i)}_2})$!
+
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is also equivalent to a matrix-vector multiplication under the column-oriented perspective!<br>Under this perspective, we have that the system $\cin{\mathbf{X}}\cparam{\mathbf{w}}=\cout{\mathbf{y}}$ has a solution when<br> $\cout{\mathbf{y}} \in \operatorname{span}(\cin{\mathbf{x}^{(i)}_1}, \cin{\mathbf{x}^{(i)}_2})$!** <br style="clear: both;">
+
+
+Notice how with the column-oriented perspective of matrix-vector multiplication,
+there is one step of indirection in which we $\operatorname{scale}$ $\cin{\mathbf{X}}$'s column vector's $\cin{\mathbf{x}^{(i)}_1}$ and $\cin{\mathbf{x}^{(i)}_2}$ with the scalar entries of weight vector $\cparam{\mathbf{w}}$, but after evaluating their linear combination with $\operatorname{add}$, we find that the entries of the final output vector are the **equivalent** to the row-oriented matrix-vector product.
+If the column-oriented perspective of $\operatorname{matvec}$ produces the same vector as the row-oriented perspective — with an extra step of evaluation mind us! — what is the benefit of viewing the operation under such a light?
+
+The benefit is that we are invited to take a geometric perspective, which will add a third space we call the <span class="defnote">**observation space**</span>**observation space** in addition to our *output space* and *loss space*.
+
 Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
 which stands in contrast to the earlier defined dot product for $\R^d$,
 recalling that $n$ is the number of examples in our dataset, and $d$ is the size of the vocabulary.
@@ -2286,41 +2334,26 @@ a one-hot input vector and a parameterized weight vector. That is, adding two on
 However, in the case of evaluating the matrix-vector product of the $n$ evaluations from the column-oriented perspective,
 adding the two of the column vectors *is* meaningful.
 
-Specifically, for our toy language model with a vocabulary of 2,
-evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{w}}:=(1,-1)^{\top}$, we have:
+<div class="full-bleed">
+<iframe height="500px" loading="lazy" src="https://www.youtube.com/embed/k7RM-ot2NWY?si=nsAft2sM8h0ubkjA"  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-$$
-\begin{aligned}
-\cin{\mathbf{X}}\cparam{\mathbf{w}}
-&= \cin{\begin{bmatrix}
-\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} \\
-\mathbf{x}_1 & \mathbf{x}_2 \\
-\rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em}
-\end{bmatrix}}
-\cparam{\begin{bmatrix} w_1 \\ w_2 \end{bmatrix}} \\
-&= \cin{\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}}
-\cparam{\begin{bmatrix} 1 \\ -1 \end{bmatrix}} \\
-&= \cparam{(1)}\cin{\begin{bmatrix} 1 \\ 0 \end{bmatrix}}
-+ \cparam{(-1)}\cin{\begin{bmatrix} 0 \\ 1 \end{bmatrix}} && \text{[by def]} \\
-&= \begin{bmatrix} 1 \\ 0 \end{bmatrix}
-+ \begin{bmatrix} 0 \\ -1 \end{bmatrix} && \text{[by scale]} \\
-&= \begin{bmatrix} 1 \\ -1 \end{bmatrix}
-\stackrel{\checkmark}{=} \cout{\begin{bmatrix} y^{(1)} \\ y^{(2)} \end{bmatrix}}
-= \cout{\mathbf{y}} && \text{[by add]}
-\end{aligned}
-$$
+[Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra (3Blue1Brown 2016)](https://youtu.be/k7RM-ot2NWY)
 
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The matrix-vector product is defined as the vector that is the linear combination of the matrice's column vectors with the scalar entries of the weight vector.** <br style="clear: both;">
+</div>
+
+
+
+
+We now *expand* the notion of <span class="mod">Matrix</span> or <span class="mod">Tensor</span><sup>2</sup> to not only be viewed as rank-2 list, but also as a <span class="defnote" data-refine="matrix">**matrix**</span>**linear transformation**, a function that moves a coordinate system while maintaining that the grid lines are **parallel** and **evenly spaced** — these linear transformations are *encoded* by specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
+
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!** <br style="clear: both;">
 
 coordinate system is scaling basis vectors
 describing vectors numerically depends implicitly on the choice of basis vectors
-<span class="defnote">**basis**</span>**basis**
 
 <span class="defnote">**span**</span>**span** is the set of all linear combinations
 <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
 <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
-
-<span class="defnote">**linear transformation**</span>**linear transformation** is function where grid lines are parallel and evenly spaced (visual test) encoded by where the *basis* vectors map *to*.
 
 then, matrix-vector multiplication is multiplying a vector (which describes scaling in the standard basis) by the new basis
 
