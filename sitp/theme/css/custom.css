@@ -591,8 +591,8 @@ img.icon {
 /* --------------------------------------------------------------------------
    Jupyter notebook cells, emitted by preprocessors/mdbook-nb from committed,
    already-executed .ipynb files. Static In[]/Out[] blocks in the style of ISL:
-   steel-blue prompts hanging in the left gutter, a cream input box (syntax
-   highlighting still comes from mdBook's highlighter), warm-brown text output,
+   steel-blue prompts hanging in the left gutter, a borderless input box that
+   matches the plain fenced code blocks, warm-brown text output,
    and a pink box for tracebacks.
    -------------------------------------------------------------------------- */
 :root {
@@ -720,12 +720,6 @@ html.ayu {
    one mdBook emits for runnable Rust. */
 .code-file+pre {
   margin-top: 0;
-}
-
-.nb-in-code pre {
-  background: var(--nb-in-bg);
-  border: 1px solid var(--nb-in-border);
-  border-radius: 4px;
 }
 
 .nb-in-code pre>code {
