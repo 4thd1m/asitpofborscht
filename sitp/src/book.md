@@ -125,16 +125,16 @@ Down the rabbit hole we go.<br>
     - [1.1.4 The Inference of Conditional with Chain Rule and Independance](#114-the-inference-of-conditional-with-chain-rule-and-independance)
     - [1.1.5 History, Summary, and Further Reading](#115-history-summary-and-further-reading)
   - [1.2 Next Token Prediction is Classification and Compression](#12-next-token-prediction-is-classification-and-compression)
-    - [1.2.1 The Estimation of Software 2.0](#121-the-estimation-of-software-20)
+    - [1.2.1 The Estimation of Software 2.0 with Stochastic Matrices](#121-the-estimation-of-software-20-with-stochastic-matrices)
     - [1.2.2 Estimating the Counts of Markov Biased Conditionals](#122-estimating-the-counts-of-markov-biased-conditionals)
-    - [1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20)
+    - [1.2.3 The Scoring of Software 2.0 with Entropy](#123-the-scoring-of-software-20-with-entropy)
     - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
   - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
     - [1.3.1 Parameter Estimation and Design Recipe of Software 2.0](#131-parameter-estimation-and-design-recipe-of-software-20)
-    - [1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary)
-    - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
+    - [1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries)
+    - [1.3.3 The Scoring of Software 2.0 with Least Squares](#133-the-scoring-of-software-20-with-least-squares)
     - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
-    - [1.3.5 Deriving the Gaussian Elimination Algorithm](#135-deriving-the-gaussian-elimination-algorithm)
+    - [1.3.5 The Optimization of Software 2.0 with Gaussian Elimination](#135-the-optimization-of-software-20-with-gaussian-elimination)
     - [1.3.6 Evaluation with Bias Variance Tradeoff]()
     - [1.3.7 History, Summary, and Further Reading]()
   - [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
@@ -845,14 +845,14 @@ understand how intelligence is both prediction and compression using two sides o
 <div class="toc">
 
 - [1.2 Next Token Prediction is Classification and Compression](#12-next-token-prediction-is-classification-and-compression)
-  - [1.2.1 The Estimation of Software 2.0](#121-the-estimation-of-software-20)
+  - [1.2.1 The Estimation of Software 2.0 with Stochastic Matrices](#121-the-estimation-of-software-20-with-stochastic-matrices)
   - [1.2.2 Estimating the Counts of Markov Biased Conditionals](#122-estimating-the-counts-of-markov-biased-conditionals)
-  - [1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20)
+  - [1.2.3 The Scoring of Software 2.0 with Entropy](#123-the-scoring-of-software-20-with-entropy)
   - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
 
 </div>
 
-#### 1.2.1 The Estimation of Software 2.0
+#### 1.2.1 The Estimation of Software 2.0 with Stochastic Matrices
 <small class="secnav"><span></span> [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.2 $\rightarrow$](#122-estimating-the-counts-of-markov-biased-conditionals)</small>
 
 <div class="dropcap">
@@ -1050,7 +1050,7 @@ Stated once more, the trillion dollar question is the following:<br>
 **how do we go about estimating the conditional distribution $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})$?**.
 
 #### 1.2.2 Estimating the Counts of Markov Biased Conditionals
-<small class="secnav">[$\leftarrow$ §1.2.1](#121-the-estimation-of-software-20) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.3 $\rightarrow$](#123-the-scoring-of-software-20)</small>
+<small class="secnav">[$\leftarrow$ §1.2.1](#121-the-estimation-of-software-20-with-stochastic-matrices) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.3 $\rightarrow$](#123-the-scoring-of-software-20-with-entropy)</small>
 
 <div class="dropcap">
 
@@ -1127,7 +1127,7 @@ $$
 
 </div>
 
-#### 1.2.3 The Scoring of Software 2.0
+#### 1.2.3 The Scoring of Software 2.0 with Entropy
 <small class="secnav">[$\leftarrow$ §1.2.2](#122-estimating-the-counts-of-markov-biased-conditionals) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.4 $\rightarrow$](#124-history-summary-and-further-reading)</small>
 
 <div class="dropcap">
@@ -1291,7 +1291,7 @@ Now we know precisely what we mean by "better" — **minimizing surprise, which 
 
 #### 1.2.4 History, Summary, and Further Reading
 
-<small class="secnav">[$\leftarrow$ §1.2.3](#123-the-scoring-of-software-20) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
+<small class="secnav">[$\leftarrow$ §1.2.3](#123-the-scoring-of-software-20-with-entropy) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
 
 In summary,
 
@@ -1334,10 +1334,10 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 
 - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
   - [1.3.1 Parameter Estimation and Design Recipe of Software 2.0](#131-parameter-estimation-and-design-recipe-of-software-20)
-  - [1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary)
-  - [1.3.3 The Scoring and Optimizing of Software 2.0](#133-the-scoring-and-optimizing-of-software-20)
+  - [1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries)
+  - [1.3.3 The Scoring of Software 2.0 with Least Squares](#133-the-scoring-of-software-20-with-least-squares)
   - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
-  - [1.3.5 Deriving the Gaussian Elimination Algorithm](#135-deriving-the-gaussian-elimination-algorithm)
+  - [1.3.5 The Optimization of Software 2.0 with Gaussian Elimination](#135-the-optimization-of-software-20-with-gaussian-elimination)
   - [1.3.6 Evaluation with Bias Variance Tradeoff](#136-evaluation-with-bias-variance-tradeoff)
   - [1.3.7 History, Summary, and Further Reading](#137-history-summary-and-further-reading)
 
@@ -1345,7 +1345,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
 
 #### 1.3.1 Parameter Estimation and Design Recipe of Software 2.0
 
-<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.2 $\rightarrow$](#132-the-perceptron-is-a-linear-decision-boundary)</small>
+<small class="secnav"><span></span> [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.2 $\rightarrow$](#132-the-parameterization-of-software-20-with-linear-decision-boundaries)</small>
 
 <div class="dropcap">
 
@@ -1394,7 +1394,7 @@ and is referred to as a **generative probabilistic model**<span class="defnote">
 
 In this chapter and the next, we implement the Perceptron model using all three different methods of classification
 to highlight their pros and cons.
-As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [§1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary).
+As discriminant functions, referred to by **linear regression**<span class="defnote">**linear regression**</span>, in [§1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries).
 As discriminative probabilistic models, referred to by **logistic regression**<span class="defnote">**logistic regression**</span>, in [§1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models).
 As generative probabilistic models, referred to by **naive bayes**<span class="defnote">**naive bayes**</span>, in [§1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models).
 Before that, we introduce the definition of the Perceptron model along with the a general three step process for **differentiable programming**<span class="defnote">**differentiable programming**</span><span class="sidenote-number"></span><span class="sidenote">*See [(Plotkin 2018)](https://www.youtube.com/watch?v=xdINqzLNnwo) and [(Lecun 2018)](https://www.facebook.com/yann.lecun/posts/10155003011462143)*</span> of neural networks
@@ -1425,7 +1425,7 @@ This then begs the question:
 
 <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{d}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
 
-We answer that shortly in [§1.3.2 The Perceptron is a Linear Decision Boundary](#132-the-perceptron-is-a-linear-decision-boundary),
+We answer that shortly in [§1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries),
 expanding the use of the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`
 from programming with *stochasticity* to programming with *dimensionality* as well.
 For now, as a discriminant function, the Perceptron is a weighted sum of $x_{i}$'s and $w_{i}$'s,
@@ -1517,7 +1517,7 @@ corresponding to the Python's class [`__init__`](https://docs.python.org/3/refer
 Because the model is characterized or determined by parameters $\theta$,
 such **parameters must be estimated**<span class="defnote">**parameter estimation**</span> from the dataset $d:=\{(\mathbf{x}^{(i)}, y^{(i)})\}_{i=1}^{n}$. The way this is achieved is to **score** the quality of parameters with a measure known as the **loss function**<span class="defnote">**loss function**</span>,
 and subsequently find the parameters that **optimize**<span class="defnote">**optimization**</span> such objective, a process denoted by $\argmin$.
-This is similar to [§1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), which scored the quality of the Ngram model based on how well it was able to compress via perplexity.
+This is similar to [§1.2.3 The Scoring of Software 2.0 with Entropy](#123-the-scoring-of-software-20-with-entropy), which scored the quality of the Ngram model based on how well it was able to compress via perplexity.
 So the problem of finding a *good* model reduces itself to finding a *good* set of parameters measured by the loss, which consists of general three step process which we call the **Design Recipe 2.0**<span class="defnote">**Design Recipe 2.0**</span><span class="sidenote-number"></span><span class="sidenote">*See the [original Software 1.0 Design Recipe](https://docs.racket-lang.org/htdf/index.html)*</span>
 which we turn to on each introduction of a new model architecture:
 
@@ -1547,8 +1547,8 @@ namely that progress isn't made by implementing more and more lines of code, but
 finding better and better approximations of the function for the phenomena of intelligence.
 That is, artificial intelligence is closer to the aspiration of a science by requiring many **experiments**<span class="defnote">**experimental science**</span> and **theory**<span class="defnote">**theoretical science**</span> building.
 
-#### 1.3.2 The Perceptron is a Linear Decision Boundary
-<small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-and-design-recipe-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-the-scoring-and-optimizing-of-software-20)</small>
+#### 1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries
+<small class="secnav">[$\leftarrow$ §1.3.1](#131-parameter-estimation-and-design-recipe-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.3 $\rightarrow$](#133-the-scoring-of-software-20-with-least-squares)</small>
 
 <div class="dropcap">
 
@@ -1805,9 +1805,9 @@ After generalizing discrete variables to random variables, the second core pilla
 Now that we understand the Step One <span class="okabe-red recipe-step">①</span> of the Design Recipe 2.0 that the Perceptron creates a discriminative function by constructing a decision boundary with the dot product between one hot input vectors and weight parameter vector,
 we are ready to *find* a good weight vector with steps two and three.
 
-#### 1.3.3 The Scoring and Optimizing of Software 2.0
+#### 1.3.3 The Scoring of Software 2.0 with Least Squares
 
-<small class="secnav">[$\leftarrow$ §1.3.2](#132-the-perceptron-is-a-linear-decision-boundary) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-linear-algebra-and-analytic-geometry-as-array-programming)</small>
+<small class="secnav">[$\leftarrow$ §1.3.2](#132-the-parameterization-of-software-20-with-linear-decision-boundaries) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.4 $\rightarrow$](#134-linear-algebra-and-analytic-geometry-as-array-programming)</small>
 
 <div class="dropcap">
 
@@ -1991,7 +1991,7 @@ For a systematic procedure, we will need to proceed to step three of the Design 
 While we could go right on ahead to step three,
 before that, let us understand *why* we specifically use the mean squared error to score the parameter $\mathbf{w}$.
 We will follow a derivation from a set of probabilistic *assumptions*.
-Recall the *scoring* of the Ngram model in [§1.2.3 The Scoring of Software 2.0](#123-the-scoring-of-software-20), namely, by it's ability to *minimize* the *perplexity*
+Recall the *scoring* of the Ngram model in [§1.2.3 The Scoring of Software 2.0 with Entropy](#123-the-scoring-of-software-20-with-entropy), namely, by it's ability to *minimize* the *perplexity*
 which was a function of *entropy* or the average *information*.
 To score the Perceptron as a discriminant function, we'd like to do something similar
 and score it by it's **likelihood**<span class="defnote">**likelihood**</span>
@@ -2212,7 +2212,7 @@ While we can indeed and need to commit the algebraic row-oriented perspective of
 
 #### 1.3.4 Linear Algebra and Analytic Geometry as Array Programming
 
-<small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-and-optimizing-of-software-20) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-deriving-the-gaussian-elimination-algorithm)</small>
+<small class="secnav">[$\leftarrow$ §1.3.3](#133-the-scoring-of-software-20-with-least-squares) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.5 $\rightarrow$](#135-the-optimization-of-software-20-with-gaussian-elimination)</small>
 
 <div class="dropcap">
 
@@ -2560,7 +2560,7 @@ $$
 
 
 
-#### 1.3.5 Deriving the Gaussian Elimination Algorithm
+#### 1.3.5 The Optimization of Software 2.0 with Gaussian Elimination
 
 <small class="secnav">[$\leftarrow$ §1.3.4](#134-linear-algebra-and-analytic-geometry-as-array-programming) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.6 $\rightarrow$](#136-evaluation-with-bias-variance-tradeoff)</small>
 
@@ -2572,7 +2572,7 @@ wed dec 30
 <span class="defnote">**row reduction**</span>**row reduction**
 
 #### 1.3.6 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ §1.3.5](#135-deriving-the-gaussian-elimination-algorithm) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.3.5](#135-the-optimization-of-software-20-with-gaussian-elimination) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
 
 
 #### 1.3.7 History, Summary, and Further Reading
