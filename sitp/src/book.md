@@ -329,6 +329,8 @@ Put shortly, software 2.0 is built by programming continuous mathematics on high
 | implementation | conditionals, functions with control flow of structured programming | optimizers | iterative solvers with approximation of differential calculus |
 | computation | asymptotics of serial processors | systems | speed of light acceleration with rooflines of parallel processors |
 
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
 <div class="order-unit" data-chapter="1" data-track="architecture"></div>
 
 ## 1. Sequence Learning with Single-Layer Networks
@@ -1594,7 +1596,7 @@ $$
 
 </div>
 
-We now *expand* the notion of <span class="mod">Vector</span><span class="defnote" data-refine="vector">**vector**</span> to not only be viewed *as* lists, but also *as* **points**, **coordinates** or **arrows** in some **space**.
+We now *expand* the notion of <span class="mod">Vector</span><span class="defnote" data-refine="vector">**vector**</span> to not only be viewed *as* lists, but also *as* **points**, **coordinates** or **arrows** in some **space**<span class="sidenote-number"></span><span class="sidenote">*Following Descartes La Géométrie (1637) and Fermat's Ad locos planos et solidos isagoge (1637) in which they unified  algebra and geometry by viewing points and curves as coordinates and equations, and vice versa.*</span>.
 Intuitively, the spaces that humans can *see* are one dimensional **lines**<span class="defnote">**line**</span> $\R$,
 two dimensional **planes**<span class="defnote">**plane**</span> $\R^2$, and three dimensional **space**<span class="defnote">**space**</span> $\R^3$. When we use vectors with support in $\R^d$, we can revert back to viewing them as lists, with the awareness that it represents some high dimensional "space".
 Note how Figure 1.3.2 contrasts with that of Figure 1.1.1. Because we are only dealing with vectors $\R^d$
@@ -1720,7 +1722,7 @@ Earlier, we motivated the Perceptron $f(x) := \cfun{\sum_{i=1}^{d+1}}\cparam{w_i
 That is, an artificial mathematical model of the biological neuron.
 It has inputs and outputs just similar to a pair of dendrites and axons.
 However, it's weights, that is, the synapses, turn out to also be the definition of
-the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span>, a sum of products between two vector's respective coordinates:
+the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span><span class="sidenote-number"></span><span class="sidenote">*Following Clifford's Elements of Dynamic (1878), Gibbs Elements of Vector Analysis (1881) and Heaviside's Electromagnetic Theory Chapter (1893) III. The Elements of Vectorial Algebra and Analysis, in which they separated Hamilton's quaternion product (used in Maxwell's electromagnetic equations) into a scalar quantity and a three-dimensional vector.*</span>, a sum of products between two vector's respective coordinates:
 
 $$
 \begin{aligned}
@@ -2111,7 +2113,7 @@ Because the example trivial, we know that the similarity score that $g_{\theta}$
 However, rather than solving for parameters
 we need to derive a *systematic algorithm* for finding the optimal parameters.
 
-The key idea which will help us in our efforts to derive a systematic algorithm for Step <span class="okabe-red recipe-step">③</span> of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we expand the dot products of the weight vectors with the input vectors back into weighted sums of their coordinates, we can view both evaluations as a single <span class="defnote">**system of linear equations**</span>**system of two linear equations** with two unknowns.
+The key idea which will help us in our efforts to derive a systematic algorithm for Step <span class="okabe-red recipe-step">③</span> of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we expand the dot products of the weight vectors with the input vectors back into weighted sums of their coordinates, we can view both evaluations as a single <span class="defnote">**system of linear equations**</span>**system of two linear equations** with two unknowns <span class="defnote">**direct method**</span><span class="sidenote-number"></span><span class="sidenote">*Following the Chinese textbook The Nine Chapters on the Mathematical Art Chapter 8. Rectangular Arrays (10th-2nd century BCE)*</span>.
 
 $$
 \begin{aligned}
@@ -2228,7 +2230,7 @@ and optimizing each evaluation of the overall dataset reduces to solving a *line
 
 **Column-oriented perspective of matrix-vector multiplication**
 
-For this, we will need to transition from the algebraic and row-oriented perspective of <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication** to the geometric and <span class="defnote">**column-oriented perspective**</span>**column-oriented perspective**,
+For this, we will need to transition from the algebraic and row-oriented perspective of <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication** to the geometric and <span class="defnote">**column-oriented perspective**</span>**column-oriented perspective**<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 1. The Geometry of Linear Equations](https://www.youtube.com/watch?v=ZK3O402wf1c&list=PL49CF3715CB9EF31D&index=1)*</span>,
 which produces an output vector that is a <span class="defnote">**linear combination**</span>**linear combination**
 of the *column vectors* of $\cin{\mathbf{X}}$. That is, a vector of the form
 
@@ -2392,7 +2394,7 @@ can also be viewed from the functional perspective with curried and partially ap
 
 > <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A matrix defines a linear transformation<br>by specifying where standard basis vectors map *to*.** <br style="clear: both;">
 
-While the types for viewing a matrix *as* a function indeed type check, the key geometric idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations** is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
+While the types for viewing a matrix *as* a function indeed type check, the key geometric idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations**<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 30. Linear Transformations and their Matrices](https://www.youtube.com/watch?v=Ts3o2I8_Mxc&list=PL49CF3715CB9EF31D&index=31)*</span> is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
 For our toy language model, this means specifying where the basis vectors of *parameter space* $\cparam{\R^d}$ map to the *observation space* $\cout{\R^n}$
 
 - coordinate system is scaling basis vectors. describing vectors numerically depends implicitly on the choice of basis vectors
@@ -2411,7 +2413,10 @@ Intuitively, similar to how we view a mapping that passes the <span class="defno
 
 </div>
 
-use $\R^2$ as an example for a consistent system of linear equation
+**Consistent Systems as Linear Transformations**
+
+(thu dec 31) use $\R^2$ as an example for a consistent system of linear equation
+- apply gilbert strang lecnotes
 - subspace of R^n without generic vector space?
 - column space: set of all linear combinations of a matrice's column vectors
 - null space: set of vectors
@@ -2428,7 +2433,10 @@ adding the two of the column vectors *is* meaningful.
 when we *batch* the $n$ evaluations of our chosen loss function of mean squared error from Step Two composed of our chosen architecture of the Perceptron from Step One into a single matrix-vector multiplication,
 **minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space.
 
-use $\R^3$ as an example for a inconsistent system of linear equation
+**Inconsistent Systems as Projections on Linear Transformations**
+
+(thu dec 31): use $\R^3$ as an example for a inconsistent system of linear equation
+- apply gilbert strang lecnotes
 - norms (via inner product)
 - orthogonal
 - projection
