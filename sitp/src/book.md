@@ -1425,12 +1425,12 @@ This is an example of using the perceptron as a *discriminative probabilistic mo
 which produces a real-valued scalar <span class="okabe-orange">$y$</span>.
 This then begs the question:
 
-> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{d}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **How is the perceptron taking in vectors $\R^{|V|}$ directly,**<br> **and how does producing a scalar $\R$ perform a classification?** <br style="clear: both;">
 
 We answer that shortly in [§1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries),
 expanding the use of the <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;">`borscht.Tensor`
 from programming with *stochasticity* to programming with *dimensionality* as well.
-For now, as a discriminant function, the Perceptron is a weighted sum of $x_{i}$'s and $w_{i}$'s,
+For now, as a discriminant function, the Perceptron is a weighted sum of $x_{i}$'s and $w_{i}$'s (with $d = |V|$ of each),
 which trivially transliterates to a <img class="icon" src="./assets/borscht.webp" alt="" style="aspect-ratio: 736 / 510;"> `borscht.sum()`
 
 <div class="dual">
@@ -1438,7 +1438,7 @@ which trivially transliterates to a <img class="icon" src="./assets/borscht.webp
 $$
 
 \begin{aligned}
-f: \R^{d} &\to \R \\
+f: \R^{|V|} &\to \R \\
 \cin{\mathbf{x}}&\mapsto \cparam{w_1}\cin{x_1} + \cdots \cparam{w_d}\cin{x_d} + \cparam{b} \\
                          &= (\cfun{\sum \limits_{i=1}^{d}}\cparam{w_i} \cin{x_i}) + \cparam{b} \\
 \end{aligned}
@@ -1596,15 +1596,15 @@ $$
 
 </div>
 
-We now *expand* the notion of <span class="mod">Vector</span><span class="defnote" data-refine="vector">**vector**</span> to not only be viewed *as* lists, but also *as* **points**, **coordinates** or **arrows** in some **space**<span class="sidenote-number"></span><span class="sidenote">*Following Descartes La Géométrie (1637) and Fermat's Ad locos planos et solidos isagoge (1637) in which they unified  algebra and geometry by viewing points and curves as coordinates and equations, and vice versa.*</span>.
-Intuitively, the spaces that humans can *see* are one dimensional **lines**<span class="defnote">**line**</span> $\R$,
-two dimensional **planes**<span class="defnote">**plane**</span> $\R^2$, and three dimensional **space**<span class="defnote">**space**</span> $\R^3$. When we use vectors with support in $\R^d$, we can revert back to viewing them as lists, with the awareness that it represents some high dimensional "space".
-Note how Figure 1.3.2 contrasts with that of Figure 1.1.1. Because we are only dealing with vectors $\R^d$
-with a rank of 1 <span class="mod">Tensor</span><sup>1</sup>, all spaces are represented with lists.
-That is, dimension is *not* the same as rank!
+We now *expand* the notion of <span class="mod">Vector</span><span class="defnote" data-refine="vector">**vector**</span> to not only be viewed *as* rank-1 arrays, but also *as* **points**, or **arrows** in some **space**<span class="sidenote-number"></span><span class="sidenote">*Following Descartes [La Géométrie (1637)](https://absinthe.tuxfamily.org/openmathdep/geometry_analytic/The_Geometry-Descartes.pdf) and Fermat's Ad locos planos et solidos isagoge (Introduction to Plane and Solid Loci) (1637), popularized by Van Schooten's Latin translation and commentary (1649) in which they unified algebra and geometry by describing points in space with coordinates, and vice versa.*</span>.
+Geometrically, the spaces that humans can *see* are one dimensional **lines**<span class="defnote">**line**</span> $\R$,
+two dimensional **planes**<span class="defnote">**plane**</span> $\R^2$, and three dimensional **space**<span class="defnote">**space**</span> $\R^3$. When we use vectors with support in $\R^{|V|}$, we can revert back to viewing them as arrays, with the awareness that it represents some higher dimensional "space".
+Note how Figure 1.3.2 contrasts with that of Figure 1.1.1. Because we are only dealing with vectors $\R^{|V|}$, the 1D line, 2D plane, and 3D Euclidean space is represented with rank-1 arrays (<span class="mod">Tensor</span><sup>1</sup>)! That is, dimension is *not* the same as rank!
 
 <img class="spaces" src="./assets/spaces.webp" alt="" style="display: block; margin: 0 auto;">
 <small>Figure 1.3.2</small>
+
+While geometrically speaking, points and arrows can be <span class="defnote">**coordinate-free**</span>**coordinate-free**, the moment we describe them with <span class="defnote">**axes**</span>**axes**, points and arrows are describes with <span class="defnote">**coordinates**</span>**coordinates** *with respect* to those axes. So when we are programming points and arrows with rank-1 arrays, we can view those rank-1 arrays as coordinates with respect to <span class="defnote" data-refine="standard-basis">**standard basis**</span>**standard** x, x-y, and x-y-z coordinate systems.
 
 Returning to the Perceptron, the mathematical model of the neuron that maps a vector to a real number:
 
@@ -1613,7 +1613,7 @@ Returning to the Perceptron, the mathematical model of the neuron that maps a ve
 $$
 
 \begin{aligned}
-f: \R^{d} &\to \R \\
+f: \R^{|V|} &\to \R \\
 \cin{\mathbf{x}}&\mapsto \cfun{\sum \limits_{i=1}^{d+1}}\cparam{w_i} \cin{x_i} \\
 \end{aligned}
 
@@ -1623,7 +1623,7 @@ $$
 
 </div>
 
-what we *mean* is that the domain and codomain of $\R^{d}$ and $\R$ should be respectively viewed as d-dimensional space, and the real number line.
+what we *mean* is that the domain and codomain of $\R^{|V|}$ and $\R$ should be respectively viewed as $|V|$-dimensional space, and the real number line.
 
 > <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Vectors can be viewed as lists *and* points!**<br>**Dimension is *not* rank!** <br style="clear: both;">
 
@@ -1631,9 +1631,9 @@ While viewing vectors as points gets us one step closer,
 even assuming that $w$ is *good* estimated parameter (after scoring and optimizing them),
 **how is the perceptron function performing a classification like the Ngram model?**
 
-We'll start with the Perceptron's domain of $\R^d$, followed by it's codomain $\R$.
+We'll start with the Perceptron's domain of $\R^{|V|}$, followed by it's codomain $\R$.
 
-**Perceptron Input: $\R^{d}$**
+**Perceptron Input: $\R^{|V|}$**
 
 Recall the Ngram model maps words from a vocabulary, to their indices, then their probabilities, back to their indices, and finally, back to the words themselves.
 In contrast to the Ngram's stochastic matrix taking in indices, the Perceptron takes in vectors.
@@ -1648,7 +1648,7 @@ P: \N \to \Delta^{|V|}
 $$
 
 $$
-f: \R^{d} \to \R
+f: \R^{|V|} \to \R
 $$
 
 </div>
@@ -1661,7 +1661,7 @@ $$
 <small><em>Figure 1.3.2.1</em></small>
 </div>
 
-With the overall perceptron, we *continue* to map words from their string representation to their positional indices, however, there is an additional transformation of the input from $\N$ to $\R^{d}$ thereafter.
+With the overall perceptron, we *continue* to map words from their string representation to their positional indices, however, there is an additional transformation of the input from $\N$ to $\R^{|V|}$ thereafter.
 The simplest idea is to transliterate the index from it's discrete representation, to a continuous one.
 That is, to **embed**<span class="defnote" data-refine="embedding">**embedding**</span> the position index $i \in \N$
 to a $|V|$-dimensional vector (i.e $d$ is set to $|V|$) with **all entries set to 0 *except* for the $i$'th dimension which is set to 1**<span class="defnote">**one-hot vector**</span>.
@@ -1696,7 +1696,7 @@ X_BV = F.one_hot(X)
 
 </div>
 
-Because of the inherent difficulty to visualize vectors $\mathbf{x}$ that have support in high dimensional spaces $\R^d$ where $d$ is greater than 3, we will start with an example of vectors in $\R^2$.
+Because of the inherent difficulty to visualize vectors $\mathbf{x}$ that have support in high dimensional spaces $\R^{|V|}$ where $|V|$ is greater than 3, we will start with an example of vectors in $\R^2$.
 Let us consider a simplified language model setting where the goal is to perform binary classification
 with a *context* or history of length 1 on a vocabulary of length 2 where $V:=[new, york]$.
 When we map our words $v \in V$ to their one-hot vector representations $\cin{\mathbf{x}} \in \reals^2$ with the earlier constructed hashmap `c2i`,
@@ -1722,11 +1722,11 @@ Earlier, we motivated the Perceptron $f(x) := \cfun{\sum_{i=1}^{d+1}}\cparam{w_i
 That is, an artificial mathematical model of the biological neuron.
 It has inputs and outputs just similar to a pair of dendrites and axons.
 However, it's weights, that is, the synapses, turn out to also be the definition of
-the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span><span class="sidenote-number"></span><span class="sidenote">*Following Clifford's Elements of Dynamic (1878), Gibbs Elements of Vector Analysis (1881) and Heaviside's Electromagnetic Theory Chapter (1893) III. The Elements of Vectorial Algebra and Analysis, in which they separated Hamilton's quaternion product (used in Maxwell's electromagnetic equations) into a scalar quantity and a three-dimensional vector.*</span>, a sum of products between two vector's respective coordinates:
+the **dot product**<span class="defnote" data-refine="dot product">**dot product**</span><span class="sidenote-number"></span><span class="sidenote">*Although Lagrange was the first to __, following Clifford's Elements of Dynamic (1878), Gibbs [Elements of Vector Analysis (1881)](https://dn760104.eu.archive.org/0/items/elementsvectora00gibb/elementsvectora00gibb.pdf) and Heaviside's [Electromagnetic Theory (1893) Chapter III. The Elements of Vectorial Algebra and Analysis](https://archive.org/details/electromagnetict02heavrich/electromagnetict02heavrich/page/n3/mode/2up), popularized by Wilson's [Vector Analysis (1913)](https://upload.wikimedia.org/wikipedia/commons/0/02/Vector_analysis%3B_a_text-book_for_the_use_of_students_of_mathematics_and_physics%2C_founded_upon_the_lectures_of_J._Willard_Gibbs_.._%28IA_0479777.0001.001.umich.edu%29.pdf) in which they separated Hamilton's quaternion product (used in Maxwell's electromagnetic equations) into a scalar quantity and a three-dimensional vector, as well as their products of the dot product and cross product.*</span>, a sum of products between two vector's respective coordinates:
 
 $$
 \begin{aligned}
-g: \R^d \times \R^d &\to \R \\
+g: \R^{|V|} \times \R^{|V|} &\to \R \\
 (\mathbf{w}, \mathbf{x}) &\mapsto \cfun{\sum \limits_{i=1}^{d+1}}\cparam{w_i} \cin{x_i} \tag{1.2.3.1}
 \end{aligned}
 $$
@@ -1788,7 +1788,7 @@ the higher the similarity that the dot product reports.
 
 where the final Perceptron model looks like
 
-$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
+$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{|V|}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
 
 where
 
@@ -1816,7 +1816,7 @@ we are ready to *find* a good weight vector with steps two and three.
 
 Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
 Step <span class="okabe-red recipe-step">①</span>  of the Design Recipe 2.0 is to parameterize the architecture, in this case, a discrminant function.
-Doing so with a Perceptron means producing a *similarity* score by evaluating the *dot product* — algebraically, as a *weighted sum* of coordinates, and geometrically, as the product of length and angle — of the given one hot input vector with the *parameterized weight vector*, followed by separating the output space $\R^|V|$ into $|V|$ *decision regions* with a *decision boundary* via Iverson bracket. Let us now proceed to Step <span class="okabe-red recipe-step">②</span> and Step <span class="okabe-red recipe-step">③</span> of the Design Recipe 2.0. That is, *scoring* the weight vector parameter $w$ followed by *optimizing* the score.
+Doing so with a Perceptron means producing a *similarity* score by evaluating the *dot product* — algebraically, as a *weighted sum* of coordinates, and geometrically, as the product of length and angle — of the given one hot input vector with the *parameterized weight vector*, followed by separating the output space $\R^{|V|}$ into $|V|$ *decision regions* with a *decision boundary* via Iverson bracket. Let us now proceed to Step <span class="okabe-red recipe-step">②</span> and Step <span class="okabe-red recipe-step">③</span> of the Design Recipe 2.0. That is, *scoring* the weight vector parameter $w$ followed by *optimizing* the score.
 
 Recall that we completed Step <span class="okabe-red recipe-step">①</span> of the Design Recipe
 by parameterizing next-token prediction with similarity via the Perceptron's dot product, in which we maintain the algebraic formulation. That is,
@@ -1825,7 +1825,7 @@ by parameterizing next-token prediction with similarity via the Perceptron's dot
 
 $$
 \begin{aligned}
-g_{\theta}: \R^{d} &\to \R \\
+g_{\theta}: \R^{|V|} &\to \R \\
    \mathbf{x} &\mapsto \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}
 \end{aligned}
 $$
@@ -1842,7 +1842,7 @@ However, recall that the entire classifier from input space to output space $f: 
 had the following form:
 
 
-$$f: V \cin{\xrightarrow{I}} \mathbb{N} \cin{\xrightarrow{E}} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \cout{\xrightarrow{h}} \N \cout{\xrightarrow{I^{-1}}} V $$
+$$f: V \cin{\xrightarrow{I}} \mathbb{N} \cin{\xrightarrow{E}} \htmlClass{circle-blue}{\R^{|V|}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \cout{\xrightarrow{h}} \N \cout{\xrightarrow{I^{-1}}} V $$
 
 we note that *because* $g$ is the only function with a *parameter*, that is, a Perceptron which evaluates the similarity of the input one-hot vector with the parameterized weight vector via dot product (i.e $g_{\theta}(\mathbf{x}) = \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}$), is it **only** and **solely** the function $g_{\theta}$ into which we apply the Design Recipe 2.0 *to*. With color-coding on, we see how $g_{\theta}$ is the primary mechanism in which the classifier discriminates an input into an output category, while the other functions are responsible for the encoding and decoding the representation
 — that is, their behavior does *not* vary with respect to any parameters $\theta$.
@@ -1884,7 +1884,7 @@ $$
 
 $$
 \begin{aligned}
-\mathscr{L}: \overbrace{\R^{d}}^{\Theta} &\to \R \\
+\mathscr{L}: \overbrace{\R^{|V|}}^{\Theta} &\to \R \\
       \cparam{\mathbf{w}} &\mapsto \frac{1}{n}\sum_{i=1}^{n} \ell\big(\cout{y^{(i)}}, \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)
 \end{aligned}
 $$
@@ -1903,7 +1903,7 @@ $$
 \begin{aligned}
 \ell: \R \times \R &\to \R \\
 (\cout{y^{(i)}}, \cparam{\mathbf{w}^{\top}}\cin{\mathbf{x}^{(i)}}) &\mapsto \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2 \\[1.5em]
-\mathscr{L}: \R^{d} &\to \R \\
+\mathscr{L}: \R^{|V|} &\to \R \\
 \cparam{\mathbf{w}} &\mapsto \frac{1}{n}\sum_{i=1}^{n} \ell\big(\cout{y^{(i)}}, \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big) \\
 &\mapsto \frac{1}{n}\sum_{i=1}^{n} \big(\cout{y^{(i)}} - \cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}\big)^2
 \end{aligned}
@@ -1921,7 +1921,7 @@ Consider Interactive Figure 1.3.3.1:
 <div class="gdot-grid">
 <div class="gdot-main">
 
-$$f: V \cin{\xrightarrow{I}} \mathbb{N} \cin{\xrightarrow{E}} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \cout{\xrightarrow{h}} \N \cout{\xrightarrow{I^{-1}}} V $$
+$$f: V \cin{\xrightarrow{I}} \mathbb{N} \cin{\xrightarrow{E}} \htmlClass{circle-blue}{\R^{|V|}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \cout{\xrightarrow{h}} \N \cout{\xrightarrow{I^{-1}}} V $$
 
 <div class="gdot-inside">
 
@@ -1985,7 +1985,7 @@ $$
 > <img class="die_matrix_hug" src="./assets/die_matrix_hug.webp" alt="" style="float: left; width: 100px; margin: 0 1em 0 0;"> **For models that map d-dimensional Eucldean space to scalars,<br> we use the mean squared error (L2 loss)!** <br style="clear: both;">
 
 Moreover, the loss is minimized when the input's are successfully linearly separated.
-Said once again, we are able to find a suitable parameter based on visual inspection because the input space and parameter space are $\R^2$, but this becomes more difficult with $\R^3$, and intractable in higher dimensional spaces $\R^d$.
+Said once again, we are able to find a suitable parameter based on visual inspection because the input space and parameter space are $\R^2$, but this becomes more difficult with $\R^3$, and intractable in higher dimensional spaces $\R^{|V|}$.
 For a systematic procedure, we will need to proceed to step three of the Design recipe.
 
 > <img class="nabla" src="./assets/nabla.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **The loss is minimized when the input's are succesffully linearly separated!** <br style="clear: both;">
@@ -2065,7 +2065,7 @@ This will stand in contrast to the iterative methods introduced in [§1.4 From E
 <div class="gdot">
 <div class="gdot-main">
 
-$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
+$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{|V|}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
 
 <div class="gdot-inside dual dual-fit">
 
@@ -2113,7 +2113,7 @@ Because the example trivial, we know that the similarity score that $g_{\theta}$
 However, rather than solving for parameters
 we need to derive a *systematic algorithm* for finding the optimal parameters.
 
-The key idea which will help us in our efforts to derive a systematic algorithm for Step <span class="okabe-red recipe-step">③</span> of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we expand the dot products of the weight vectors with the input vectors back into weighted sums of their coordinates, we can view both evaluations as a single <span class="defnote">**system of linear equations**</span>**system of two linear equations** with two unknowns <span class="defnote">**direct method**</span><span class="sidenote-number"></span><span class="sidenote">*Following the Chinese textbook The Nine Chapters on the Mathematical Art Chapter 8. Rectangular Arrays (10th-2nd century BCE)*</span>.
+The key idea which will help us in our efforts to derive a systematic algorithm for Step <span class="okabe-red recipe-step">③</span> of the Design Recipe is by stacking the evaluations of the Perceptron $g$ together — if we expand the dot products of the weight vectors with the input vectors back into weighted sums of their coordinates, we can view both evaluations as a single <span class="defnote">**system of linear equations**</span>**system of two linear equations** with two unknowns <span class="defnote">**direct method**</span><span class="sidenote-number"></span><span class="sidenote">*All ancient civilizations knew about systems of linear equations in some form or another. The Ancient Chiense, the textbook The Nine Chapters on the Mathematical Art Chapter 8. Rectangular Arrays (10th-2nd century BCE). However, the Ancient Babylonians and Egyptians had x, the Ancient Greeks had y, the Islamics had z.*</span>.
 
 $$
 \begin{aligned}
@@ -2157,15 +2157,15 @@ the unknown in this case is the parameter $\cparam{\mathbf{w}}$.
 Before we solve for $\cparam{\mathbf{w}}$ however, let us view these systems of equations under an additional light.
 
 If we squint our eyes and view the *entire* right hand side of scalars $\cout{y^{(i)}}$'s as a *single* column vector with support in $\R^n$, we can view the system of linear equations
-as a <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication**
+as a <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication**<span class="sidenote-number"></span><span class="sidenote">*Since various systems of linear equations and their solutions were known to most if not all ancient civilizations, in some sense they were all implicitly programming with matrices. This get's especially more clearer as mathematicians derived and evaluated the determinants of these systems. However, it wasn't truly until the 19th century where matrices became standalone algebraic objects. In 1812 Biney and Cauchy independantly derived the row-by-column product for determinants and in 1858 Cayley's [A Memory on the Theory of Matrices](https://www.jstor.org/stable/pdf/108649.pdf) defined a standalone algebra of matrices. For the definition of matrix multiplication in particular, see Article 11.*</span>
 (that is, a <span class="mod">Tensor</span><sup>2</sup> and a <span class="mod">Tensor</span><sup>1</sup>)
 asking whether $\cin{\mathbf{X}}\cparam{\mathbf{w}}\stackrel{?}{=}\cout{\mathbf{y}}$.
-This is because, from the algebraic or <span class="defnote">**row-oriented perspective**</span>**row-oriented perspective**, a matrix-vector multiplication produces an output vector
+This is because, from the algebraic or <span class="defnote">**row-oriented perspective**</span>**row-oriented perspective**, a matrix-vector multiplication produces an output vectorSpottis
 whose entries by definition are **dot products of the *entire* input vector and the *row vectors* of the matrix**:
 
 $$
 \begin{aligned}
-\operatorname{matvec}: \cin{\R^{n \times d}} \times \cparam{\R^{d}} &\to \cout{\R^{n}} \\
+\operatorname{matvec}: \cin{\R^{n \times |V|}} \times \cparam{\R^{|V|}} &\to \cout{\R^{n}} \\
 (\cin{\begin{bmatrix}
 \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(1)\top} \;\rule[0.5ex]{1em}{0.4pt} \\
 \rule[0.5ex]{1em}{0.4pt}\; \mathbf{x}^{(2)\top} \;\rule[0.5ex]{1em}{0.4pt} \\
@@ -2236,7 +2236,7 @@ of the *column vectors* of $\cin{\mathbf{X}}$. That is, a vector of the form
 
 $$
 \begin{aligned}
-\operatorname{matvec}: \cin{\R^{n \times d}} \times \cparam{\R^{d}} &\to \cout{\R^{n}} \\
+\operatorname{matvec}: \cin{\R^{n \times |V|}} \times \cparam{\R^{|V|}} &\to \cout{\R^{n}} \\
 (\cin{\begin{bmatrix}
 \rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} & & \rule[-0.25em]{0.4pt}{1em} \\
 \mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_d \\
@@ -2328,6 +2328,7 @@ There is a *solution* when $\cout{\mathbf{y}}$ is in the $\operatorname{span}(\c
 
 </div>
 
+
 **Matrices as Linear Transformations**
 
 So thus far we have our system of linear equations from Step Three of the Design Recipe,
@@ -2335,7 +2336,7 @@ which directly follows the choice of the Perceptron and mean squared error for S
 
 $$
 \begin{aligned}
-\operatorname{matvec}: \cin{\R^{n \times d}} \times \cparam{\R^{d}} &\to \cout{\R^{n}} \\
+\operatorname{matvec}: \cin{\R^{n \times |V|}} \times \cparam{\R^{|V|}} &\to \cout{\R^{n}} \\
 (\cin{\begin{bmatrix}
 \rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} & & \rule[-0.25em]{0.4pt}{1em} \\
 \mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_d \\
@@ -2360,15 +2361,25 @@ If the column-oriented perspective of $\operatorname{matvec}$ produces the same 
 ***The benefit is that we are invited to take on a more geometric perspective.***<br>
 
 Taking the geometric perspective adds a third space we call the <span class="defnote">**observation space**</span>**observation space** in addition to our *output space* and *loss space*.
-We do this by *expanding* the notion of <span class="defnote" data-refine="matrix">**matrix**</span><span class="mod">Matrix</span> to not only be viewed as a rank-2 array (i.e a <span class="mod">Tensor</span><sup>2</sup>), but also as a <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformation**
+We do this by *expanding* the notion of <span class="defnote" data-refine="matrix">**matrix**</span><span class="mod">Matrix</span> to not only be viewed as a rank-2 array (i.e a <span class="mod">Tensor</span><sup>2</sup>), but also as a <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformation**<span class="sidenote-number"></span><span class="sidenote">*Following grassman die ausdehnungslehre (1844) and peano's geometric calculus (1888)*</span>
 which is a function that maps vectors from one <span class="defnote">**coordinate system**</span>**coordinate system** to another.
 
+<span class="defnote" data-refine="standard-basis">**standard basis**</span>**standard basis**
+<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 9. Independance, Basis, and Dimension](https://www.youtube.com/watch?v=yjBerM5jWsc&list=PL49CF3715CB9EF31D&index=9)*</span>
+
+<img class="spaces" src="./assets/spaces.webp" alt="" style="display: block; margin: 0 auto;">
+<small>Figure 1.3.2</small>
+
+
+Intuitively, similar to how we view a mapping that passes the <span class="defnote">**vertical line test**</span>**vertical line test** as a valid function, we view any mapping that passes the <span class="defnote">**parallel-and-evenly-spaced grid test**</span>**parallel-and-evenly-spaced grid test** as a valid linear transformation.
+More formally, linear combinations preserved (todo).
+
 Starting with the types, similarly to the parameterized model,
-we can curry the type of $\operatorname{matvec}$ into a higher order function which we then partially apply with the matrix $\cin{\mathbf{X}}\in\cin{\R^{n\times d}}$:
+we can curry the type of $\operatorname{matvec}$ into a higher order function which we then partially apply with the matrix $\cin{\mathbf{X}}\in\cin{\R^{n \times |V|}}$:
 
 $$
 \begin{alignedat}{2}
-\operatorname{matvec}: \cin{\R^{n \times d}} &\to (& \cparam{\R^{d}} &\to \cout{\R^{n}})  \\
+\operatorname{matvec}: \cin{\R^{n \times |V|}} &\to (& \cparam{\R^{|V|}} &\to \cout{\R^{n}})  \\
                        \cin{\begin{bmatrix}
 \rule[-0.25em]{0.4pt}{1em} & \rule[-0.25em]{0.4pt}{1em} & & \rule[-0.25em]{0.4pt}{1em} \\
 \mathbf{x}_1 & \mathbf{x}_2 & \cdots & \mathbf{x}_d \\
@@ -2382,7 +2393,7 @@ $$
 \end{alignedat}
 $$
 
-Then, we are left with a function that maps a parameterized weight vector to a batched-output vector — still via matrix-vector multiplication, simply with the matrix $\cin{\mathbf{X}}$ already applied. That is, we can view the matrix $\cin{\mathbf{X}}$ *as* a mapping $f:\cparam{\R^d} \to \cout{\R^n}$
+Then, we are left with a function that maps a parameterized weight vector to a batched-output vector — still via matrix-vector multiplication, simply with the matrix $\cin{\mathbf{X}}$ already applied. That is, we can view the matrix $\cin{\mathbf{X}}$ *as* a mapping $f:\cparam{\R^{|V|}} \to \cout{\R^n}$
 
 Pause for a moment to really internalize what just happened.
 Similar to viewing <span class="mod">Vector</span>
@@ -2395,15 +2406,13 @@ can also be viewed from the functional perspective with curried and partially ap
 > <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A matrix defines a linear transformation<br>by specifying where standard basis vectors map *to*.** <br style="clear: both;">
 
 While the types for viewing a matrix *as* a function indeed type check, the key geometric idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations**<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 30. Linear Transformations and their Matrices](https://www.youtube.com/watch?v=Ts3o2I8_Mxc&list=PL49CF3715CB9EF31D&index=31)*</span> is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
-For our toy language model, this means specifying where the basis vectors of *parameter space* $\cparam{\R^d}$ map to the *observation space* $\cout{\R^n}$
+For our toy language model, this means specifying where the basis vectors of *parameter space* $\cparam{\R^{|V|}}$ map to the *observation space* $\cout{\R^n}$
 
 - coordinate system is scaling basis vectors. describing vectors numerically depends implicitly on the choice of basis vectors
 - <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
 - <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
 
-Intuitively, similar to how we view a mapping that passes the <span class="defnote">**vertical line test**</span>**vertical line test** as a valid function, we view any mapping that passes the <span class="defnote">**parallel-and-evenly-spaced grid test**</span>**parallel-and-evenly-spaced grid test** as a valid linear transformation.
-
-> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!** <br style="clear: both;">
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!<br>Matrices are *central* to linear algebra!** <br style="clear: both;">
 
 <div class="full-bleed">
 
@@ -2422,7 +2431,7 @@ Intuitively, similar to how we view a mapping that passes the <span class="defno
 - null space: set of vectors
 - split the interactive figure apart. display only the $R^2$ here
 - Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
-which stands in contrast to the earlier defined dot product for $\R^d$,
+which stands in contrast to the earlier defined dot product for $\R^{|V|}$,
 recalling that $n$ is the number of examples in our dataset, and $d$ is the size of the vocabulary.
 - Although all three operations are defined more generally for any vector with support in Euclidean space,
 we emphasize that in the context of the Perceptron, we use the dot product to evaluate the similarity between
@@ -2448,7 +2457,7 @@ when we *batch* the $n$ evaluations of our chosen loss function of mean squared 
 <div class="gdot gdot-ne" data-dim="3">
 <div class="gdot-main">
 
-$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{d}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
+$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{|V|}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
 
 <div class="gdot-inside">
 <div class="gdot-ne-head">
