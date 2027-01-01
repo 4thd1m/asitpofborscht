@@ -123,12 +123,12 @@ Down the rabbit hole we go.<br>
     - [1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
     - [1.1.3 The Joint and Marginal with Tensor Broadcasting](#113-the-joint-and-marginal-with-tensor-broadcasting)
     - [1.1.4 The Inference of Conditional with Chain Rule and Independance](#114-the-inference-of-conditional-with-chain-rule-and-independance)
-    - [1.1.5 History, Summary, and Further Reading](#115-history-summary-and-further-reading)
+    - [1.1.5 Summary](#115-summary)
   - [1.2 Next Token Prediction is Classification and Compression](#12-next-token-prediction-is-classification-and-compression)
     - [1.2.1 The Estimation of Software 2.0 with Stochastic Matrices](#121-the-estimation-of-software-20-with-stochastic-matrices)
     - [1.2.2 Estimating the Counts of Markov Biased Conditionals](#122-estimating-the-counts-of-markov-biased-conditionals)
     - [1.2.3 The Scoring of Software 2.0 with Entropy](#123-the-scoring-of-software-20-with-entropy)
-    - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
+    - [1.2.4 Summary](#124-summary)
   - [1.3 From Discrete to Dimensional Data](#13-from-discrete-to-dimensional-data)
     - [1.3.1 Parameter Estimation and Design Recipe of Software 2.0](#131-parameter-estimation-and-design-recipe-of-software-20)
     - [1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries)
@@ -136,7 +136,7 @@ Down the rabbit hole we go.<br>
     - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
     - [1.3.5 The Optimization of Software 2.0 with Gaussian Elimination](#135-the-optimization-of-software-20-with-gaussian-elimination)
     - [1.3.6 Evaluation with Bias Variance Tradeoff]()
-    - [1.3.7 History, Summary, and Further Reading]()
+    - [1.3.7 Summary]()
   - [1.4 From Exact to Approximate Solutions](#14-from-exact-to-approximate-solutions)
     - [1.4.1 Perceptron Redux with Discriminative Probabilistic Models](#141-perceptron-redux-with-discriminative-probabilistic-models)
     - [1.4.2 Perceptron Redux Two with Generative Probabilistic Models](#142-perceptron-redux-two-with-generative-probabilistic-models)
@@ -239,17 +239,17 @@ Down the rabbit hole we go.<br>
 <div class="dropcap">
 
 Although any sufficiently advanced technology is indistinguishable from
-magic<span class="sidenote-number"></span><span class="sidenote">*Thanks Arthur C. Clarke (1917-2008)*</span>,
+magic,
 the gifts that the information revolution brought forth to humanity at their essence, all have *simple* explanations.
-The digital computer<span class="sidenote-number"></span><span class="sidenote">*Thanks Alan Turing (1912-1954), Alonzo Church (1903-1995) and Kurt Gödel (1906-1978)*</span> can be described as 1s and 0s,
-the intergalactic computer network<span class="sidenote-number"></span><span class="sidenote">*Thanks Vint Cerf (1943-), Bob Kahn (1938-), and Tim Berners-Lee (1955-).*</span> as an information highway,
+The digital computer can be described as 1s and 0s,
+the intergalactic computer network as an information highway,
 and the cloud as computers in the sky.
 Building off such presents, the intelligence revolution adds many which them too have simple explanations.
-Assistants<span class="sidenote-number"></span><span class="sidenote">*Thanks Alec Radford (1993-)*</span> are language models trained with thumbs up or thumbs down,
-reasoners<span class="sidenote-number"></span><span class="sidenote">*Thanks*</span> as models that produce long chains of thought before answering,
-and agents<span class="sidenote-number"></span><span class="sidenote">*Thanks*</span> as models which have access to tools.
+Assistants are language models trained with thumbs up or thumbs down,
+reasoners as models that produce long chains of thought before answering,
+and agents as models which have access to tools.
 This magic is continuing to grow as people are even composing agents together into swarms,
-but the key technology that underlies everything is the *language model*<span class="sidenote-number"></span><span class="sidenote">*Thanks Yoshua Bengio (1964-)*</span>, which itself is "simply" a next-token predictor.
+but the key technology that underlies everything is the *language model*, which itself is "simply" a next-token predictor.
 That is, given some user prompt as input,
 it generates an answer by repeatedly producing a probability distribution over the next word,
 sampling a word, and appending such word to the input.
@@ -349,7 +349,7 @@ Put shortly, software 2.0 is built by programming continuous mathematics on high
   - [1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
   - [1.1.3 The Joint and Marginal with Tensor Broadcasting](#113-the-joint-and-marginal-with-tensor-broadcasting)
   - [1.1.4 The Inference of Conditional with Chain Rule and Independance](#114-the-inference-of-conditional-with-chain-rule-and-independance)
-  - [1.1.5 History, Summary, and Further Reading](#115-history-summary-and-further-reading)
+  - [1.1.5 Summary](#115-summary)
 
 </div>
 
@@ -764,7 +764,7 @@ Transliterating this to <img class="icon" src="./assets/borscht.webp" alt="" sty
 
 #### 1.1.4 The Inference of Conditional with Chain Rule and Independance
 
-<small class="secnav">[$\leftarrow$ §1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.1.5 $\rightarrow$](#115-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.1.3](#113-the-joint-and-marginal-with-tensor-broadcasting) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.1.5 $\rightarrow$](#115-summary)</small>
 
 After generalizing the notion of a distribution into a joint distribution, and recovering marginals from said joint, we are now finally ready to backtrack to refining the notion of the conditional.
 $p_{\cin{W_1}, \cout{W_2}}(\cin{\text{to}}, \cout{\text{meet}})=\frac{0.16}{0.2}=0.8$.
@@ -809,7 +809,7 @@ More generally,
 
 {{#nb 1.2_bigram_borscht.ipynb:12}}
 
-#### 1.1.5 History, Summary, and Further Reading
+#### 1.1.5 Summary
 
 <small class="secnav">[$\leftarrow$ §1.1.4](#114-the-inference-of-conditional-with-chain-rule-and-independance) [$\uparrow$ Table of Contents](#11-from-deterministic-to-stochastic-logic) [§1.2 $\rightarrow$](#12-next-token-prediction-is-classification-and-compression)</small>
 
@@ -850,7 +850,7 @@ understand how intelligence is both prediction and compression using two sides o
   - [1.2.1 The Estimation of Software 2.0 with Stochastic Matrices](#121-the-estimation-of-software-20-with-stochastic-matrices)
   - [1.2.2 Estimating the Counts of Markov Biased Conditionals](#122-estimating-the-counts-of-markov-biased-conditionals)
   - [1.2.3 The Scoring of Software 2.0 with Entropy](#123-the-scoring-of-software-20-with-entropy)
-  - [1.2.4 History, Summary, and Further Reading](#124-history-summary-and-further-reading)
+  - [1.2.4 Summary](#124-summary)
 
 </div>
 
@@ -1031,7 +1031,7 @@ Inference is an overloaded term, and hence ambiguous without context! In generat
 
 (2026. dec 7 monday todo: reconcile discriminant and probobabilistic discriminant)
 (todo, also mention how function approximation is not only using a function but also modeling a function)But for the classification of language modeling, how do we reconcile the goal of estimating some function $f: V^{*} \to V$, when <span class="smallcaps">GPT-2</span> is the probability distribution $p_{Y|X^{(1)}, \dots, X^{(t)}}(y|x^{(1)}, \dots, x^{(t)})$
-which is a function of type $p_X: \N \to [0,1]$? The way we reconcile such a type mismatch is to map over words from their string representations in $V$ to their index representations in $\N$ with a [`dict[str, int]`](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) instantiated by `{c:i for i,c in enumerate(v)}`
+  of type $p_X: \N \to [0,1]$? The way we reconcile such a type mismatch is to map over words from their string representations in $V$ to their index representations in $\N$ with a [`dict[str, int]`](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) instantiated by `{c:i for i,c in enumerate(v)}`
 
 <div class="dual">
 
@@ -1130,7 +1130,7 @@ $$
 </div>
 
 #### 1.2.3 The Scoring of Software 2.0 with Entropy
-<small class="secnav">[$\leftarrow$ §1.2.2](#122-estimating-the-counts-of-markov-biased-conditionals) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.4 $\rightarrow$](#124-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.2.2](#122-estimating-the-counts-of-markov-biased-conditionals) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.2.4 $\rightarrow$](#124-summary)</small>
 
 <div class="dropcap">
 
@@ -1291,7 +1291,7 @@ Previously we've mentioned that throughout our journey, we will incrementally ex
 Now we know precisely what we mean by "better" — **minimizing surprise, which is the measure of compression!**
 
 
-#### 1.2.4 History, Summary, and Further Reading
+#### 1.2.4 Summary
 
 <small class="secnav">[$\leftarrow$ §1.2.3](#123-the-scoring-of-software-20-with-entropy) [$\uparrow$ Table of Contents](#12-next-token-prediction-is-classification-and-compression) [§1.3 $\rightarrow$](#13-from-discrete-to-dimensional-data)</small>
 
@@ -1341,7 +1341,7 @@ Chapter 1. Introduction to Information Theory, Chapter 2. Probability, Entropy a
   - [1.3.4 Linear Algebra and Analytic Geometry as Array Programming](#134-linear-algebra-and-analytic-geometry-as-array-programming)
   - [1.3.5 The Optimization of Software 2.0 with Gaussian Elimination](#135-the-optimization-of-software-20-with-gaussian-elimination)
   - [1.3.6 Evaluation with Bias Variance Tradeoff](#136-evaluation-with-bias-variance-tradeoff)
-  - [1.3.7 History, Summary, and Further Reading](#137-history-summary-and-further-reading)
+  - [1.3.7 Summary](#137-summary)
 
 </div>
 
@@ -1557,7 +1557,7 @@ That is, artificial intelligence is closer to the aspiration of a science by req
 Perceptrons, which consist of parameters *weights* and *biases* are the foundational unit of the neural network.
 *Parameterizing* the architecture with a *Perceptron* is the first of three steps in a process we call the Design Recipe 2.0. The second step, is to score it's parameters. And the third, to optimize the score. However, before we proceed to step two,
 let us understand even *with* a good set of estimated parameters (that is after scoring and optimizing them),
-*what* does the perceptron even do? For that, we need to expand our vocabulary of continuous mathematics which only consists of probability theory to also include *analytic geometry*<span class="sidenote-number"></span><span class="sidenote">*Historically, <https://en.wikipedia.org/wiki/Analytic_geometry>*</span>, a concrete instance of the abstract language of *linear algebra*.
+*what* does the perceptron even do? For that, we need to expand our vocabulary of continuous mathematics which only consists of probability theory to also include *analytic geometry*, a concrete instance of the abstract language of *linear algebra*.
 
 </div>
 
@@ -1596,15 +1596,19 @@ $$
 
 </div>
 
-We now *expand* the notion of <span class="mod">Vector</span><span class="defnote" data-refine="vector">**vector**</span> to not only be viewed *as* rank-1 arrays, but also *as* **points**, or **arrows** in some **space**<span class="sidenote-number"></span><span class="sidenote">*Following Descartes [La Géométrie (1637)](https://absinthe.tuxfamily.org/openmathdep/geometry_analytic/The_Geometry-Descartes.pdf) and Fermat's Ad locos planos et solidos isagoge (Introduction to Plane and Solid Loci) (1637), popularized by Van Schooten's Latin translation and commentary (1649) in which they unified algebra and geometry by describing points in space with coordinates, and vice versa.*</span>.
-Geometrically, the spaces that humans can *see* are one dimensional **lines**<span class="defnote">**line**</span> $\R$,
+We now *expand* the notion of <span class="mod">Vector</span><span class="defnote" data-refine="vector">**vector**</span> to not only be viewed *as* rank-1 arrays, but also *as* **points**, or **arrows** in some **space**<span class="sidenote-number"></span><span class="sidenote">*Following Descartes [La Géométrie (1637)](https://absinthe.tuxfamily.org/openmathdep/geometry_analytic/The_Geometry-Descartes.pdf) and contemporaneously Fermat's [Ad locos planos et solidos isagoge (1637)](https://archive.org/details/variaoperamathe00ferm/page/n21/mode/2up) (Introduction to Plane and Solid Loci), popularized by Van Schooten's Latin translation and commentary (1649) in which they unified algebra and geometry by describing points in space with coordinates, and vice versa. This Fermat is the same Fermat who helped developed the ideas of probability theory!*</span>.
+Visually, the spaces that humans can *see* are one dimensional **lines**<span class="defnote">**line**</span> $\R$,
 two dimensional **planes**<span class="defnote">**plane**</span> $\R^2$, and three dimensional **space**<span class="defnote">**space**</span> $\R^3$. When we use vectors with support in $\R^{|V|}$, we can revert back to viewing them as arrays, with the awareness that it represents some higher dimensional "space".
 Note how Figure 1.3.2 contrasts with that of Figure 1.1.1. Because we are only dealing with vectors $\R^{|V|}$, the 1D line, 2D plane, and 3D Euclidean space is represented with rank-1 arrays (<span class="mod">Tensor</span><sup>1</sup>)! That is, dimension is *not* the same as rank!
 
+Geometrically, while points and arrows can be <span class="defnote">**coordinate-free**</span>**coordinate-free**, the moment we describe them with <span class="defnote">**axes**</span>**axes**, points and arrows are describes with <span class="defnote">**coordinates**</span>**coordinates** *with respect* to those axes. 
+That is, the coordinate (3,4) is located 3 units in the horizontal direction of the x-axis,
+and 4 units in the vertical direction of the y-axis. This x-y axis is known as
+the <span class="defnote">**standard basis**</span>**standard basis**.
+When we conceptualize the coordinate as the tip of an arrow, we view the arrow's tail rooted at the origin.
+
 <img class="spaces" src="./assets/spaces.webp" alt="" style="display: block; margin: 0 auto;">
 <small>Figure 1.3.2</small>
-
-While geometrically speaking, points and arrows can be <span class="defnote">**coordinate-free**</span>**coordinate-free**, the moment we describe them with <span class="defnote">**axes**</span>**axes**, points and arrows are describes with <span class="defnote">**coordinates**</span>**coordinates** *with respect* to those axes. So when we are programming points and arrows with rank-1 arrays, we can view those rank-1 arrays as coordinates with respect to <span class="defnote" data-refine="standard-basis">**standard basis**</span>**standard** x, x-y, and x-y-z coordinate systems.
 
 Returning to the Perceptron, the mathematical model of the neuron that maps a vector to a real number:
 
@@ -1716,7 +1720,7 @@ How would you visually determine the decision to classify?
 </div>
 
 Heuristically, it would be nice if we could divide the plane into two **decision regions**<span class="defnote">**decision regions**</span> $\cout{\mathcal{R_1}}$ and $\cout{\mathcal{R_2}}$ associated with the output categories of $\cout{y=\text{york}}$ and $\cout{y=\text{new }}$ respectively.
-The two decision regions would be divided by some line $l$ acting as a **decision boundary**<span class="defnote">**decision boundary**</span> determined by the Perceptron such that it *decided* the next word $\cout{\mathcal{R_1}}$ for $\cout{y=\text{york}}$ given the one hot vector $\cin{(1,0)^{\top}}$ for the word $\cin{\text{new}}$, and $\cout{\mathcal{R_2}}$ for $\cout{y=\text{new}}$ given $\cin{(1,0)^{\top}}$ for the word $\cin{\text{york}}$ — in this toy language model with a vocabulary of two, we can imagine that it might be trying to model "new york new york". On the top of Figure 1.3.2.3 we have a line that does *not* sucessfully separate the data, whereas the one on the bottom does.
+The two decision regions would be divided by some line $l$ acting as a **decision boundary**<span class="defnote">**decision boundary**</span> determined by the Perceptron such that it *decided* the next word $\cout{\mathcal{R_1}}$ for $\cout{y=\text{york}}$ given the one hot vector $\cin{(1,0)^{\top}}$ for the word $\cin{\text{new}}$, and $\cout{\mathcal{R_2}}$ for $\cout{y=\text{new}}$ given $\cin{(1,0)^{\top}}$ for the word $\cin{\text{york}}$ — in this model organism language model with a vocabulary of two, we can imagine that it might be trying to model "new york new york". On the top of Figure 1.3.2.3 we have a line that does *not* sucessfully separate the data, whereas the one on the bottom does.
 
 Earlier, we motivated the Perceptron $f(x) := \cfun{\sum_{i=1}^{d+1}}\cparam{w_i} \cin{x_i}$ from the historical perspective.
 That is, an artificial mathematical model of the biological neuron.
@@ -2157,7 +2161,7 @@ the unknown in this case is the parameter $\cparam{\mathbf{w}}$.
 Before we solve for $\cparam{\mathbf{w}}$ however, let us view these systems of equations under an additional light.
 
 If we squint our eyes and view the *entire* right hand side of scalars $\cout{y^{(i)}}$'s as a *single* column vector with support in $\R^n$, we can view the system of linear equations
-as a <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication**<span class="sidenote-number"></span><span class="sidenote">*Since various systems of linear equations and their solutions were known to most if not all ancient civilizations, in some sense they were all implicitly programming with matrices. This get's especially more clearer as mathematicians derived and evaluated the determinants of these systems. However, it wasn't truly until the 19th century where matrices became standalone algebraic objects. In 1812 Biney and Cauchy independantly derived the row-by-column product for determinants and in 1858 Cayley's [A Memory on the Theory of Matrices](https://www.jstor.org/stable/pdf/108649.pdf) defined a standalone algebra of matrices. For the definition of matrix multiplication in particular, see Article 11.*</span>
+as a <span class="defnote" data-refine="matrix-vector-multiplication">**matrix-vector multiplication**</span>**matrix-vector multiplication**<span class="sidenote-number"></span><span class="sidenote">*Since various systems of linear equations and their solutions were known to most if not all ancient civilizations, in some sense they were all implicitly programming with matrices. This get's especially more clearer as mathematicians derived and evaluated the determinants of these systems. However, it wasn't truly until the 19th century where matrices became standalone algebraic objects. In 1812 Biney and Cauchy contemporaneously derived the row-by-column product for determinants and in 1858 Cayley's [A Memory on the Theory of Matrices](https://www.jstor.org/stable/pdf/108649.pdf), he defined a standalone algebra of matrices. For the definition of matrix multiplication in particular, see Article 11.*</span>
 (that is, a <span class="mod">Tensor</span><sup>2</sup> and a <span class="mod">Tensor</span><sup>1</sup>)
 asking whether $\cin{\mathbf{X}}\cparam{\mathbf{w}}\stackrel{?}{=}\cout{\mathbf{y}}$.
 This is because, from the algebraic or <span class="defnote">**row-oriented perspective**</span>**row-oriented perspective**, a matrix-vector multiplication produces an output vectorSpottis
@@ -2185,7 +2189,7 @@ $$
 
 > <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A system of linear equations is equivalent to a matrix-vector multiplication under the algebraic row-oriented perspective!<br>The matrix-vector product's entries are defined as the dot product of the row-vectors of the matrix and the entire column vector.** <br style="clear: both;">
 
-Specifically, for our toy language model with a vocabulary of 2,
+Specifically, for our model organism language model with a vocabulary of 2,
 evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{w}}:=(1,-1)^{\top}$, we have:
 
 $$
@@ -2282,7 +2286,7 @@ whose evaluations are denoted as $\cin{\mathbf{x^{(1)}}}+\cin{\mathbf{x^{(2)}}}$
 
 > <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A linear combination is defined as a sum of scalar multiples!<br>The matrix-vector product is defined as the linear combination of the matrice's column vectors with the scalar entries of the weight vector.** <br style="clear: both;">
 
-Specifically, for our toy language model with a vocabulary of 2,
+Specifically, for our model organism language model with a vocabulary of 2,
 evaluating $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ with the hand-selected $\cparam{\mathbf{\hat{w}}}:=(1,-1)^{\top}$, we have:
 
 $$
@@ -2334,6 +2338,26 @@ There is a *solution* when $\cout{\mathbf{y}}$ is in the $\operatorname{span}(\c
 So thus far we have our system of linear equations from Step Three of the Design Recipe,
 which directly follows the choice of the Perceptron and mean squared error for Step One and Two of the Design Recipe. Also recall that every system of linear equations can be viewed as a row-oriented matrix-vector multiplication or alternatively, as a column-oriented product which is a linear combination of the column vectors.
 
+Notice how with the column-oriented perspective of matrix-vector multiplication,
+there is one step of indirection in which we $\operatorname{scale}$ $\cin{\mathbf{X}}$'s column vector's $\cin{\mathbf{x}^{(i)}_1}$ and $\cin{\mathbf{x}^{(i)}_2}$ with the scalar entries of weight vector $\cparam{\mathbf{w}}$, but after evaluating their linear combination with $\operatorname{add}$, we find that the entries of the final output vector are *equivalent* to the row-oriented matrix-vector product.
+If the column-oriented perspective of $\operatorname{matvec}$ produces the same vector as the row-oriented perspective — and even with an extra step of evaluation. Then,
+
+**What is the benefit of viewing the operation under such a light?**<br>
+***The benefit is that we are invited to take on a more geometric perspective.***<br>
+
+To do this, recall that before we started Step Three — which optimizes the mean squared error score from Step Two by viewing the per-example loss as a single equation in a system of linear equations which in turn can be viewed as a matrix-vector multiplication —
+in Step One [1.3.2 The Parameterization of Software 2.0 with Linear Decision Boundaries](#132-the-parameterization-of-software-20-with-linear-decision-boundaries) we expanded the notion of <span class="mod">Vector</span> so that a <span class="mod">Tensor</span><sup>1</sup> could also be viewed as a point or arrow in space described by a coordinate (i.e a list or array of numbers!). We briefly mentioned that the coordinates of a point or arrow are *relative* to a *particular axis*. Then, we moved on and introduced the notion of similarity and defined the dot product. However, although it wasn't stated explicitly, the algebraic formulation of the dot product (that is the weighted sum of two vector's coordinates) are *also* relative to a *particular axis*. Throughout our plots, we used the standard x-y axis that runs horizontally and vertically.
+
+Now we will describe the expanded notion of <span class="mod">Vector</span> as a coordinate that specifies a point or arrow using different language:
+**a coordinate is a linear combination of standard basis vectors.**
+
+(visual, show different axis.)
+
+Pause for a moment to really internalize this,
+because seeing how coordinate vectors themselves are simply *linear combinations* of a basis inexorably leads you to view matrices and the matrix-vector multipliction operation as *linear transformations*.
+
+We now *expand* the notion of <span class="defnote" data-refine="matrix">**matrix**</span><span class="mod">Matrix</span> to not only be viewed as a rank-2 array (i.e a <span class="mod">Tensor</span><sup>2</sup>), but also as a <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformation**<span class="sidenote-number"></span><span class="sidenote">*Again, similar to how solving systems of linear equations meant implicitly programming with matrices, by using a matrix of a system mathematicians were all implicitly programming with linear transformations. However, it wasn't until mid 19th century where analytic geometry was extended beyond 3 dimensions with a geometric calculus. In Grassman's [A1 Die lineale Ausdehnungslehre (1844)](https://archive.org/details/newbranchofmathe0000gras/mode/2up) (Theory of Extensions) and A2 Die Ausdehnungslehre (1862), a __ was defined.*</span>
+
 $$
 \begin{aligned}
 \operatorname{matvec}: \cin{\R^{n \times |V|}} \times \cparam{\R^{|V|}} &\to \cout{\R^{n}} \\
@@ -2353,28 +2377,15 @@ $$
 \end{aligned}
 $$
 
-Notice how with the column-oriented perspective of matrix-vector multiplication,
-there is one step of indirection in which we $\operatorname{scale}$ $\cin{\mathbf{X}}$'s column vector's $\cin{\mathbf{x}^{(i)}_1}$ and $\cin{\mathbf{x}^{(i)}_2}$ with the scalar entries of weight vector $\cparam{\mathbf{w}}$, but after evaluating their linear combination with $\operatorname{add}$, we find that the entries of the final output vector are *equivalent* to the row-oriented matrix-vector product.
-If the column-oriented perspective of $\operatorname{matvec}$ produces the same vector as the row-oriented perspective — and even with an extra step of evaluation mind at that — then
-
-**What is the benefit of viewing the operation under such a light?**<br>
-***The benefit is that we are invited to take on a more geometric perspective.***<br>
-
-Taking the geometric perspective adds a third space we call the <span class="defnote">**observation space**</span>**observation space** in addition to our *output space* and *loss space*.
-We do this by *expanding* the notion of <span class="defnote" data-refine="matrix">**matrix**</span><span class="mod">Matrix</span> to not only be viewed as a rank-2 array (i.e a <span class="mod">Tensor</span><sup>2</sup>), but also as a <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformation**<span class="sidenote-number"></span><span class="sidenote">*Following grassman die ausdehnungslehre (1844) and peano's geometric calculus (1888)*</span>
-which is a function that maps vectors from one <span class="defnote">**coordinate system**</span>**coordinate system** to another.
-
-<span class="defnote" data-refine="standard-basis">**standard basis**</span>**standard basis**
-<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 9. Independance, Basis, and Dimension](https://www.youtube.com/watch?v=yjBerM5jWsc&list=PL49CF3715CB9EF31D&index=9)*</span>
-
-<img class="spaces" src="./assets/spaces.webp" alt="" style="display: block; margin: 0 auto;">
-<small>Figure 1.3.2</small>
-
+The key idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations**<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 30. Linear Transformations and their Matrices](https://www.youtube.com/watch?v=Ts3o2I8_Mxc&list=PL49CF3715CB9EF31D&index=31)*</span> is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
+For our model organism language model, this means specifying where the basis vectors of *parameter space* $\cparam{\R^{|V|}}$ map to the *observation space* $\cout{\R^n}$. Then, when the matrix-vector multiplication is applied, the input vector *scales* the new *basis* vectors.
 
 Intuitively, similar to how we view a mapping that passes the <span class="defnote">**vertical line test**</span>**vertical line test** as a valid function, we view any mapping that passes the <span class="defnote">**parallel-and-evenly-spaced grid test**</span>**parallel-and-evenly-spaced grid test** as a valid linear transformation.
 More formally, linear combinations preserved (todo).
 
-Starting with the types, similarly to the parameterized model,
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> <span style="display: flow-root;">**A matrix defines a linear transformation<br>by specifying where standard basis vectors map *to*.<br><br>A matrix-vector multiplication applies the linear transformation<br> to the vector by taking a linear combination of the new basis vectors.**</span> <br style="clear: both;">
+
+Then, with the types, similarly to the parameterized model,
 we can curry the type of $\operatorname{matvec}$ into a higher order function which we then partially apply with the matrix $\cin{\mathbf{X}}\in\cin{\R^{n \times |V|}}$:
 
 $$
@@ -2395,24 +2406,12 @@ $$
 
 Then, we are left with a function that maps a parameterized weight vector to a batched-output vector — still via matrix-vector multiplication, simply with the matrix $\cin{\mathbf{X}}$ already applied. That is, we can view the matrix $\cin{\mathbf{X}}$ *as* a mapping $f:\cparam{\R^{|V|}} \to \cout{\R^n}$
 
-Pause for a moment to really internalize what just happened.
 Similar to viewing <span class="mod">Vector</span>
 in [§1.1.2 Probability as Array Programming](#112-probability-as-array-programming)
 to not only from the data-oriented perspective as a rank-1 array (i.e a <span class="mod">Tensor</span><sup>1</sup>)
 but also the function-oriented perspective with the operation $\operatorname{index}$.
 Now, <span class="mod">Matrix</span>
 can also be viewed from the functional perspective with curried and partially applied $\operatorname{matvec}$! That is, the difference in the row-oriented and column-oriented perspective is also the same as the data-oriented an function-oriented ones!
-
-> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **A matrix defines a linear transformation<br>by specifying where standard basis vectors map *to*.** <br style="clear: both;">
-
-While the types for viewing a matrix *as* a function indeed type check, the key geometric idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations**<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 30. Linear Transformations and their Matrices](https://www.youtube.com/watch?v=Ts3o2I8_Mxc&list=PL49CF3715CB9EF31D&index=31)*</span> is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
-For our toy language model, this means specifying where the basis vectors of *parameter space* $\cparam{\R^{|V|}}$ map to the *observation space* $\cout{\R^n}$
-
-- coordinate system is scaling basis vectors. describing vectors numerically depends implicitly on the choice of basis vectors
-- <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
-- <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
-
-> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!<br>Matrices are *central* to linear algebra!** <br style="clear: both;">
 
 <div class="full-bleed">
 
@@ -2422,7 +2421,17 @@ For our toy language model, this means specifying where the basis vectors of *pa
 
 </div>
 
+> <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!<br>Matrices are *central* to linear algebra!** <br style="clear: both;">
+
+Taking the geometric perspective adds a third space we call the <span class="defnote">**observation space**</span>**observation space** in addition to our *output space* and *loss space*.
+
 **Consistent Systems as Linear Transformations**
+
+fri jan 1
+- shear, rotate, reflect, translate (or decide to move them into the first MLP)
+- coordinate system is scaling basis vectors. describing vectors numerically depends implicitly on the choice of basis vectors
+- <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
+- <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
 
 (thu dec 31) use $\R^2$ as an example for a consistent system of linear equation
 - apply gilbert strang lecnotes
@@ -2589,10 +2598,10 @@ wed dec 30
 <span class="defnote">**row reduction**</span>**row reduction**
 
 #### 1.3.6 Evaluation with Bias Variance Tradeoff
-<small class="secnav">[$\leftarrow$ §1.3.5](#135-the-optimization-of-software-20-with-gaussian-elimination) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-history-summary-and-further-reading)</small>
+<small class="secnav">[$\leftarrow$ §1.3.5](#135-the-optimization-of-software-20-with-gaussian-elimination) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.3.7 $\rightarrow$](#137-summary)</small>
 
 
-#### 1.3.7 History, Summary, and Further Reading
+#### 1.3.7 Summary
 
 <small class="secnav">[$\leftarrow$ §1.3.6](#136-evaluation-with-bias-variance-tradeoff) [$\uparrow$ Table of Contents](#13-from-discrete-to-dimensional-data) [§1.4 $\rightarrow$](#14-from-exact-to-approximate-solutions)</small>
 
