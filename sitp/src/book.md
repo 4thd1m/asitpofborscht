@@ -2380,6 +2380,9 @@ $$
 The key idea in viewing matrices as <span class="defnote" data-refine="linear-transformation">**linear transformation**</span>**linear transformations**<span class="lecnote">*<span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 141.4-114.6 256-256 256S0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></svg></span> [MIT 18.06 Linear Algebra Lecture 30. Linear Transformations and their Matrices](https://www.youtube.com/watch?v=Ts3o2I8_Mxc&list=PL49CF3715CB9EF31D&index=31)*</span> is to see the column vectors of the matrix $\cin{\mathbf{X}}$ *as* specifying *where* standard-<span class="defnote">**basis**</span>**basis** vectors map *to*.
 For our model organism language model, this means specifying where the basis vectors of *parameter space* $\cparam{\R^{|V|}}$ map to the *observation space* $\cout{\R^n}$. Then, when the matrix-vector multiplication is applied, the input vector *scales* the new *basis* vectors.
 
+- <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
+- <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
+
 Intuitively, similar to how we view a mapping that passes the <span class="defnote">**vertical line test**</span>**vertical line test** as a valid function, we view any mapping that passes the <span class="defnote">**parallel-and-evenly-spaced grid test**</span>**parallel-and-evenly-spaced grid test** as a valid linear transformation.
 More formally, linear combinations preserved (todo).
 
@@ -2423,22 +2426,15 @@ can also be viewed from the functional perspective with curried and partially ap
 
 > <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!<br>Matrices are *central* to linear algebra!** <br style="clear: both;">
 
-Taking the geometric perspective adds a third space we call the <span class="defnote">**observation space**</span>**observation space** in addition to our *output space* and *loss space*.
-
 **Consistent Systems as Linear Transformations**
-
-fri jan 1
 - shear, rotate, reflect, translate (or decide to move them into the first MLP)
-- coordinate system is scaling basis vectors. describing vectors numerically depends implicitly on the choice of basis vectors
-- <span class="defnote">**linearly dependant**</span>**linearly dependant** is "redundant"
-- <span class="defnote">**linearly independant**</span>**linearly independant** is not "redundant"
+For the model organism, identity matrix linear transformation..
 
-(thu dec 31) use $\R^2$ as an example for a consistent system of linear equation
-- apply gilbert strang lecnotes
-- subspace of R^n without generic vector space?
-- column space: set of all linear combinations of a matrice's column vectors
-- null space: set of vectors
-- split the interactive figure apart. display only the $R^2$ here
+Taking the geometric perspective adds an additional plot
+to help us gain insight into Step Three of the Design Recipe,
+namely a plot that maps the <span class="defnote">**parameter space**</span>**parameter space** $\cparam{\R^{|V|}}$ *to* the <span class="defnote">**observation space**</span>**observation space** $\cout{\R^n}$,
+in addition to the plot that maps the parametr space to the loss space $\R$.
+
 - Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
 which stands in contrast to the earlier defined dot product for $\R^{|V|}$,
 recalling that $n$ is the number of examples in our dataset, and $d$ is the size of the vocabulary.
@@ -2451,43 +2447,26 @@ adding the two of the column vectors *is* meaningful.
 when we *batch* the $n$ evaluations of our chosen loss function of mean squared error from Step Two composed of our chosen architecture of the Perceptron from Step One into a single matrix-vector multiplication,
 **minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space.
 
-**Inconsistent Systems as Projections on Linear Transformations**
-
-(thu dec 31): use $\R^3$ as an example for a inconsistent system of linear equation
-- apply gilbert strang lecnotes
-- norms (via inner product)
-- orthogonal
-- projection
-- derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
-
-<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **minimizing the per-example loss is *equivalent* to minimizing the *distance* between $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space!** <br style="clear: both;">
+use $\R^2$ as an example for a consistent system of linear equation
+- column space: set of all linear combinations of a matrice's column vectors
+- null space: set of vectors
 
 <div class="full-bleed">
-<div class="gdot gdot-ne" data-dim="3">
+<div class="gdot gdot-ne" data-dim="2">
 <div class="gdot-main">
 
 $$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{|V|}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
 
 <div class="gdot-inside">
 <div class="gdot-ne-head">
-<div class="gdot-dim2">
 
 $$
 d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}) \bigr\}
 $$
 
 </div>
-<div class="gdot-dim3">
-
-$$
-d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}),\, (\cin{\texttt{york}}, \cout{\texttt{york}}) \bigr\}
-$$
-
-</div>
-</div>
 <div class="dual dual-fit">
 <div>
-<div class="gdot-dim2">
 
 $$
 \begin{aligned}
@@ -2500,21 +2479,6 @@ $$
 \end{aligned}
 $$
 
-</div>
-<div class="gdot-dim3">
-
-$$
-\begin{aligned}
-\mathscr{L}(\theta) &:= \htmlClass{lead-dst-L}{\frac{1}{n}\sum_{i=1}^{n}} \overbrace{\ell(\hat{y}^{(i)}, y^{(i)})}^{\substack{\mathclap{\displaystyle \htmlClass{lead-dst-ell}{(\cout{y} - \hat{y})^2}} \\[0.3em] \text{step two}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}}}} \circ \underbrace{g_{\theta}(x^{(i)})}_{\substack{\text{step one}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}} \\[0.3em] \mathclap{\displaystyle \htmlClass{lead-dst-g}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}}} \rule[-0.8em]{0pt}{0pt}}} \\
-\underbrace{ \underset{\theta} \argmin}_{\htmlClass{lead-src-w lead-orange}{\text{step three}\mathrlap{\,\htmlClass{recipe-mark mark-pending}{\textbf{?}}}} \rule[-0.6em]{0pt}{0pt}} \, \mathscr{L}(\theta) &= \htmlClass{lead-src-L lead-green}{\frac{1}{n}\sum_{i=1}^{n}} \htmlClass{lead-src-ell lead-green}{\big(\cout{y^{(i)}} - \htmlClass{lead-src-g lead-green}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}}\big)^2} \\
-&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2 \\
-&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - (\cparam{w_1}\cin{\mathbf{x}_1} + \cparam{w_2}\cin{\mathbf{x}_2})\bigr\|^2 \\
-&= \tfrac{1}{3}\left\|\cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} - \left(\cparam{\htmlClass{gdot-w1}{1.00}}\cin{\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}} + \cparam{\htmlClass{gdot-lw2}{1.00}}\cin{\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}}\right)\right\|^2 \\
-&= \tfrac{1}{3}\left\|\begin{bmatrix} \htmlClass{gdot-r1}{0.00} \\ \htmlClass{gdot-r2}{-2.00} \\ \htmlClass{gdot-r3}{0.00} \end{bmatrix}\right\|^2 = \cfun{\htmlClass{gdot-ltot}{1.33}}
-\end{aligned}
-$$
-
-</div>
 </div>
 <div class="gdot-plots">
 <figure class="gdot-ne-plot gdot-ne-xplot">
@@ -2535,7 +2499,6 @@ $$
 </div>
 </div>
 <div class="gdot-ne-geo">
-<div class="gdot-dim2">
 
 $$
 \begin{aligned}
@@ -2544,8 +2507,72 @@ $$
 \end{aligned}
 $$
 
+<p class="gdot-hint gdot-ne-hint"></p>
 </div>
-<div class="gdot-dim3">
+</div>
+</div>
+</div>
+</div>
+
+**Inconsistent Systems as Projections on Linear Transformations**
+
+(thu dec 31): use $\R^3$ as an example for a inconsistent system of linear equation
+- apply gilbert strang lecnotes
+- norms (via inner product)
+- orthogonal
+- projection
+- derive normal equations of legendre/gauss via geometric perspective (lay/kolmogorov)
+
+<img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **minimizing the per-example loss is *equivalent* to minimizing the *distance* between $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space!** <br style="clear: both;">
+
+<div class="full-bleed">
+<div class="gdot gdot-ne" data-dim="3">
+<div class="gdot-main">
+
+$$f: V \xrightarrow{I} \mathbb{N} \xrightarrow{E} \htmlClass{circle-blue}{\R^{|V|}} \xrightarrow{\htmlClass{circle-split}{g_{\theta}}} \htmlClass{circle-orange}{\mathbb{R}} \xrightarrow{h} \N \xrightarrow{I^{-1}} V $$
+
+<div class="gdot-inside">
+<div class="gdot-ne-head">
+
+$$
+d = \bigl\{ (\cin{\texttt{new}}, \cout{\texttt{york}}),\, (\cin{\texttt{york}}, \cout{\texttt{new}}),\, (\cin{\texttt{york}}, \cout{\texttt{york}}) \bigr\}
+$$
+
+</div>
+<div class="dual dual-fit">
+<div>
+
+$$
+\begin{aligned}
+\mathscr{L}(\theta) &:= \htmlClass{lead-dst-L}{\frac{1}{n}\sum_{i=1}^{n}} \overbrace{\ell(\hat{y}^{(i)}, y^{(i)})}^{\substack{\mathclap{\displaystyle \htmlClass{lead-dst-ell}{(\cout{y} - \hat{y})^2}} \\[0.3em] \text{step two}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}}}} \circ \underbrace{g_{\theta}(x^{(i)})}_{\substack{\text{step one}\mathrlap{\,\htmlClass{recipe-mark mark-good}{\checkmark}} \\[0.3em] \mathclap{\displaystyle \htmlClass{lead-dst-g}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}}}} \rule[-0.8em]{0pt}{0pt}}} \\
+\underbrace{ \underset{\theta} \argmin}_{\htmlClass{lead-src-w lead-orange}{\text{step three}\mathrlap{\,\htmlClass{recipe-mark mark-pending}{\textbf{?}}}} \rule[-0.6em]{0pt}{0pt}} \, \mathscr{L}(\theta) &= \htmlClass{lead-src-L lead-green}{\frac{1}{n}\sum_{i=1}^{n}} \htmlClass{lead-src-ell lead-green}{\big(\cout{y^{(i)}} - \htmlClass{lead-src-g lead-green}{\cparam{\mathbf{w}}^{\top}\cin{\mathbf{x}^{(i)}}}\big)^2} \\
+&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - \cin{X}\cparam{\mathbf{w}}\bigr\|^2 \\
+&= \frac{1}{n}\bigl\|\cout{\mathbf{y}} - (\cparam{w_1}\cin{\mathbf{x}_1} + \cparam{w_2}\cin{\mathbf{x}_2})\bigr\|^2 \\
+&= \tfrac{1}{3}\left\|\cout{\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}} - \left(\cparam{\htmlClass{gdot-w1}{1.00}}\cin{\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}} + \cparam{\htmlClass{gdot-lw2}{1.00}}\cin{\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}}\right)\right\|^2 \\
+&= \tfrac{1}{3}\left\|\begin{bmatrix} \htmlClass{gdot-r1}{0.00} \\ \htmlClass{gdot-r2}{-2.00} \\ \htmlClass{gdot-r3}{0.00} \end{bmatrix}\right\|^2 = \cfun{\htmlClass{gdot-ltot}{1.33}}
+\end{aligned}
+$$
+
+</div>
+<div class="gdot-plots">
+<figure class="gdot-ne-plot gdot-ne-xplot">
+<div class="gdot-fig gdot-xfig"></div>
+<figcaption>output space</figcaption>
+</figure>
+<div class="gdot-ctl lead-dst-w"></div>
+<div class="gdot-ne-pair">
+<figure class="gdot-ne-plot">
+<div class="gdot-fig gdot-lfig"></div>
+<figcaption>loss space</figcaption>
+</figure>
+<figure class="gdot-ne-plot">
+<div class="gdot-fig gdot-cfig"></div>
+<figcaption>observation space</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="gdot-ne-geo">
 
 $$
 \begin{aligned}
@@ -2554,7 +2581,6 @@ $$
 \end{aligned}
 $$
 
-</div>
 <p class="gdot-hint gdot-ne-hint"></p>
 </div>
 </div>

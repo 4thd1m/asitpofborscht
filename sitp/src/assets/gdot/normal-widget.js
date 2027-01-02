@@ -1,4 +1,4 @@
-// The normal equations' figure of §1.3.4 (src/book.md): XᵀXw = Xᵀy, and what
+// The normal equations' figures of §1.3.4 (src/book.md): XᵀXw = Xᵀy, and what
 // they say in the space of targets ℝⁿ, an axis per example. Batched, the n
 // predictions are one vector, Xw = w₁x₁ + w₂x₂, a combination of X's columns,
 // so every prediction any w makes lies in col(X); the targets are another, y.
@@ -6,7 +6,7 @@
 // y's projection onto it, where the residual y − Xw is orthogonal to every
 // column, Xᵀ(y − Xw) = 0, which rearranged is the normal equations.
 //
-// A toggle in the top right picks one of two datasets. ℝ²: the chapter's two
+// Each figure shows one of two datasets, named by its data-dim. ℝ²: the chapter's two
 // examples, (new, york) and (york, new). X = I, so col(X) is all of ℝ² and
 // some w fits both: Xw = y. ℝ³: the same and a third, (york, york), which
 // contradicts the second. col(X) is a plane in ℝ³ that y is off, so no w fits
@@ -16,7 +16,7 @@
 //
 // The figure is laid out as §1.3.3's design recipe is (gdot-widget.js), full
 // bleed: the pipeline, its circled g_θ opening into a panel. At the top of
-// the panel, the dataset shown and the toggle. Then the recipe: 𝓛 defined,
+// the panel, the dataset. Then the recipe: 𝓛 defined,
 // and step three, one derivation from the argmin of the mean of the per-
 // example squared errors to the same over the whole dataset at once, the
 // squared length of one vector, (1/n)‖y − Xw‖², its n evaluations batched
@@ -25,36 +25,34 @@
 // captioned with its space in the markup: by 𝓛's definition, the input plane
 // ("output space": its decision regions and w; the inputs are the same two
 // one-hot vectors either way, york just carrying two examples in ℝ³) and the
-// sliders under it; and by step three, side by side, the bowl of the dataset
-// shown ("loss space"), whose bottom ŵ is the w the normal equations pick
+// sliders under it; and by step three, side by side, the dataset's bowl
+// ("loss space"), whose bottom ŵ is the w the normal equations pick
 // (in ℝ², 𝓛 reaches 0 there; in ℝ³, its rings are ellipses, york's two
 // examples counting double along w₂, about ŵ = (1, ), and it bottoms out at
 // 2/3, the contradiction no w can fit), and the plot of ℝⁿ ("observation
 // space") described above. Under the recipe, the normal equations.
 //
-// Markup: a <div class="gdot gdot-ne" data-dim="2"> holding a .gdot-main of
-// the pipeline's display math and a .gdot-inside, the panel, holding
-//   .gdot-ne-head           the toggle's row (the toggle is put last in it);
-//   .gdot-dim2, .gdot-dim3  each dataset's display math, anywhere in the
-//                           panel (CSS shows the ones data-dim names);
+// Markup: a <div class="gdot gdot-ne" data-dim="2"> (or "3") holding a
+// .gdot-main of the pipeline's display math and a .gdot-inside, the panel,
+// holding that dataset's display math and
+//   .gdot-ne-head           the dataset's row;
 //   .gdot-xfig, .gdot-lfig  optional, filled with the input plane and the
 //                           bowl;
 //   .gdot-ctl               filled with sliders for w;
-//   .gdot-cfig              filled with the plot of the dataset shown;
+//   .gdot-cfig              filled with the plot of ℝⁿ;
 //   .gdot-ne-hint           optional, filled with how to drag and turn it.
-// Without a .gdot-ne-head the toggle is put first in the .gdot-ne; without a
-// .gdot-ne-hint the hint goes under the sliders; without a .gdot-inside
+// Without a .gdot-ne-hint the hint goes under the sliders; without a .gdot-inside
 // there is no callout. The math is typeset at build time by mdbook-katex,
 // and its live numbers are placeholders whose text is swapped here, as in
-// gdot-widget.js: gdot-w1 / gdot-w2 (w) and, within each dataset's blocks,
+// gdot-widget.js: gdot-w1 / gdot-w2 (w),
 // gdot-lw1 / gdot-lw2 (w where it follows a sign, parenthesized when
 // negative), gdot-ltot (𝓛) and gdot-r1 … gdot-r3 (the residual y − Xw). The relation between the normal equations' sides is
 // typeset both ways, as gdot-neq (=) and gdot-nne (≠), with gdot-nok (a ✓)
 // after it, CSS showing the right ones off data-normal ("holds" | "fails").
 // The w is the page's own, shared with gdot-widget.js's figures, and so are
 // the plot helpers and the callout it imports from there. The design
-// recipe's leader lines are theme/js/custom.js's; a change of dataset, which
-// moves them, asks it to redraw them (the event "lead:redraw"). Styling:
+// recipe's leader lines are theme/js/custom.js's, asked to redraw once the
+// math they join is set to its full width (the event "lead:redraw"). Styling:
 // `.gdot-ne` and what follows it in theme/css/custom.css. ortho-widget.js's
 // figure, on the ℝ³ dataset, imports its stage and helpers from here.
 
@@ -532,11 +530,10 @@ function steer(g, root, redraw) {
   });
 }
 
-// Each dataset's live numbers in the math, from its blocks: w after a sign,
+// The live numbers in a figure's math, on dataset d: w after a sign,
 // the residual y − Xw an entry per example, and 𝓛.
 function lossSlots(root, d) {
-  const blocks = [...root.querySelectorAll(`.gdot-dim${d}`)];
-  const all = (cls) => blocks.flatMap((b) => slots(b, cls));
+  const all = (cls) => [...slots(root, cls)];
   const n = DATA[d].y.length;
   return {
     LW: [1, 2].map((j) => all(`gdot-lw${j}`)),
@@ -559,19 +556,19 @@ function mountNormal(root) {
   const ctl = root.querySelector(".gdot-ctl");
   if (!fig || !ctl) return;
   fig.textContent = "";
-  const boxes = { 2: document.createElement("div"), 3: document.createElement("div") };
-  fig.append(boxes[2], boxes[3]);
-  const plots = { 2: buildPlane(boxes[2]), 3: buildSpace(boxes[3]) };
+  const dim = root.dataset.dim === "3" ? 3 : 2;
+  const D = DATA[dim];
+  const plot = (dim === 2 ? buildPlane : buildSpace)(fig);
   const sliders = buildControls(ctl, false);
-  // The input plane, and the bowl, rebuilt for each dataset (and once the
-  // fonts are in: its fixed labels are measured as it is built).
+  // The input plane, and the bowl, rebuilt once the fonts are in: its fixed
+  // labels are measured as it is built.
   const xfig = root.querySelector(".gdot-xfig");
   const lfig = root.querySelector(".gdot-lfig");
   const xplot = xfig && buildPlot(xfig);
   let lplot = null;
   const rebuildBowl = () => {
     if (!lfig) return;
-    lplot = buildLossPlot(lfig, DATA[dim].bowl);
+    lplot = buildLossPlot(lfig, D.bowl);
     draggable(lplot.svg, lplot.handle, root);
   };
   // g_θ's circle opening into the panel, as in §1.3.3's design recipe.
@@ -590,32 +587,17 @@ function mountNormal(root) {
     ctl.appendChild(hint);
   }
 
-  const toggle = document.createElement("div");
-  toggle.className = "gdot-dimtoggle";
-  toggle.setAttribute("role", "group");
-  toggle.setAttribute("aria-label", "Dataset");
-  const buttons = [2, 3].map((d) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.innerHTML = `<span class="gdot-bb">R</span><sup>${d}</sup>`;
-    b.title = d === 2 ? "Two examples: y in \u211d\u00b2" : "Three examples: y in \u211d\u00b3";
-    b.setAttribute("aria-label", d === 2 ? "Two examples, targets in R2" : "Three examples, targets in R3");
-    b.addEventListener("click", () => setDim(d));
-    toggle.appendChild(b);
-    return b;
-  });
-  const head = root.querySelector(".gdot-ne-head");
-  if (head) head.appendChild(toggle);
-  else root.insertBefore(toggle, root.firstChild);
+  const turn = dim === 3 ? "; drag elsewhere in \u211d\u00b3 to turn it, double-click to reset" : "";
+  hint.textContent = own
+    ? `drag ${lfig ? "w or Xw" : "Xw"} to move w${turn}`
+    : `or drag ${xplot || lfig ? "w or Xw in any plot" : "Xw in the plot"}${turn}`;
 
-  let dim = root.dataset.dim === "3" ? 3 : 2;
   const W1 = slots(root, "gdot-w1"), W2 = slots(root, "gdot-w2");
-  const live = { 2: lossSlots(root, 2), 3: lossSlots(root, 3) };
+  const live = lossSlots(root, dim);
   const fill = (w) => {
     W1.forEach((e) => (e.textContent = fixed(w[0])));
     W2.forEach((e) => (e.textContent = fixed(w[1])));
-    fillLoss(live[2], DATA[2], w);
-    fillLoss(live[3], DATA[3], w);
+    fillLoss(live, D, w);
   };
   // Each row of the panel holds its math as wide as any w makes it (w at its
   // most negative, every sign and parenthesis shown), so that dragging w
@@ -626,7 +608,7 @@ function mountNormal(root) {
   // numbers swapped in and out before the browser paints, and held in em, so
   // that it holds when CSS sets the math smaller in a narrower panel.
   const cells = [...root.querySelectorAll(".gdot-inside > .dual > :first-child")];
-  const liveSlots = [...W1, ...W2, ...[2, 3].flatMap((d) => Object.values(live[d]).flat(2))];
+  const liveSlots = [...W1, ...W2, ...Object.values(live).flat(2)];
   const formulas = [...new Set(liveSlots.map((e) => e.closest(".katex-html")))]
     .filter((h) => h && h.children.length === 1)
     .map((h) => h.firstElementChild);
@@ -643,45 +625,26 @@ function mountNormal(root) {
   const draw = onFrame(() => {
     const w = store.w;
     fill(w);
-    root.dataset.normal = DATA[dim].holds(w) ? "holds" : "fails";
+    root.dataset.normal = D.holds(w) ? "holds" : "fails";
     syncSliders(sliders, w);
-    (dim === 2 ? renderPlane : renderSpace)(plots[dim], w);
+    (dim === 2 ? renderPlane : renderSpace)(plot, w);
     if (xplot) renderPlot(xplot, w);
     if (lplot) renderLossPlot(lplot, w);
     callout(); // the panel's math can change width
   });
-  function setDim(d) {
-    dim = d;
-    root.dataset.dim = d;
-    boxes[2].hidden = d !== 2;
-    boxes[3].hidden = d !== 3;
-    buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i + 2 === d)));
-    const turn = "drag elsewhere in \u211d\u00b3 to turn it, double-click to reset";
-    if (own) {
-      const what = lfig ? "w or Xw" : "Xw";
-      hint.textContent = d === 2 ? `drag ${what} to move w` : `drag ${what} to move w; ${turn}`;
-    }
-    else {
-      const what = xplot || lfig ? "w or Xw in any plot" : "Xw in the plot";
-      hint.textContent = d === 2 ? `or drag ${what}` : `or drag ${what}; ${turn}`;
-    }
+  const layout = () => {
     pin();
     rebuildBowl();
     draw();
-    // The other dataset's math moves what the leader lines join.
     document.dispatchEvent(new Event("lead:redraw"));
-  }
+  };
   store.views.add(draw);
-  draggable(plots[2].svg, plots[2].handle, root, (q) => solve2(DATA[2].cols[0], DATA[2].cols[1], q));
-  steer(plots[3], root, draw);
+  if (dim === 2) draggable(plot.svg, plot.handle, root, (q) => solve2(D.cols[0], D.cols[1], q));
+  else steer(plot, root, draw);
   if (xplot) draggable(xplot.svg, xplot.handle, root);
   // Label sizes, and the circle's box, depend on KaTeX's webfonts.
-  document.fonts.ready.then(() => {
-    pin();
-    rebuildBowl();
-    draw();
-  });
-  setDim(dim);
+  document.fonts.ready.then(layout);
+  layout();
 }
 
 document.querySelectorAll(".gdot-ne").forEach(mountNormal);
