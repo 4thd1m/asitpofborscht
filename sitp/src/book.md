@@ -2427,29 +2427,15 @@ can also be viewed from the functional perspective with curried and partially ap
 > <img class="mat" src="./assets/mat.webp" alt="" style="float: left; width: 75px; margin: 0 1em 0 0;"> **Every system of linear equations has an associated matrix!<br>Every matrix has an associated linear transformation!<br>Matrices are *central* to linear algebra!** <br style="clear: both;">
 
 **Consistent Systems as Linear Transformations**
+- For the model organism, identity matrix linear transformation..
 - shear, rotate, reflect, translate (or decide to move them into the first MLP)
-For the model organism, identity matrix linear transformation..
+- column space: set of all linear combinations of a matrice's column vectors
+- null space: set of vectors
 
 Taking the geometric perspective adds an additional plot
 to help us gain insight into Step Three of the Design Recipe,
 namely a plot that maps the <span class="defnote">**parameter space**</span>**parameter space** $\cparam{\R^{|V|}}$ *to* the <span class="defnote">**observation space**</span>**observation space** $\cout{\R^n}$,
 in addition to the plot that maps the parametr space to the loss space $\R$.
-
-- Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
-which stands in contrast to the earlier defined dot product for $\R^{|V|}$,
-recalling that $n$ is the number of examples in our dataset, and $d$ is the size of the vocabulary.
-- Although all three operations are defined more generally for any vector with support in Euclidean space,
-we emphasize that in the context of the Perceptron, we use the dot product to evaluate the similarity between
-a one-hot input vector and a parameterized weight vector. That is, adding two one-hot vectors was meaningless because they were localist representations that encoded the index of a word in d-dimensional space.
-However, in the case of evaluating the matrix-vector product of the $n$ evaluations from the column-oriented perspective,
-adding the two of the column vectors *is* meaningful.
-- Returning to the original goal that is Step Three of the Design Recipe,
-when we *batch* the $n$ evaluations of our chosen loss function of mean squared error from Step Two composed of our chosen architecture of the Perceptron from Step One into a single matrix-vector multiplication,
-**minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space.
-
-use $\R^2$ as an example for a consistent system of linear equation
-- column space: set of all linear combinations of a matrice's column vectors
-- null space: set of vectors
 
 <div class="full-bleed">
 <div class="gdot gdot-ne" data-dim="2">
@@ -2514,9 +2500,24 @@ $$
 </div>
 </div>
 
+- Notice how we've defined the types of vector addition and scalar multiplication particurly for $\R^n$,
+which stands in contrast to the earlier defined dot product for $\R^{|V|}$,
+recalling that $n$ is the number of examples in our dataset, and $d$ is the size of the vocabulary.
+- Although all three operations are defined more generally for any vector with support in Euclidean space,
+we emphasize that in the context of the Perceptron, we use the dot product to evaluate the similarity between
+a one-hot input vector and a parameterized weight vector. That is, adding two one-hot vectors was meaningless because they were localist representations that encoded the index of a word in d-dimensional space.
+However, in the case of evaluating the matrix-vector product of the $n$ evaluations from the column-oriented perspective,
+adding the two of the column vectors *is* meaningful.
+- Returning to the original goal that is Step Three of the Design Recipe,
+when we *batch* the $n$ evaluations of our chosen loss function of mean squared error from Step Two composed of our chosen architecture of the Perceptron from Step One into a single matrix-vector multiplication,
+**minimizing the per-example loss is *equivalent* to minimizing the *distance* between** $\cout{\mathbf{y}}$ and $\cin{\mathbf{X}}\cparam{\mathbf{w}}$ in the observation space.
+
 **Inconsistent Systems as Projections on Linear Transformations**
 
-(thu dec 31): use $\R^3$ as an example for a inconsistent system of linear equation
+key observation, expanding the dataset, we see that y is not in the column space of X.
+
+
+: use $\R^3$ as an example for a inconsistent system of linear equation
 - apply gilbert strang lecnotes
 - norms (via inner product)
 - orthogonal
